@@ -35,6 +35,7 @@
 - [Предварительная архитектура](docs/ARCHITECTURE.md)
 - [Требования к MVP](docs/REQUIREMENTS.md)
 - [План исследования и работ](docs/ROADMAP.md)
+- [План проекта и последовательность реализации](docs/IMPLEMENTATION-PLAN.md)
 - [Журнал решений](docs/DECISIONS.md)
 - [Разбор внешней спецификации](docs/SPECIFICATION-REVIEW.md)
 - [Аудитория, CJM и монетизация](docs/AUDIENCE-CJM-MONETIZATION.md)
