@@ -36,6 +36,8 @@
 - [Требования к MVP](docs/REQUIREMENTS.md)
 - [План исследования и работ](docs/ROADMAP.md)
 - [Журнал решений](docs/DECISIONS.md)
+- [Разбор внешней спецификации](docs/SPECIFICATION-REVIEW.md)
+- [Аудитория, CJM и монетизация](docs/AUDIENCE-CJM-MONETIZATION.md)
 
 ## Статусы достоверности
 
