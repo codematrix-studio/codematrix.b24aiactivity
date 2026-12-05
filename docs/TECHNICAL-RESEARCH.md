@@ -518,3 +518,17 @@
 - глобальный `headers` может добавить заголовки, а `proxyHost` — направить запрос через proxy. Не наследовать их неявно для запроса с API key.
 
 **Вывод для MVP:** создавать клиент с явным набором критических параметров, включая `disableSslVerification => false`, `redirect => false`, `privateIp` согласно отдельной сетевой политике, `sendEvents => false`, пустой proxy, заданные timeout и body limit, контролируемые `headers`/`cookies`, выбранный и проверенный handler. Явно отключить либо контролировать debug/logging. Значения должны быть заданы так, чтобы глобальный `http_client_options` портала не мог ослабить безопасность или перенаправить запрос. Синтаксис и семантику явного отключения proxy/debug сверить с целевой версией до реализации.
+
+
+### 10.12. HttpClient: proxy, TLS и диагностическое логирование
+
+Дополнительно проверены конструктор, `setProxy()`, `disableSslVerification()`, `createHandler()` и дерево `source`:
+
+- `proxyHost`, `proxyPort`, `proxyUser`, `proxyPassword` могут наследоваться из глобального `http_client_options`;
+- `setProxy()` сохраняет параметры proxy. При `proxyHost` и непустом `proxyUser` `buildRequest()` добавляет `Proxy-Authorization: Basic ...`;
+- `HttpClient` по умолчанию проверяет TLS (`sslVerify = true`), но глобальный `disableSslVerification => true` вызывает `disableSslVerification()` и выключает проверку сертификата;
+- `createHandler()` передаёт обработчику `curlLogFile`, а при установленном logger также вызывает `setLogger()` и `setDebugLevel()`;
+- `curlLogFile` и `debugLevel` также принимаются конструктором и могут прийти из глобальной конфигурации;
+- файлы `Http\\Curl\\Handler`, `Http\\Socket\\Handler`, `Http\\DebugInterfaceTrait` и связанные реализации в переданном snapshot отсутствуют. Поэтому нельзя подтвердить состав логируемых данных, фактическое поведение proxy, обработку CONNECT, защиту Authorization при нестандартном proxy и одинаковую семантику debug для cURL/socket.
+
+**Вывод для MVP:** явно переопределять глобальные настройки: TLS verification включена (`disableSslVerification => false`), proxy отключён (`proxyHost => ''`, без proxy credentials), debug level минимальный/нулевой, `curlLogFile` пустой, не подключать logger к клиенту, `sendEvents => false`, `redirect => false`. Не включать debug и не создавать диагностические журналы с запросом/ответом. Если proxy когда-либо станет необходим, это отдельная настройка развёртывания с документированной границей доверия; API key передавать только по HTTPS с обязательной проверкой сертификата. Локальный HTTP endpoint — осознанное исключение для локального профиля, где сеть и хост считаются доверенной средой; секрет не должен уходить через недоверенные сегменты сети.
