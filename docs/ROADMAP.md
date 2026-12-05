@@ -21,6 +21,7 @@
 - [x] Сверка проектных документов завершена; открытые технические вопросы зафиксированы в docs/TECHNICAL-RESEARCH.md.
 - [x] Разобрать переданный снимок: современный BaseActivity, старый CBPActivity, диалоги activity/CRM-робота и описания ROBOT_SETTINGS. Результаты внесены в docs/TECHNICAL-RESEARCH.md.
 - [x] Подтвердить серверный контракт строкового RETURN по штатному randomstringactivity: setReturn(), arProperties, тип string и присваивание результата в Execute().
+- [x] Дополнительно проверить штатный `randomstringactivity`: `ReInitialize()` сбрасывает RETURN, а debug-режим через `getDebugInfo()`/`writeDebugInfo()` записывает само выходное значение. Для AI activity запрещено журналировать ответ и промпты даже в debug-режиме; выход очищать до выполнения и присваивать только после успешной проверки.
 - [ ] Проверить на целевой коробке отображение строкового RETURN в селекторе и его использование следующим действием.
 - [x] Найти синхронный HTTP transport в переданном Main: `Bitrix\\Main\\Web\\HttpClient` поддерживает POST, Bearer-заголовки, таймауты, отключение redirect и чтение статуса/тела ответа.
 - [x] Исследовать `BaseActivity::execute()` по snapshot: `ErrorCollection` записывается в tracking, после чего возвращается `Closed`; это само по себе не останавливает БП. Исключения из `internalExecute()` общим catch не перехватываются.
