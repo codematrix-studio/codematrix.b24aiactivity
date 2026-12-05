@@ -394,6 +394,11 @@
 
 - конструктор принимает массив настроек, включая `socketTimeout`, `streamTimeout`, `redirect`, `privateIp`, `headers`;
 - `post($url, $postData)` выполняет синхронный POST и возвращает тело ответа либо `false`;
+- Вариант `post()` с массивом данных преобразует массив в `Http\\FormStream`; для JSON API нужно передавать уже сериализованную JSON-строку и явно задать `Content-Type: application/json`.
+- Если `postData` — массив, `query()` преобразует его в `Http\\FormStream`; это form-encoded payload, а не JSON. Для Chat Completions нужно заранее сериализовать payload в JSON-строку/поток, явно установить `Content-Type: application/json` и передать строку в `post()`.
+- `buildRequest()` добавляет для POST стандартный `Content-Type: application/x-www-form-urlencoded` только если заголовок не задан. Поэтому без явного `Content-Type` JSON-строка будет отправлена с неверным media type.
+- `setHeader()`/`setHeaders()` позволяют задать `Authorization: Bearer ...` и `Content-Type`; `setHeader()` по умолчанию заменяет существующее поле. Не использовать `setAuthorization()` для API key: этот метод формирует Basic auth.
+- В переданном snapshot не найден файл реализации JSON-кодировщика Bitrix Main; конкретный helper и его поведение для UTF-8/ошибок кодирования нужно подтвердить на целевой коробке. До этого нельзя привязывать реализацию к неподтверждённому helper.
 - `setHeader()` / `setHeaders()` позволяют задать заголовки, в том числе Bearer Authorization;
 - `setTimeout()` и `setStreamTimeout()` задают таймаут соединения и чтения;
 - `setRedirect(false)` отключает автоматические перенаправления;
