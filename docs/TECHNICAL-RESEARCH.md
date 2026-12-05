@@ -202,3 +202,95 @@
 - Условия использования каталога решений, редакция от 31.03.2026: https://partners.1c-bitrix.ru/upload/bitrix_partner_products.pdf
 - Порядок публикации решений в Битрикс24.Маркет (найденная редакция документа): https://partners.1c-bitrix.ru/upload/marketplace/2.2.%20marketplace_application24_publication.pdf
 - PDF требований из первоначального материала (редакция 04.09.2020): https://partners.1c-bitrix.ru/upload/marketplace/2.5.%20marketplace_application24_requirements.pdf
+
+
+## 8. Разбор интеграции CRM-роботов и современного диалога свойств
+
+**Дата документальной сверки:** 05.12.2026.  
+**Статус:** подтверждены общие механизмы по документации и опубликованным исходникам Bitrix Framework; точная реализация в установленной коробке ещё должна быть сверена с файлами целевой версии.
+
+### 8.1. Уточнение архитектурной модели
+
+Фраза «роботы CRM — это обычные activity, отдельного движка нет» слишком упрощает устройство платформы.
+
+Подтверждается следующее:
+- CRM-роботы интегрированы с механизмами Бизнес-процессов и используют классы действий/описания activity.
+- В описании действия предусмотрен тип robot_activity; в исходниках Runtime встречается преобразование REST-действия в описание с TYPE = array('activity', 'robot_activity'), а также секция ROBOT_SETTINGS.
+- В CRM есть отдельный слой автоматизации: шаблоны роботов, контекст CRM-документа, получение/сохранение настроек робота и отдельный UI-контекст. Например, BizprocAutomationComponent обрабатывает действие ROBOT_SETTINGS и запрашивает диалог настроек у шаблона автоматизации.
+- Поэтому это не независимый от Bizproc PHP-движок, но и не просто «тот же activity, который автоматически появляется в канбане». У роботов есть отдельные правила регистрации/доступности, контекст и сценарий настройки/исполнения.
+
+**Архитектурный вывод:** сервисный слой AI-запроса потенциально можно переиспользовать, но регистрацию, описание, настройки и CRM-контекст нужно считать отдельным адаптером/интеграцией. Поддержку CRM-роботов нельзя объявлять полученной автоматически от реализации activity для дизайнера БП.
+
+Источники:
+- Bitrix Runtime, формирование описания REST activity с TYPE = activity и robot_activity, ROBOT_SETTINGS: https://budagov.ru/doc/bizproc_2classes_2general_2runtime_8php_source.html
+- BizprocAutomationComponent, обработка ACTION = ROBOT_SETTINGS: https://aclips.ru/bitrix24-api/bizproc/bizprocautomationcomponent/executecomponent
+- ActivityDescription, отдельные поля ROBOT_SETTINGS и FILTER: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_activity_activitydescription/set
+
+### 8.2. Что подтверждено по .description.php
+
+Официальный учебный курс для пользовательского activity описывает NAME, DESCRIPTION, TYPE, CLASS, JSCLASS, CATEGORY, а также RETURN для выходных значений. Это базовый контракт activity классического дизайнера.
+
+Для CRM-роботов в опубликованных исходниках и описаниях фреймворка дополнительно присутствуют:
+- TYPE с robot_activity (в ряде реализаций вместе с activity);
+- ROBOT_SETTINGS — метаданные размещения/настройки робота;
+- FILTER — ограничения применимости описания к типу документа/контексту.
+
+Следовательно, одного ROBOT_SETTINGS недостаточно, чтобы гарантировать появление произвольного локального activity в CRM. Требуется корректный TYPE, соответствующий фильтр документа и совместимая реализация диалога. Конкретные допустимые значения ROBOT_SETTINGS.CATEGORY, GROUP, RESPONSIBLE_PROPERTY, ASSOCIATED_TRIGGERS, а также CATEGORY.OWN_ID/OWN_NAME нельзя переносить из присланной заметки без проверки по исходникам целевой версии.
+
+Источник по базовому activity:
+- https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=57&LESSON_ID=23034
+
+### 8.3. Современный PropertiesDialog и getPropertiesDialogMap()
+
+**Подтверждено по исходникам/документации API:**
+- В актуальном Bizproc Framework существует Bitrix\\Bizproc\\Activity\\BaseActivity.
+- Базовый класс предоставляет getPropertiesDialog() и callback getPropertiesDialogMap().
+- getPropertiesDialog() создаёт объект Bitrix\\Bizproc\\Activity\\PropertiesDialog, передаёт контекст шаблона/документа и назначает карту полей через setMapCallback().
+- Если рядом с activity нет собственного properties_dialog.php или robot_properties_dialog.php, базовый механизм может использовать стандартный renderer.
+- Карта полей задаёт описание свойств: Name, FieldName, Type, Required, Options, Default и другие настройки. CRM-активити могут вычислять карту динамически с учётом типа документа и контекста робота.
+
+Источники:
+- BaseActivity source: https://budagov.ru/doc/baseactivity_8php_source.html
+- API BaseActivity: https://docs.1c-bitrix.ru/api/classes/Bitrix-Bizproc-Activity-BaseActivity.html
+- Пример CRM activity getPropertiesDialogMap(): https://aclips.ru/bitrix24-api/crm/cbpcrmcopydynamicactivity/getpropertiesdialogmap
+- Пример CRM activity с PropertiesDialog: https://aclips.ru/bitrix24-api/crm/cbpcrmcompletetaskactivity/getpropertiesdialog
+
+**Ограничение вывода:** это современный путь реализации, но не доказательство, что любой старый CBPActivity автоматически получает новый интерфейс или что BaseActivity присутствует во всех поддерживаемых версиях коробки. Не делать его обязательной минимальной зависимостью до проверки версии bizproc на целевой BitrixVM.
+
+### 8.4. Коррекция предположений из входной заметки
+
+| Утверждение | Вывод |
+|---|---|
+| Все CRM-роботы — просто обычные activity из /bitrix/activities/bitrix/ | Частично верно по общему механизму Bizproc, но каталог и путь установки зависят от модуля/версии; CRM-примеры могут лежать в modules/crm/install/activities/bitrix/. |
+| Для робота достаточно ROBOT_SETTINGS | Неверно как универсальное правило: важны тип robot_activity, фильтр/контекст и поддерживаемый диалог. |
+| CATEGORY, OWN_ID, OWN_NAME, GROUP и прочие значения из заметки универсальны | Не подтверждено для всех версий и типов роботов; сверять с локальными штатными описаниями целевой коробки. |
+| getPropertiesDialogMap() — универсальная замена properties_dialog.php | Частично верно: современный BaseActivity поддерживает map + renderer, но старые/особые действия продолжают использовать PHP-диалог. Возможны также robot_properties_dialog.php. |
+| Обязательны четыре перечисленных метода, включая GetPropertiesDialog() и GetPropertiesDialogValues() | Нет. Это распространённый старый контракт диалога, но при использовании современного PropertiesDialog часть работы выполняет базовый класс. Набор методов определяется выбранным базовым классом и версией. |
+| Каждый робот обязан завершаться Closed | Не универсально. Closed подходит для синхронного действия; длительные/асинхронные сценарии могут использовать другие статусы и механизм ожидания. |
+| ResponseText и IsSuccess автоматически появятся у следующих роботов | Нет: выходы должны быть корректно объявлены через RETURN или ADDITIONAL_RESULT и присвоены в runtime; доступность проверяется в дизайнере/контексте роботов. |
+
+### 8.5. Практический план чтения штатных исходников BitrixVM
+
+На целевой BitrixVM, без изменения файлов, изучить:
+
+1. /bitrix/activities/bitrix/ — штатные базовые действия и их .description.php.
+2. /bitrix/modules/crm/install/activities/bitrix/ — CRM-специфичные действия, если каталог существует в установленной версии.
+3. /bitrix/modules/bizproc/lib/activity/baseactivity.php — современный базовый класс, если присутствует.
+4. /bitrix/modules/bizproc/classes/general/runtime.php — загрузка/преобразование описаний activity, если присутствует.
+5. Компонент/класс CRM automation, который открывает ROBOT_SETTINGS диалог, с проверкой точного пути в текущей версии.
+
+Для сравнения взять:
+- простое штатное действие с обычным GetPropertiesDialog() и properties_dialog.php;
+- CRM-робота с ROBOT_SETTINGS;
+- CRM-activity, использующее BaseActivity/getPropertiesDialogMap();
+- действие с RETURN или ADDITIONAL_RESULT.
+
+Снимать только необходимые фрагменты: .description.php, объявление класса/родителя, конструктор, Execute(), диалог, карту полей, валидацию и описание результатов. Сначала читать локальные файлы; не редактировать и не копировать системные исходники.
+
+### 8.6. Решение для проекта
+
+- MVP остаётся ориентированным на пользовательское activity классического дизайнера БП.
+- CRM-роботы — отдельный адаптер/этап продукта, а не обещанная автоматическая совместимость.
+- При проектировании сервиса AI-запроса не привязывать его к UI/регистрации одного типа activity: предусмотреть возможность общего сервиса, но не создавать абстракции до появления второго реального адаптера.
+- Современный PropertiesDialog/getPropertiesDialogMap() рассматривать как предпочтительный кандидат только после проверки наличия и совместимости на целевой коробке.
+- Следующая проверка на BitrixVM — чтение конкретных штатных исходников по списку выше. Никаких изменений стенда на этом шаге.
