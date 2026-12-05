@@ -26,6 +26,8 @@
 - [x] Исследовать `BaseActivity::execute()` по snapshot: `ErrorCollection` записывается в tracking, после чего возвращается `Closed`; это само по себе не останавливает БП. Исключения из `internalExecute()` общим catch не перехватываются.
 - [x] Сверить lifecycle по штатным `DelayActivity` и `HandleExternalEventActivity`: `Executing` используется для ожидания через scheduler/external event, с последующим `closeActivity()` и unsubscribe. Для AI MVP выбран один синхронный запуск с `Closed`, без сохранения состояния и внешних подписок.
 - [ ] На целевой коробке подтвердить допустимое время синхронного выполнения activity под PHP/Bizproc и поведение при превышении лимита.
+- [x] Исследовать tracking в `BaseActivity`: `ErrorCollection::getMessage()` напрямую передаётся в `WriteToTrackingService()` с типом `CBPTrackingType::Error`; исключения провайдера нельзя отдавать в ErrorCollection без преобразования. Ввести allowlist безопасных сообщений/кодов, исключить секреты, промпты, payload, response body и stack trace.
+- [ ] На целевой коробке проверить отображение и доступность tracking-записей, экранирование и фактическую семантику ошибок `BaseActivity`.
 - [ ] На целевой коробке проверить фактическое поведение workflow при ошибке activity и выбрать требуемую семантику (продолжение с tracking error или остановка БП); не предполагать, что запись в tracking вызывает fault.
 - [ ] На целевой коробке проверить длительность синхронной activity под лимитами PHP/Bizproc и подтвердить допустимые connect/read timeouts; snapshot не содержит workflow engine/scheduler и не доказывает общий deadline.
 - [ ] Сверить `HttpClient` с фактической версией Main на целевой коробке; не считать socket/stream timeout общим deadline без проверки.
