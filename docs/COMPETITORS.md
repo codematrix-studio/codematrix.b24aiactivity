@@ -145,4 +145,7 @@
 
 - Bestrank AI Коннектор: https://marketplace.1c-bitrix.ru/solutions/bestrank.businessaihelper/
 - Synapsea BP Agent: https://marketplace.1c-bitrix.ru/solutions/synapseaagency.bpagent/
+- Артур Голубев — массовая генерация контента: https://marketplace.1c-bitrix.ru/solutions/arturgolubev.chatgpt/
+- MITUP AI: https://marketplace.1c-bitrix.ru/solutions/mitup.ai/
+- despi.aiconnector: https://marketplace.1c-bitrix.ru/solutions/despi.aiconnector/
 
