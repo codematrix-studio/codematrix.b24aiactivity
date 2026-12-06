@@ -19,7 +19,6 @@
 - Ветка `source` содержит исходники девяти сторонних модулей: Bestrank, Synapsea, Артур Голубев, MITUP, despi, Webdebug, bxmcp, AgentGate и HARDCODE. Также присутствуют source-снимки Bizproc, bizprocdesigner и Main.
 - Выполнен статический аудит доступных исходников по функциональным механизмам, HTTP/SSRF и моделям полномочий. Углублённо разобраны шесть Bestrank activities и связанные request/history/OCR services, а также HTTP API Synapsea.
 - Пять Marketplace-only решений оставлены на уровне карточек и классификации: исходников этих продуктов в `source` нет.
-- `digimatix.deepseek` исключён из SSRF-исследования: соответствующего Marketplace-модуля в исходниках нет. Не использовать его как подтверждённый конкурент или источник технических выводов.
 
 Исследовательская фиксация находится в [COMPETITORS.md](COMPETITORS.md), включая пути файлов, ограничения статического анализа и открытые вопросы. Source HEAD на дату среза: `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832`.
 
