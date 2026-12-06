@@ -132,3 +132,6 @@
 
 - [x] Проверить `CBPTrackingService` Main 25.700.0: `ACTION_NOTE` сохраняется без redaction; по умолчанию пропускаются только Execute/Close; Fault и Error записываются; коробочный log-size limit отключён, retention по умолчанию 90 дней для завершённых workflow.
 - [ ] На целевой коробке сверить Main/Bizproc версии, `bizproc.log_skip_types`, схему `b_bp_tracking`, доступ к tracking и фактический retention/агенты очистки. Не использовать skip list или очистку как защиту секретов.
+
+- [x] По опубликованным исходникам Bizproc/Main 25.700.0 проверить границы авторизации tracking: CBPTrackingService::GetList() сам не проверяет права; контроллер отладчика проверяет canUserDebug() до выдачи логов; Automation Tracker выбирает записи по workflow ID без собственной ACL-проверки. Зафиксировано различие операций CanUserOperateDocument: 0 — просмотр данных workflow, 3 — просмотр документа.
+- [ ] На целевой коробке проследить стандартные entry points просмотра обычного tracking и подтвердить матрицу прав (инициатор, исполнители задач, наблюдатели, администраторы) и вызов операции CanUserOperateDocument(0,...) у фактического document provider. Не считать CBPTrackingService::GetList() механизмом авторизации.
