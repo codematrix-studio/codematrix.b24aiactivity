@@ -1529,3 +1529,27 @@ $options += $defaultOptions;
 Предварительная конфигурация изолированного клиента должна передавать собственные значения для всех поддерживаемых security-параметров (как минимум `redirect=false`, `sendEvents=false`, `privateIp=false`, `disableSslVerification=false`, пустой `proxyHost`, `useCurl=false`, `debugLevel=0`, пустой `curlLogFile`, положительный `bodyLengthMax`, явные timeout и headers). При этом отсутствие logger в options не доказывает отсутствие logger, назначенного глобальным кодом на сам объект; в нашем собственном коде logger не назначать.
 
 Это подтверждение по переданному snapshot, а не по фактической версии целевой коробки. На стенде остаётся проверить версию Main, итоговые параметры экземпляра и отсутствие глобальных listeners, меняющих request.
+
+
+### 10.24. TLS-контекст HttpClient: публичная точка изменения проверки сертификата
+
+**Источник и ограничение:** опубликованные исходники Bitrix Main 25.700.0 (внешняя документация по исходникам). В переданном snapshot репозитория `HttpClient` присутствует, но Socket/cURL handlers отсутствуют; поэтому это исследование нельзя автоматически считать подтверждением реализации на целевой коробке.
+
+В `HttpClient` 25.700.0 обнаружено следующее:
+
+- Поле `contextOptions` инициализируется пустым массивом.
+- Публичный `setContextOptions(array $options)` выполняет `array_replace_recursive()` и возвращает `$this`.
+- `createHandler()` передаёт `contextOptions` в handler. Если `sslVerify === false`, метод дополнительно устанавливает `ssl.verify_peer=false`, `ssl.verify_peer_name=false` и `ssl.allow_self_signed=true`.
+- В Socket-ветке `Socket\\Handler::createSocket()` передаёт контекст в `Socket\\Stream`; тот вызывает `stream_context_create($contextOptions)`, затем `stream_socket_client()`. Для HTTPS TLS handshake выполняется через `stream_socket_enable_crypto()`.
+- Следовательно, вызов `setContextOptions(['ssl' => ['verify_peer' => false]])` способен ослабить проверку сертификата даже без `disableSslVerification()`. Аналогично опасно принимать от внешних данных произвольный SSL context.
+- `contextOptions` не является обрабатываемым ключом конструктора `HttpClient`: добавление одноимённого ключа в `http_client_options` само по себе не вызывает `setContextOptions()`. Но публичный setter доступен вызывающему коду и его могут использовать сторонние расширения/обработчики, если получают объект клиента.
+- В Socket handler при закреплённом `effectiveIp` исходный hostname записывается в `ssl.peer_name`, а TCP-соединение выполняется к проверенному IP. При прокси задаётся `peer_name` исходного host; проверка TLS назначения через прокси требует отдельного анализа конфигурации прокси и фактического handshake.
+
+**Правило для AI Activity:** не передавать `contextOptions` из профиля, запроса, настроек администратора или ответа провайдера; не вызывать `setContextOptions()` с непроверенными данными. Если требуется собственная настройка TLS-контекста, задавать только фиксированный allowlist значений и явно сохранять `verify_peer=true` и `verify_peer_name=true`. Не вызывать `disableSslVerification()`. Дополнительно проверить, что никакой код после создания клиента не меняет TLS-контекст.
+
+**Открыто:** исходник cURL handler не найден в переданном snapshot и не подтверждён независимым просмотром исходного файла 25.700.0. Нужно отдельно установить, как cURL handler задаёт `CURLOPT_SSL_VERIFYPEER`, `CURLOPT_SSL_VERIFYHOST` и CA bundle. До этого cURL-ветку не считать проверенной; для MVP оставить `useCurl=false`.
+
+**Источники:** опубликованные исходники Bitrix 25.700.0: `httpclient.php` (свойство `contextOptions`, `setContextOptions()`, `createHandler()`), `http/socket/handler.php` (`createSocket()`), `http/socket/stream.php` (`stream_context_create()`, `stream_socket_client()`, `enableCrypto()`).
+- https://doc.budagov.ru/httpclient_8php_source.html
+- https://doc.budagov.ru/main_2lib_2web_2http_2socket_2handler_8php_source.html
+- https://www.doc.budagov.ru/socket_2stream_8php_source.html
