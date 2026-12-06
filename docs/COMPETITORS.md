@@ -348,17 +348,56 @@
 
 **Оценка:** из этих трёх реализаций наиболее слабая по проверенному SSRF-контролю. До отдельного тестирования нельзя утверждать, что это эксплуатируемая уязвимость всего продукта: нужно проверить все места вызова guard и альтернативные HTTP-пути.
 
+### despi.aiconnector — загрузка внешних изображений и provider transport
+
+Карточка: https://marketplace.1c-bitrix.ru/solutions/despi.aiconnector/ — пробный период указан в карточке; длительность здесь не фиксируется из-за расхождения ранее проверенных вариантов карточки.
+
+Проверенные файлы на source HEAD `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832`:
+- `lib/main/image/ModuleFileStore.php`
+- `lib/main/image/HttpImageFetcher.php`
+- `lib/main/image/PinnedHttpClient.php`
+- `lib/main/services/HttpClientFactory.php`
+- `lib/main/provider/AbstractProvider.php`
+- `lib/main/provider/ProviderConfigFactory.php`
+- `lib/main/settings/SettingsUtils.php`
+- `lib/main/provider/OpenAICompatible/OpenaiCompatibleEndpoint.php`
+- source-снимок `bitrix/modules/main/lib/web/HttpClient.php` и `IpAddress.php`
+
+**Загрузка URL-изображений в ModuleFileStore:**
+- `ModuleFileStore::storeMedia()` передаёт URL из provider output media в `HttpImageFetcher::fetch()`. Это отдельный путь сохранения удалённого изображения, а не универсальный HTTP-клиент всех AI-запросов.
+- Лимиты вызывающей стороны: 20 MiB и 60 секунд.
+- Разрешены только HTTP/HTTPS. DNS resolver собирает A- и AAAA-записи; каждый адрес проверяется, private/reserved и перечисленные специальные диапазоны IPv4/IPv6 отклоняются.
+- Автоматические редиректы отключены. Каждый Location обрабатывается вручную; новый URL заново проходит scheme/DNS/IP-проверку. Максимум — три перехода.
+- Выбранный адрес закрепляется через `PinnedHttpClient`, если установленный `Bitrix\\Main\\Web\\HttpClient` имеет метод `checkRequest` и свойство `effectiveIp`. В source-снимке Main на этом же HEAD оба элемента присутствуют; клиент устанавливает `effectiveIp` в предварительно проверенный IP.
+- Явного allowlist портов в просмотренном fetcher нет. IPv4 выбирается предпочтительно; если остаются только IPv6-адреса, выбирается первый IPv6. IPv6 literal в URL отдельно отклоняется.
+
+**Fallback совместимости:**
+- Если `PinnedHttpClient::isSupported()` возвращает false, используется обычный Bitrix HttpClient с `setPrivateIp(false)`.
+- Это не означает автоматическое отключение всякой защиты: в просмотренном Main `HttpClient::checkRequest()` вызывает `IpAddress::createByUri()`, проверяет `isPrivate()` и сохраняет разрешённый IPv4 в `effectiveIp`. То есть базовый клиент также закрепляет выбранный IPv4 для запроса.
+- Но fallback не повторяет собственную политику fetcher полностью: `IpAddress::createByUri()` использует `gethostbyname()` и проверяет один IPv4, а не полный набор A/AAAA и дополнительные CIDR-диапазоны. IPv6-only hostname в этом fallback может завершаться отказом. Это различие совместимости/покрытия; прямой SSRF-bypass на просмотренном Main source не доказан.
+
+**Отдельный provider API path:**
+- Для OpenAI-compatible provider endpoint берётся из настройки `GENERAL_OPENAI_COMPATIBLE_ENDPOINT`; `OpenaiCompatibleEndpoint` нормализует suffix и query, но не выполняет URL/DNS/IP validation.
+- `HttpClientFactory::createForProvider()` отключает автоматические редиректы, но разрешает настроенный proxy и учитывает настройку отключения TLS verification.
+- Этот путь не использует `HttpImageFetcher` и его DNS/IP policy. Endpoint выглядит как администраторская настройка подключения, поэтому это не доказательство доступного неавторизованному пользователю SSRF. Однако это важная граница доверия: произвольный endpoint и private/local destinations должны контролироваться правами на изменение настроек и явной политикой локальных моделей.
+
+**Оценка и открытые проверки:**
+- Для загрузки внешних изображений это наиболее детально реализованный из изученных путей: полный набор DNS-ответов, ручные редиректы, ограничения тела/времени и IP pinning на совместимых версиях Main.
+- Нельзя переносить эту оценку на provider API: там отдельная модель доверия к настроенному endpoint, без видимой централизованной URL policy.
+- До динамических тестов остаются вопросы: фактическая версия Main на поддерживаемых коробках; работа `effectiveIp` для IPv4/IPv6 и разных транспортов; mixed A/AAAA; fallback на старом Main; redirect chains; proxy; нестандартные порты; поведение при превышении размера ответа.
+- Статический source-аудит не подтверждает фактическую эксплуатационную безопасность и не заменяет тесты на установленных версиях.
+
 ### Сравнительный вывод по SSRF
 
-| Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI |
+| Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI | despi ModuleFileStore |
 |---|---|---|---|
-| Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname |
-| Блокировка private/reserved | Да | Да | Частично |
-| Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено |
-| Проверка каждого redirect | Да, вручную | Да, вручную | Автоматический follow, повторная проверка не обнаружена |
-| Проверка фактического peer/primary IP | Да, после запроса | Да, после запроса и сверка с закреплённым IP | Не обнаружена |
-| Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено |
-| Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport |
+| Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname | Да, для URL-изображений |
+| Блокировка private/reserved | Да | Да | Частично | Да, custom CIDR policy |
+| Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено | Да, PinnedHttpClient; fallback использует core IPv4 pinning |
+| Проверка каждого redirect | Да, вручную | Да, вручную | Автоматический follow, повторная проверка не обнаружена | Да, вручную, до 3 |
+| Проверка фактического peer/primary IP | Да, после запроса | Да, после запроса и сверка с закреплённым IP | Не обнаружена | Эффективный IP закрепляется в HttpClient; отдельная post-request сверка не обнаружена |
+| Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено | 20 MiB, timeout 60 сек. |
+| Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport | Загрузка URL-изображений из output media, не provider API |
 
 **Рейтинг по изученному коду, а не по всему функционалу продуктов:**
 1. **Webdebug AI** — лучший общий архитектурный ориентир: единая политика, allowlist, контексты, ручные redirect и контроль provider transport.
