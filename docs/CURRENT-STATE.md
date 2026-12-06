@@ -29,7 +29,7 @@ Source-снимки платформы не являются доказател�
 
 | Категория | Решения | Статус source-исследования |
 |---|---|---|
-| Прямой конкурент — AI activity в дизайнере БП | Bestrank AI Коннектор (trial 30 дней) | Статически исследован каталог из шести Bizproc activities и связанные request/history/OCR services; source и карточка указывают версию 2.0.0, но побайтовое соответствие Marketplace-пакету не проверено |
+- **Bestrank:** исследованы шесть Bizproc activities и связанные request/history/OCR services. Дополнительно проверены legacy, V2 и CloudRequest transports: Main HttpClient defaults разрешают private IP и automatic redirects; Authorization не очищается при смене host. Это потенциальный redirect-based SSRF/credential-forwarding риск, эксплуатация через публичные endpoints не подтверждена.
 | Смежный инструмент для БП | Synapsea BP Agent (trial 15 дней) | Исследован внешний HTTP API управления шаблонами; это не activity |
 | Контентные AI-модули | Артур Голубев (7 дней), MITUP AI (7 дней), despi.aiconnector (trial явно указан; длительность не фиксируется из-за расхождения карточек) | Выполнен статический аудит доступных исходников; ограничения и различия версий описаны в COMPETITORS.md |
 | AI-платформы и MCP-шлюзы | Webdebug AI (3 дня), bxmcp (14 дней), regiomedia.agentgate (2 дня), HARDCODE AI Content Generator (5 дней) | Исследованы доступные HTTP/SSRF-механизмы и модели полномочий; выводы ограничены просмотренными путями |
