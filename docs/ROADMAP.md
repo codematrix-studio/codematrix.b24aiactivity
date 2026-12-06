@@ -123,3 +123,6 @@
 
 - [x] По опубликованному исходнику cURL handler Main 25.700.0 проверить TLS: `CURLOPT_SSL_VERIFYPEER` и `CURLOPT_SSL_VERIFYHOST` задаются из `contextOptions.ssl.verify_peer` / `verify_peer_name`; без overrides handler полагается на defaults libcurl. CAINFO/CAPATH и прочие SSL context параметры не передаются. `CURLOPT_FOLLOWLOCATION=false`; `effectiveIp` передаётся через `CURLOPT_RESOLVE`.
 - [ ] На целевой коробке проверить фактические Main/libcurl версии, системный CA store и TLS handshake; не включать cURL как транспорт MVP до проверки окружения.
+
+- [x] Исследовать ошибки HttpClient Main 25.700.0: `getError()` содержит сырой `NetworkException::getMessage()`, PSR-18 `sendRequest()` выбрасывает исключение; Socket/cURL handlers логируют сетевые ошибки через лениво создаваемый `Diag\\Logger` даже при `debugLevel=0`.
+- [ ] На целевой коробке проверить destination/retention `Diag\\Logger`, фактические сообщения PHP stream/libcurl и отсутствие секретов/полных URL в журналах; в activity выводить только нормализованные коды ошибок.
