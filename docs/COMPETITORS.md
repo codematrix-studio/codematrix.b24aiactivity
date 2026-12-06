@@ -227,7 +227,7 @@
 Матрица намеренно ограничена Bestrank AI и Synapsea BP Agent — решениями, наиболее близкими к работе с дизайнером/шаблонами БП. MCP-шлюзы и контентные AI-платформы с подтверждённым trial описаны отдельно в разделе 3.1 и не включены в эту функциональную матрицу, поскольку решают другие задачи.
 
 | Возможность | CodeMatrix (гипотеза) | Bestrank | Synapsea BP Agent |
-|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | AI-вызов из дизайнера БП | Цель MVP | Да | Нет, работает с шаблонами через агента |
 | Профили подключений | Да, предполагается | Да | Ключи доступа к модулю/агенту |
 | Произвольный OpenAI-compatible URL | Целевая функция | Не проверено | Не основная задача |
@@ -432,12 +432,14 @@
 | Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено | 20 MiB, timeout 60 сек. | 20 MiB, stream timeout 10 сек. |
 | Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport | Загрузка URL-изображений из output media, не provider API | Загрузка пользовательских remote images, не custom provider endpoints |
 
-**Рейтинг по изученному коду, а не по всему функционалу продуктов:**
-1. **Webdebug AI** — лучший общий архитектурный ориентир: единая политика, allowlist, контексты, ручные redirect и контроль provider transport.
-2. **bxmcp FileService** — наиболее сильный из просмотренных примеров именно против DNS rebinding при загрузке файлов: предварительная проверка всех адресов и pinning через CURLOPT_RESOLVE. По этому узкому механизму он сильнее Webdebug.
-3. **HARDCODE AI** — слабее по проверенным механизмам: неполная DNS-проверка, fail-open при неразрешённом hostname и автоматические редиректы без видимой повторной валидации.
+**Сопоставление по изученным HTTP-путям, а не рейтинг продуктов в целом:**
+1. **bxmcp FileService** — наиболее сильный узкий пример против DNS rebinding при загрузке файлов: проверка всех DNS-адресов и pinning через `CURLOPT_RESOLVE`, proxy отключён.
+2. **Webdebug AI** — наиболее цельная общая архитектура: единая policy/allowlist, контексты, ручные redirect и provider transport; остаются вопросы post-connect peer check, extension hook и proxy.
+3. **despi ModuleFileStore** — сильная custom-защита URL-изображений с A/AAAA validation, ручными redirect и pinning; provider API использует отдельную конфигурационную модель без видимой URL policy.
+4. **Artur Safety::getRemoteFile** — штатный Main HttpClient блокирует private/reserved IPv4 и повторяет проверку на redirect; покрытие DNS ограничено одним IPv4, custom provider endpoints не валидируются.
+5. **HARDCODE AI** — наиболее слабый из этих пяти просмотренных путей: неполная DNS-проверка, fail-open при неразрешённом hostname и автоматические редиректы без видимой повторной валидации.
 
-Для CodeMatrix следует объединить централизованную policy/allowlist и контекстную модель Webdebug с предварительной DNS-проверкой и IP pinning bxmcp. Обязательны отдельные тесты для IPv4/IPv6, mixed public/private DNS answers, DNS rebinding, redirect chains, нестандартных портов, userinfo, proxy, локальных моделей и metadata endpoints. Это архитектурная рекомендация, не утверждение о готовой реализации.
+Для CodeMatrix следует сочетать контекстную policy/allowlist и ручное управление redirect с проверкой всех A/AAAA и закреплением выбранного публичного IP на уровне транспорта. Обязательны отдельные тесты для IPv4/IPv6, mixed public/private DNS answers, DNS rebinding, redirect chains, нестандартных портов, userinfo, proxy, локальных моделей и metadata endpoints. Это архитектурная рекомендация, не утверждение о готовой реализации.
 
 **Ограничение аудита:** статический анализ исходников на указанном source HEAD. Динамические тесты на установленных порталах, fuzzing URL parser и проверка всех сторонних event handlers не выполнялись.
 
