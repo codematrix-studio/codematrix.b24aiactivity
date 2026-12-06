@@ -18,7 +18,6 @@
 
 | Провайдер/сервер | Предварительный base URL | Статус |
 |---|---|---|
-| DeepSeek | `https://api.deepseek.com` | Проверить актуальный endpoint и model IDs |
 | OpenAI | `https://api.openai.com/v1` | Официальный API |
 | OpenRouter | `https://openrouter.ai/api/v1` | OpenAI-compatible агрегатор |
 | ProxyAPI | `https://api.proxyapi.ru` или endpoint из актуальной документации | Проверить точный URL и модели |
@@ -48,9 +47,9 @@
 
 ## 4. Ошибка, которую нельзя переносить в интерфейс
 
-Не подставлять `https://deepseek.com` как API URL: это адрес сайта, а не базовый адрес API. Для DeepSeek в документации используется `https://api.deepseek.com`.
+Не подставлять адрес сайта вместо API URL: это адрес сайта, а не базовый адрес API. Использовать только base URL из официальной документации выбранного провайдера.
 
-Не фиксировать пример модели вроде `deepseek-flash` без проверки официального списка моделей. Названия моделей меняются; поле модели должно быть свободным текстом.
+Не фиксировать пример модели без проверки официального списка моделей. Названия моделей меняются; поле модели должно быть свободным текстом.
 
 ## 5. Обработка ответа
 
@@ -64,7 +63,6 @@
 
 ## 6. Источники для дальнейшей проверки
 
-- DeepSeek: https://api-docs.deepseek.com/
 - OpenAI: https://platform.openai.com/docs/api-reference/chat
 - OpenRouter: https://openrouter.ai/docs/api-reference/overview
 - ProxyAPI: https://proxyapi.ru/docs
@@ -87,18 +85,13 @@
 
 **Подтверждено:**
 - OpenAI документирует различия параметров Chat Completions для reasoning-моделей. В частности, `max_tokens` устарел и несовместим с o-series; вместо него используется `max_completion_tokens`. Поддержка параметров зависит от модели.
-- DeepSeek в thinking mode возвращает рассуждения отдельным полем `reasoning_content`, а финальный ответ — в `content`. В актуальной документации DeepSeek `temperature`, `presence_penalty` и `frequency_penalty` в thinking mode не действуют; документация говорит об игнорировании, а не об обязательной ошибке HTTP 400.
-- DeepSeek Chat Completions документирует `system` как допустимую роль. Следовательно, обобщение «reasoning-модели часто требуют developer вместо system» нельзя применять ко всем reasoning-моделям.
 
 **Не подтверждено / не принимать как универсальное правило:**
-- Что DeepSeek-R1 или QwQ обязательно возвращают буквальные теги `<think>...</think>` в поле `content`. Наличие отдельного reasoning-поля и видимые текстовые маркеры — разные форматы.
 - Что регулярное выражение для удаления `<think>` является корректной общей обработкой. Не удалять такие фрагменты вслепую: сначала разбирать документированную структуру ответа конкретного API, отделять reasoning-поля от пользовательского текста и сохранять только предназначенный для результата контент. Неизвестные маркеры не должны автоматически вырезаться из обычного текста.
 
 Источники:
 - OpenAI Chat Completions: https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
 - OpenAI reasoning: https://developers.openai.com/api/docs/guides/reasoning
-- DeepSeek Chat Completions: https://api-docs.deepseek.com/api/create-chat-completion/
-- DeepSeek Thinking Mode: https://api-docs.deepseek.com/guides/thinking_mode/
 
 ### 7.2. Опциональные параметры запроса
 
@@ -106,14 +99,12 @@
 
 Причины:
 - OpenAI указывает, что поддержка параметров зависит от модели; `max_tokens` несовместим с o-series, для них нужен `max_completion_tokens`.
-- DeepSeek указывает, что в thinking mode некоторые параметры sampling не действуют.
 - Ollama заявляет поддержку только подмножества OpenAI API; даже при наличии параметра на уровне API остаётся модельная зависимость.
 
 **Оговорка:** отсутствие параметра в запросе уменьшает риск несовместимости, но не гарантирует, что провайдер сам выберет подходящий режим. Для ограничений генерации позже потребуется отдельная абстракция/проверка: `max_tokens`, `max_completion_tokens`, `num_predict` не следует считать взаимозаменяемыми без адаптера.
 
 Источники:
 - OpenAI Chat Completions: https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
-- DeepSeek Thinking Mode: https://api-docs.deepseek.com/guides/thinking_mode/
 - Ollama OpenAI compatibility: https://github.com/ollama/ollama/blob/main/docs/api/openai-compatibility.mdx
 
 ### 7.3. JSON mode и парсинг результата
@@ -124,7 +115,6 @@
 - Если JSON-функция появится после MVP, порядок должен быть таким: запросить поддерживаемый режим у проверенного endpoint → проверить HTTP-статус и структуру ответа → извлечь именно content → выполнить JSON decode с обработкой ошибки → проверить ожидаемую схему. Никаких предположений о том, что удаление `<think>` или fences достаточно.
 
 Источники:
-- DeepSeek Chat Completions: https://api-docs.deepseek.com/api/create-chat-completion/
 - Ollama OpenAI compatibility: https://github.com/ollama/ollama/blob/main/docs/api/openai-compatibility.mdx
 
 ### 7.4. Base URL, endpoint и авторизация
