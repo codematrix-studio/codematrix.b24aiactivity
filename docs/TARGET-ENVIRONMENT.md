@@ -16,7 +16,7 @@
 | Классический контракт Activity | Подтверждён на `CBPLogActivity` (`CBPActivity`, `GetPropertiesDialog`, `GetPropertiesDialogValues`, `Execute`) |
 | Строковый `RETURN` | В `.description.php` штатного `LogActivity` объявлен `RETURN.Report` типа `string`; класс регистрирует тип через `SetPropertiesTypes()` и присваивает `$this->Report` |
 
-У штатного `LogActivity` найдены и прочитаны `.description.php`, `logactivity.php` и `properties_dialog.php`. Подробный разбор находится в [TECHNICAL-RESEARCH.md](TECHNICAL-RESEARCH.md), раздел 10.15.
+У штатного `LogActivity` найдены и прочитаны `.description.php`, `logactivity.php` и `properties_dialog.php`. Подробный разбор находится в [TECHNICAL-RESEARCH.md](TECHNICAL-RESEARCH.md), раздел 10.17.
 
 ## Пока не установлено
 
