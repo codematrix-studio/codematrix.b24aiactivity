@@ -10,6 +10,7 @@
 |---|---|
 | PHP CLI | 8.2.30 (NTS, x86_64) |
 | Bizproc | 26.200.0 |
+| bizprocdesigner | 26.0.0 (по `bitrix/modules/bizprocdesigner/install/version.php` в ветке `source`) |
 | VERSION_DATE Bizproc | 2026-01-16 16:33:00 |
 | Модуль main | `/home/bitrix/www/bitrix/modules/main` присутствует |
 | Штатный пример Bizproc Activity | `bitrix/modules/bizproc/install/activities/bitrix/logactivity/` |
@@ -24,7 +25,7 @@
 - Редакция и версия коробочного Битрикс24.
 - Версия PHP для web/FPM: известна только CLI-версия.
 - Релиз BitrixVM.
-- Версия отдельного модуля `bizprocdesigner` и фактически используемый редактор.
+- Фактически используемый редактор/маршрут конкретного шаблона и реальное значение настройки `bizproc.legacy_properties_dialog`. Версия модуля в source-снимке подтверждена: `bizprocdesigner` 26.0.0.
 - Фактические каталоги поиска пользовательских activities, приоритеты и кеширование на Bizproc 26.200.0.
 - Отображение `RETURN.Report` в конкретном редакторе и его использование следующим действием БП.
 
@@ -84,6 +85,6 @@
 
 Отдельный обработчик `admin/bizproc_activity_settings.php` нового модуля использует классические статические методы активности `GetPropertiesDialog()` и `GetPropertiesDialogValues()`. Это подтверждает наличие legacy-совместимого маршрута настройки PHP activity в исходниках нового редакторного модуля.
 
-**Не установлено по ветке:** фактическое значение настройки `legacy_properties_dialog`, точный URL/маршрут редактора конкретного шаблона и версия `bizprocdesigner`. Файл `bitrix/modules/bizprocdesigner/install/version.php` в дереве ветки отсутствует. Реализация ActivitySearcher, на которую делегирует Runtime, также не включена в просмотренное дерево; точные каталоги обнаружения пользовательских activity остаются открытыми.
+**Не установлено по ветке:** фактическое значение настройки `legacy_properties_dialog` и точный URL/маршрут редактора конкретного шаблона. Версия `bizprocdesigner` установлена по `bitrix/modules/bizprocdesigner/install/version.php`: `26.0.0` от `2025-12-05 12:00:00`. Реализация ActivitySearcher, на которую делегирует Runtime, не включена в просмотренное дерево; точные каталоги обнаружения пользовательских activity остаются открытыми.
 
 Источник снимка: ветка `source`, commit `471753134cc60d3a04a7fd12997a4992f1d9f9d1` (06.12.2026). Подробности: `TECHNICAL-RESEARCH.md`, раздел 10.25.
