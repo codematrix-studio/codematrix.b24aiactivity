@@ -467,34 +467,116 @@
 **Ограничение:** статический анализ перечисленных файлов. Не выполнялись тесты обхода прав, гонок между check и write, повторного применения токенов, CSRF на всех маршрутах, а также end-to-end тесты на установленных порталах.
 
 
-## 10. Уточнение по прямому конкуренту Bestrank: Bizproc activity и ключи
+## 10. Углублённый source-аудит прямого конкурента Bestrank: каталог Bizproc activities, запросы и результаты
 
-Проверены:
-- `install/activities/brbusinessaihelpersendtoaiagent/brbusinessaihelpersendtoaiagent.php`
-- `install/activities/brbusinessaihelperfileparser/brbusinessaihelperfileparser.php`
-- `lib/V2/Provider/AbstractProvider.php`
-- `lib/V2/Provider/Yandex.php`
-- `lib/Parser/Parser.php`
-- `lib/Helper/ModuleAccess.php`
-- `lib/Service/FileSourceResolver.php`
+Карточка Marketplace: https://marketplace.1c-bitrix.ru/solutions/bestrank.businessaihelper/
 
-**Подтверждено исходниками:**
-- Прямая activity `brbusinessaihelpersendtoaiagent` вызывает Yandex Responses API по фиксированному URL `https://rest-assistant.api.cloud.yandex.net/v1/responses`. В activity передаются ApiKey, PromptId и Prompt; это не общий конструктор произвольных провайдеров и endpoint на уровне самой activity.
-- ApiKey описан как обычное Bizproc string property в карте диалога. В просмотренном классе нет собственного шифрования/ссылки на защищённый профиль: секрет входит в свойства activity и сохраняется в шаблоне БП. Это повышает важность доступа к шаблонам, экспорту и резервным копиям. Фактическое шифрование на уровне хранения шаблонов ядром не исследовано.
-- Для прямого вызова Responses API в activity создаётся Bitrix `HttpClient` с Authorization и Content-Type. В этом классе не заданы явные socket/stream timeout, лимит ответа или redirect policy; фактические значения по умолчанию зависят от Bitrix Main и требуют отдельной проверки.
-- Результат парсится по `output`: message text и file_search results; activity возвращает текст результата, данные поиска по файлам, token usage, время выполнения и ExecuteError. В исходнике есть обращения к элементам массива результата без предварительной проверки полной структуры; ошибки ловятся общим catch и заменяются сообщением о JSON decode error, что может затруднить диагностику.
-- Отдельная File Parser activity работает асинхронно через Bitrix agent и событие `OnAfterFileConvert`; поддерживает источник file/link/text и разные форматы результата. При cloud converter параметры задания сохраняются в ORM `JobParamsTable`; для файла локально читается файл из Bitrix File/Disk через `FileSourceResolver`.
-- Для облачного File Parser ссылка передаётся в параметры задания, затем обрабатывается внешним cloud converter. Локальная проверка SSRF для скачивания URL в показанном пути не подтверждена: нельзя переносить SSRF-оценку локального FileService bxmcp на удалённый облачный конвертер. Его фактическую сетевую политику по доступным локальным исходникам проверить невозможно.
-- Административные страницы управления модулем защищены проверкой admin/module write access в `ModuleAccess`; это защита административного управления, не per-activity authorization в runtime.
-- Другие V2 provider classes используют фиксированные URL конкретных провайдеров; общий `AbstractProvider` задаёт HTTP timeout 600 секунд, но эти классы относятся к профилям модуля и не доказывают, что прямая Bizproc activity использует тот же транспорт.
+На 06.12.2026 карточка указывает версию **2.0.0**; в загруженном source-снимке `install/version.php` также указана версия **2.0.0** от 24.08.2026. Ранее отмеченное расхождение версий для текущего source HEAD больше не подтверждается. Это совпадение номеров версий не доказывает побайтовое соответствие архиву опубликованного Marketplace-релиза.
 
-**Оценка для CodeMatrix:**
-- Сильная сторона Bestrank — реальная интеграция в дизайнер БП, возврат структурированных результатов и отдельная асинхронная activity парсинга документов.
-- Для CodeMatrix полезно изучить UX настройки и выходные свойства activity, а также раздельные сценарии синхронного AI-вызова и длительной обработки документов.
-- Не копировать хранение API key непосредственно в свойствах шаблона без отдельного решения о секретах; не предполагать, что timeout/redirect/response-size безопасны по умолчанию; явно проектировать обработку ошибок и типизированный результат.
-- Проверка конкретной опубликованной версии Bestrank всё ещё нужна: в документе ранее зафиксировано расхождение между Marketplace version и source install/version.php. Текущий вывод относится к архивному source снимку, а не к гарантированно идентичному опубликованному релизу.
+**Source:** ветка `source`, HEAD `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832`. Проверены activity-классы и описания, request/history/OCR services, отдельные provider classes и настройки, перечисленные ниже. Это статический аудит доступных файлов, не запуск модуля на портале.
 
-**Статус:** статический анализ указанных файлов; динамическое выполнение activity на целевом Bizproc, проверка реального хранения workflow properties и тесты внешнего cloud converter не проводились.
+### 10.1. Каталог activities
+
+В source-снимке обнаружено шесть activity-каталогов:
+
+| Activity | Назначение по исходникам | Основной класс |
+|---|---|---|
+| `brbusinessaihelpersendtoaiagent` | Прямой вызов Yandex Responses API | `CBPBrBusinessAiHelperSendToAiAgent` |
+| `brbusinessaihelpersend` | Отправка данных по сохранённому Prompt/Model profile | `CBPBrBusinessAiHelperSend` |
+| `brbusinessaihelperfileparser` | Парсинг файла | `CBPBrBusinessAiHelperFileParser` |
+| `brbusinessaihelperocr` | OCR изображения/документа | `CBPBrBusinessAiHelperOCR` |
+| `brbusinessaihelperarrayactions` | Преобразование и выбор данных | `CBPBrBusinessAiHelperArrayActions` |
+| `brbusinessaihelperresultevaluation` | Оценка результата по History ID | `CBPBrBusinessAiHelperResultEvaluation` |
+
+Таким образом, Bestrank — не одна AI-activity: это набор действий вокруг AI-запросов, файлов, OCR и обработки результатов. Не все шесть действий являются самостоятельными вызовами модели.
+
+### 10.2. Отправка запроса и асинхронное выполнение
+
+**Прямая activity `brbusinessaihelpersendtoaiagent`:**
+
+- Вызывает Yandex Responses API по фиксированному URL `https://rest-assistant.api.cloud.yandex.net/v1/responses`.
+- Принимает ApiKey, PromptId и Prompt. ApiKey описан как обычное строковое свойство Bizproc activity; в просмотренном классе не обнаружено отдельного защищённого профиля для этого ключа.
+- В классе activity не обнаружены явные socket/stream timeout, лимит размера ответа или собственная redirect policy. Значения по умолчанию Bitrix Main в этой цепочке отдельно не проверялись.
+- Разбирает output Responses API и возвращает текст и дополнительные результаты, в том числе данные file search, token usage, время выполнения и ExecuteError.
+
+**Activity `brbusinessaihelpersend`:**
+
+- Автор БП выбирает сохранённый Prompt; параметры модели и дополнительные поля строятся по профилю коннектора.
+- Перед отправкой проверяется наличие непустого user message.
+- Тело запроса и endpoint сохраняются в `HistoryTable`; далее создаётся фоновое задание через `Request::addToSend()`, activity подписывается на `OnAfterRequest` и возвращает `Executing`.
+- После внешнего события activity записывает Result, ResultId, ExecuteError и дополнительные поля в свойства БП, снимает подписку и закрывает activity.
+- В `ResultToArray` предусмотрена попытка декодировать JSON-ответ в массив; ошибка декодирования в этом участке игнорируется, исходное значение остаётся без преобразования.
+
+**Фоновый request dispatcher:**
+
+- `Request::addToSend()` регистрирует Bitrix agent с интервалом 60 секунд.
+- Для протокола Responses дополнительно используется `Application::addBackgroundJob()`; V2 request опрашивает operation ID, после двух быстрых polling-попыток с паузой 20 секунд сохраняет состояние и перепланирует agent. В коде задан предел 60 перепланирований.
+- V2 `AbstractProvider` создаёт `HttpClient` с socket и stream timeout по 600 секунд. Эти значения относятся к V2 provider path, а не к прямой activity `sendtoaiagent`.
+- Legacy/custom path в `Request::sendLegacy()` создаёт `HttpClient` с headers коннектора, но в просмотренном месте не задаёт явные timeout options.
+- При исключении legacy path записывает в History `RESULT_TEXT` вместе с `getTraceAsString()`; полная трасса может сохраниться в записи истории, хотя внешнее событие получает сообщение ошибки.
+
+### 10.3. OCR и File Parser
+
+**OCR activity `brbusinessaihelperocr`:**
+
+- Поддерживает cloud OCR, Yandex Vision OCR и модельные коннекторы с сохранённым Prompt/Model profile.
+- Для обычных коннекторов файлы могут передаваться из Bitrix File/Disk либо ссылкой, если коннектор поддерживает соответствующий тип источника. Несколько источников разрешены только для Perplexity.
+- Для cloud OCR в просмотренном коде используются источники File/Disk; файл проверяется по допустимому расширению, размеру и лимиту 20 млн пикселей.
+- Выполнение асинхронное: activity подписывается на внешнее событие и ожидает результат. Cloud path отправляет файл в multipart body, получает request ID и планирует agent для polling; повторные запросы используют общий idempotency request ID.
+- Вызов cloud OCR проходит через `CloudRequest`. В этом месте явно не передаются socket/stream timeout options; фактические значения по умолчанию HttpClient отдельно не подтверждены.
+
+**File Parser activity `brbusinessaihelperfileparser`:**
+
+- Обрабатывает файл через отдельный agent/event flow и может передавать URL во внешний cloud converter.
+- Параметры задания хранятся в ORM `JobParamsTable`; локальные файлы разрешаются через `FileSourceResolver`.
+- По доступным локальным исходникам нельзя подтвердить сетевую SSRF-политику внешнего cloud converter. Нельзя приписывать удалённой стороне защиту локального FileService другого модуля.
+
+### 10.4. Вспомогательные activities
+
+**`brbusinessaihelperarrayactions` — «AI Операции с данными»:**
+
+- Не вызывает AI-модель. Выполняет локальные преобразования данных БП: выбор значений по индексам, JSON-to-array, JMESPath expressions и извлечение расширения файла.
+- Результаты формируются как динамические поля `Result*`; ошибки — через `ExecuteError`.
+- В карте выходных свойств поля результата объявлены как string, хотя некоторые ветви при отключённом преобразовании вложенных массивов могут передавать массивы. Фактическую сериализацию/типизацию Bizproc для этих случаев надо проверять отдельно.
+
+**`brbusinessaihelperresultevaluation` — «Оценка результата»:**
+
+- Принимает `HISTORY_ID` и boolean `EVALUATION`, получает запись History и вызывает `save()`.
+- В `HistoryTable` поле `IS_CORRECT` закомментировано; присваивание `set('IS_CORRECT', $evaluation)` в activity также закомментировано.
+- Следовательно, в просмотренном source-снимке значение оценки не записывается: activity фактически сохраняет неизменённую запись. Это подтверждённое статическим чтением ограничение реализации, а не runtime-тест.
+
+### 10.5. История, диагностика и секреты
+
+- `HistoryTable` хранит `REQUEST_TEXT`, `RESULT_TEXT`, `ADDITIONAL_RESULT_TEXT`, endpoint, token usage и execution time. Поля запроса и результата в ORM объявлены как обычные текстовые поля; шифрование на этом уровне не видно.
+- В `CloudRequest::doRequest()`, если опция `CLOUD_REQUEST_DEBUG` включена, в debug-файл записываются URL, headers, method, request data и response. Для запросов с авторизационными headers или multipart-файлом это потенциально включает секреты, prompt и содержимое файла. Наличие и доступность пользовательского переключателя этой опции в административном UI по просмотренным файлам не подтверждены.
+- В module root `include.php` находится сильно обфусцированный код с проверками expiry/состояния установки. Его полный контрольный поток по этому source-снимку надёжно не восстановлен; выводы о лицензионной логике и побочных эффектах этого файла остаются ограниченными.
+- Административные страницы управления модулем используют проверки admin/module write access в `ModuleAccess`. Это не доказывает наличие отдельной авторизации каждого runtime-вызова activity.
+
+### 10.6. Вывод для CodeMatrix и открытые проверки
+
+Полезные архитектурные примеры:
+- отделять прямой синхронный вызов от длительных операций, которым нужен async event lifecycle;
+- хранить историю и связывать её с activity через идентификатор задания;
+- формировать дополнительные выходные свойства из возможностей конкретного provider;
+- разделять OCR, парсинг документов и обычный текстовый запрос;
+- иметь локальные вспомогательные actions для преобразования результата.
+
+Не переносить без переработки:
+- API key в обычном свойстве шаблона БП;
+- сохранение prompt/response и полных exception traces без политики доступа, маскирования и сроков хранения;
+- debug-логирование raw headers/request bodies;
+- неопределённые timeout/response-size/redirect controls;
+- no-op Result Evaluation и несогласованные типы динамических output fields.
+
+Остаётся проверить:
+1. Реальное обнаружение и запуск всех шести activities на установленном Bizproc.
+2. Фактические timeout/redirect/response-size defaults используемого Bitrix HttpClient.
+3. Доступ к History и debug-файлам для разных ролей, экспорт/backup шаблонов и хранение ApiKey.
+4. Поведение cancel/restart и очистку agent/subscription для Send, OCR и File Parser.
+5. Cloud converter/OCR network policy и доступность `CLOUD_REQUEST_DEBUG` в UI.
+6. Сопоставление source archive с опубликованным Marketplace package, несмотря на совпадение номера версии 2.0.0.
+
+**Статус:** расширенный статический source-аудит шести activity и связанных request/history/OCR services. Динамические тесты на установленном портале и проверка внешнего cloud converter не выполнялись.
 
 
 ## 11. Углублённый source-аудит Synapsea BP Agent
