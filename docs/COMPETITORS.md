@@ -365,3 +365,33 @@
 6. Разделять authentication (кто подключился), authorization (что ему разрешено) и attribution (от чьего имени отражается изменение в Bitrix). Не смешивать эти три задачи.
 
 **Ограничение:** статический анализ перечисленных файлов. Не выполнялись тесты обхода прав, гонок между check и write, повторного применения токенов, CSRF на всех маршрутах, а также end-to-end тесты на установленных порталах.
+
+
+## 10. Уточнение по прямому конкуренту Bestrank: Bizproc activity и ключи
+
+Проверены:
+- `install/activities/brbusinessaihelpersendtoaiagent/brbusinessaihelpersendtoaiagent.php`
+- `install/activities/brbusinessaihelperfileparser/brbusinessaihelperfileparser.php`
+- `lib/V2/Provider/AbstractProvider.php`
+- `lib/V2/Provider/Yandex.php`
+- `lib/Parser/Parser.php`
+- `lib/Helper/ModuleAccess.php`
+- `lib/Service/FileSourceResolver.php`
+
+**Подтверждено исходниками:**
+- Прямая activity `brbusinessaihelpersendtoaiagent` вызывает Yandex Responses API по фиксированному URL `https://rest-assistant.api.cloud.yandex.net/v1/responses`. В activity передаются ApiKey, PromptId и Prompt; это не общий конструктор произвольных провайдеров и endpoint на уровне самой activity.
+- ApiKey описан как обычное Bizproc string property в карте диалога. В просмотренном классе нет собственного шифрования/ссылки на защищённый профиль: секрет входит в свойства activity и сохраняется в шаблоне БП. Это повышает важность доступа к шаблонам, экспорту и резервным копиям. Фактическое шифрование на уровне хранения шаблонов ядром не исследовано.
+- Для прямого вызова Responses API в activity создаётся Bitrix `HttpClient` с Authorization и Content-Type. В этом классе не заданы явные socket/stream timeout, лимит ответа или redirect policy; фактические значения по умолчанию зависят от Bitrix Main и требуют отдельной проверки.
+- Результат парсится по `output`: message text и file_search results; activity возвращает текст результата, данные поиска по файлам, token usage, время выполнения и ExecuteError. В исходнике есть обращения к элементам массива результата без предварительной проверки полной структуры; ошибки ловятся общим catch и заменяются сообщением о JSON decode error, что может затруднить диагностику.
+- Отдельная File Parser activity работает асинхронно через Bitrix agent и событие `OnAfterFileConvert`; поддерживает источник file/link/text и разные форматы результата. При cloud converter параметры задания сохраняются в ORM `JobParamsTable`; для файла локально читается файл из Bitrix File/Disk через `FileSourceResolver`.
+- Для облачного File Parser ссылка передаётся в параметры задания, затем обрабатывается внешним cloud converter. Локальная проверка SSRF для скачивания URL в показанном пути не подтверждена: нельзя переносить SSRF-оценку локального FileService bxmcp на удалённый облачный конвертер. Его фактическую сетевую политику по доступным локальным исходникам проверить невозможно.
+- Административные страницы управления модулем защищены проверкой admin/module write access в `ModuleAccess`; это защита административного управления, не per-activity authorization в runtime.
+- Другие V2 provider classes используют фиксированные URL конкретных провайдеров; общий `AbstractProvider` задаёт HTTP timeout 600 секунд, но эти классы относятся к профилям модуля и не доказывают, что прямая Bizproc activity использует тот же транспорт.
+
+**Оценка для CodeMatrix:**
+- Сильная сторона Bestrank — реальная интеграция в дизайнер БП, возврат структурированных результатов и отдельная асинхронная activity парсинга документов.
+- Для CodeMatrix полезно изучить UX настройки и выходные свойства activity, а также раздельные сценарии синхронного AI-вызова и длительной обработки документов.
+- Не копировать хранение API key непосредственно в свойствах шаблона без отдельного решения о секретах; не предполагать, что timeout/redirect/response-size безопасны по умолчанию; явно проектировать обработку ошибок и типизированный результат.
+- Проверка конкретной опубликованной версии Bestrank всё ещё нужна: в документе ранее зафиксировано расхождение между Marketplace version и source install/version.php. Текущий вывод относится к архивному source снимку, а не к гарантированно идентичному опубликованному релизу.
+
+**Статус:** статический анализ указанных файлов; динамическое выполнение activity на целевом Bizproc, проверка реального хранения workflow properties и тесты внешнего cloud converter не проводились.
