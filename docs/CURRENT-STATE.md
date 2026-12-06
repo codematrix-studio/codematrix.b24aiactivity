@@ -37,6 +37,8 @@ Source-снимки платформы не являются доказател�
 
 **Текущий source HEAD:** `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832` (ветка `source`). В ней присутствуют исходники Bestrank, Synapsea, Артура Голубева, MITUP, despi, Webdebug, bxmcp, AgentGate и HARDCODE, а также source-снимки Bizproc, bizprocdesigner и Main. Это не означает, что все файлы каждого продукта полностью доступны или что аудит динамически подтверждён.
 
+Последняя загрузка в `source` (commit `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832`, 06.12.2026 07:42 UTC) добавила 300 файлов трёх модулей: `hardcode.aicontentgenerator` (116), `regiomedia.agentgate` (107) и `webdebug.ai` (77). Сверены ключевые файлы URL/SSRF-транспорта, MCP-аутентификации и модели полномочий; выводы отражены в разделах 8–9 `COMPETITORS.md`. Проверка исходников статическая, без динамических тестов.
+
 Основные выводы source-аудита:
 
 - **Bestrank:** source содержит шесть activities: прямой Yandex Responses вызов, отправку по Prompt/Model profile, File Parser, OCR, локальные операции с данными и Result Evaluation. Помимо API key в свойствах прямой activity, выявлены асинхронный event/agent lifecycle, запись request/result в History, условное debug-логирование raw headers/body и no-op Result Evaluation в просмотренном снимке. Детали и ограничения — раздел 10 COMPETITORS.md.
