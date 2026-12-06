@@ -2068,7 +2068,7 @@ $options += $defaultOptions;
 **Граница доказательства:** эти публичные исходники объясняют контракт и его эволюцию, но не заменяют чтение точного Runtime/дизайнера на стенде 26.200.0. Не делать утверждений о конкретном UI без проверки.
 
 
-### 10.24. Отдельная история bizprocdesigner: критичная зависимость для RETURN в новом редакторе — 06.12.2026
+### 10.24. Отдельная история bizprocdesigner: развитие результатов в правилах нового редактора — 06.12.2026
 
 Проверена официальная история версий именно модуля `bizprocdesigner`, а не только `bizproc`. Это подтверждает, что у двух модулей независимые версии и отдельные релизные заметки.
 
@@ -2078,13 +2078,13 @@ $options += $defaultOptions;
 - 26.200.0 (25.03.2026): экран настройки правил и превью адаптирован под настройку связей между нодами;
 - 26.1200.0 (14.09.2026): прямо указано, что результаты действия доступны следующим действиям правила.
 
-Последний пункт особенно важен для проекта. Он показывает, что доступность результатов действий следующим узлам нового дизайнера — отдельная функция, которую развивали в `bizprocdesigner`, а не только в серверном `bizproc`. Нельзя по версии `bizproc 26.200.0` определить, присутствует ли эта возможность: нужна фактическая версия `bizprocdesigner` на стенде.
+Последний пункт относится к отдельному сценарию доступности результатов действий следующим действиям внутри правил/настроек узлов. Сам по себе он не доказывает отсутствие обычного селектора RETURN предыдущих действий в более ранних версиях. После чтения исходников bizprocdesigner 26.0.0 это разграничение подтверждено: общий селектор RETURN уже присутствует в 26.0.0 (см. раздел 10.26).
 
 **Выводы для CodeMatrix B24 AI Activity:**
 1. Версию `bizprocdesigner` необходимо считать самостоятельным параметром паспорта целевой среды.
 2. Проверить фактическую версию по `bitrix/modules/bizprocdesigner/install/version.php` (если файл существует в обычной структуре установленного модуля) либо по другому фактическому источнику версии; не выводить её из версии `bizproc`.
-3. Если установленная версия дизайнера ниже 26.1200.0, не предполагать наличие нового механизма доступности результатов следующим действиям только на основании changelog.
-4. Если версия 26.1200.0 или выше, это повышает вероятность наличия UI-механизма передачи результатов между нодами, но всё равно не доказывает, что локальные классические PHP activities с `RETURN` автоматически подключаются к этому механизму. Это требует end-to-end проверки.
+3. Не использовать порог 26.1200.0 как запрет на обычную подстановку RETURN предыдущего действия: исходники 26.0.0 уже содержат общий селектор таких результатов.
+4. Для 26.0.0 отдельно проверять именно обнаружение пользовательского локального PHP activity и его включение в список ReturnProperties; более поздняя запись changelog относится к результатам внутри правил узлов.
 5. Отдельно проверить, какой редактор используется для шаблона: классический или новый. Не смешивать поддержку классических действий в старом дизайнере с каталогом/связями нод нового дизайнера.
 
 Источники:
@@ -2125,3 +2125,30 @@ $options += $defaultOptions;
 **Следующий узкий шаг:** не повторять изучение `LogActivity` и не исследовать REST. Сверить фактический маршрут открытого редактора и read-only значение `bizproc.legacy_properties_dialog`; учитывать, что source-снимок `bizprocdesigner` имеет версию 26.0.0, ниже релиза 26.1200.0 с отмеченной доступностью результатов следующим действиям. Затем провести согласованный end-to-end тест локального PHP activity с одним строковым `RETURN.Response`.
 
 Источники: ветка `source` указанного репозитория, файлы `bitrix/modules/bizproc/classes/general/runtime.php`, `bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/class.php`, `bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/templates/.default/template.php`, `bitrix/modules/bizprocdesigner/admin/bizproc_activity_settings.php`, `bitrix/modules/bizprocdesigner/admin/bizproc_workflow_edit.php`, `bitrix/modules/bizprocdesigner/lib/Infrastructure/Controller/Activity.php`, `bitrix/modules/bizprocdesigner/lib/Internal/Entity/ActivityData.php`, `bitrix/activities/bitrix/logactivity/*`.
+
+
+### 10.26. Подтверждён обычный селектор RETURN в новом дизайнере 26.0.0 — 06.12.2026
+
+Проверены backend/frontend-файлы нового редактора из ветки source. Это уточняет вывод по changelog 26.1200.0 из раздела 10.24.
+
+**Backend нового редактора:**
+
+- В bizprocdesigner/lib/Infrastructure/Controller/Diagram.php метод createBlocks() вызывает transformBlockActivities(); для каждой активности добавляется ReturnProperties, полученное через CBPRuntime::getRuntime()->getActivityReturnProperties().
+- В bizprocdesigner/lib/Public/Command/Activity/Settings/SaveCommandHandler.php при сохранении вложенного действия проверяется его существование через ActivitySearcher, вызывается GetPropertiesDialogValues(), после чего в сохраняемую активность добавляется ReturnProperties из Runtime.
+- Runtime нормализует метаданные из RETURN; это тот же серверный контракт, который используется штатным LogActivity.
+
+**Frontend нового редактора:**
+
+- install/js/bizprocdesigner/editor/chart/src/entities/common-node-settings/ui/common-settings-form/value-selector.js содержит вкладку returns.
+- getReturnItems() получает предыдущие блоки через getAllBlockAncestors(), то есть учитывает предшествующие узлы по связям текущего узла.
+- Для каждого предыдущего блока селектор читает activity.ReturnProperties; дополнительно обрабатывает ReturnProperties вложенных действий в activity.Children.
+- #processReturnProperties() помещает обычные выходные свойства (все, кроме типа document) в список результатов. Для свойства строится выражение вида {=blockId:PropertyId}; для вложенного действия используется его activity.Name.
+- Типы frontend прямо описывают ActivityData.ReturnProperties и ActivityProperty.
+
+**Вывод для CodeMatrix B24 AI Activity:** в исходниках bizprocdesigner 26.0.0 уже реализован общий механизм выбора RETURN предыдущих действий в последующих узлах. Поэтому строковый RETURN.Response не блокируется тем, что версия ниже 26.1200.0: его можно ожидать в обычной вкладке «Результаты» селектора значений, если activity найдено Runtime/Searcher и его RETURN корректно сформирован.
+
+**Уточнение по changelog 26.1200.0:** запись «результаты действия доступны следующим действиям правила» относится к отдельному сценарию результатов внутри правил/настроек узлов. Её нельзя трактовать как дату появления вообще любого селектора RETURN для предыдущих действий. Для нашего обычного текстового результата решающим доказательством является уже присутствующий в 26.0.0 код ValueSelector + Diagram::transformBlockActivities() + SaveCommandHandler.
+
+**Что ещё требует проверки:** фактическое обнаружение именно пользовательского локального PHP activity через ActivitySearcher, фактический режим bizproc.legacy_properties_dialog, сохранение его настроек и сквозное получение выражения {=ActivityName:Response} в следующем узле. Это уже узкий end-to-end тест, а не неопределённость относительно наличия общей функции RETURN в новом дизайнере.
+
+Источники: ветка source, файлы bitrix/modules/bizprocdesigner/lib/Infrastructure/Controller/Diagram.php, bitrix/modules/bizprocdesigner/lib/Public/Command/Activity/Settings/SaveCommandHandler.php, bitrix/modules/bizprocdesigner/install/js/bizprocdesigner/editor/chart/src/entities/common-node-settings/ui/common-settings-form/value-selector.js, bitrix/modules/bizprocdesigner/install/js/bizprocdesigner/editor/chart/src/shared/types/index.js; официальный changelog bizprocdesigner: https://dev.1c-bitrix.ru/docs/versions.php?lang=ru&module=bizprocdesigner.
