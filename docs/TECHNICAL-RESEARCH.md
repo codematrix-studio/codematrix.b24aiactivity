@@ -853,3 +853,23 @@
 - Searcher searchByCode: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbycode
 - Searcher searchRestByType: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchrestbytype
 - Другой класс `Internal\\Container` (не путать с `Internal\\Service\\Container`): https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_internal_container/getservice
+
+
+### 10.7. Разделение обнаружения описания и подключения PHP-класса
+
+Опубликованные методы Searcher показывают два разных этапа:
+
+- `searchByType()` перечисляет подпапки каждого каталога, проверяет наличие `.description.php`, подключает описание и формирует список для выбранного типа.
+- `findActivityFile()` для нормализованного кода ищет конкретный файл `<folder>/<code>/<code>.php`.
+- `includeActivityFile()` проверяет, не загружено ли действие ранее, проверяет корректность/существование кода, находит PHP-файл, загружает локализацию, выполняет `include_once` и отмечает Activity как загруженную.
+- Перед подключением опубликованный код проверяет конфликт уже объявленного ожидаемого класса `CBP<code>`; при обнаружении конфликтующего объявления повторное подключение не выполняется, чтобы избежать fatal error redeclaration.
+- `copyOfFileDescription()` возвращает clone файлового описания из `fileDescriptions`, а не сам сохранённый объект.
+
+Это уточняет важный риск обновления: даже если файл и описание уже заменены на диске, в текущем PHP-процессе ранее подключённый класс не может быть переопределён обычным повторным `include_once`. Для корректной проверки обновления нужны как минимум новый PHP request и отдельный worker/process сценарий; при долгоживущих процессах отдельно проверять их жизненный цикл. Это вывод из опубликованного Searcher, не гарантия поведения целевой версии.
+
+Для нашего установщика/обновлятора практическое требование: не пытаться «перезагрузить» уже объявленный PHP-класс очисткой файлового или managed cache. Обновление файлов Activity и обновление состояния PHP-процесса — разные задачи. Конкретная процедура для целевой коробки пока не выбрана.
+
+**Источники:**
+- Поиск Activity-файла: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/findactivityfile
+- Подключение Activity-файла и `include_once`: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/includeactivityfile
+- Копирование memoized описания: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/copyoffiledescription
