@@ -1572,3 +1572,19 @@ $options += $defaultOptions;
 **Ограничение:** опубликованный метод относится к Main 25.700.0 и не доказывает совпадение кода с модифицированной целевой коробкой. Фактические defaults зависят также от версии/сборки libcurl и системного CA store.
 
 **Источник:** https://aclips.ru/bitrix24-api/main/bitrix_main_web_http_curl_handler/setoptions
+
+
+### 10.26. Ошибки HttpClient: содержимое getError(), исключения и внутреннее логирование
+
+Проверен опубликованный исходник Main 25.700.0 (`main/lib/web/httpclient.php`, `main/lib/web/http/handler.php`, `main/lib/web/http/socket/handler.php`, cURL `Handler::execute()`):
+
+- Legacy API `query()/get()/post()` очищает `$error` в начале нового `query()`. При `ClientExceptionInterface` метод возвращает `false`; если исключение реализует `NetworkExceptionInterface`, в `getError()` добавляется `NETWORK => $e->getMessage()`. То есть `getError()` — не безопасный пользовательский текст, а сырое диагностическое сообщение транспорта.
+- Socket handler формирует сообщения из RuntimeException PHP stream/socket при подключении, отправке заголовков/тела и чтении заголовков. Ошибка TLS handshake в этом обработчике заменяется фиксированным текстом `Error establishing an SSL connection.`; ошибка чтения тела — `Stream reading error.`; превышение body limit — отдельное фиксированное сообщение.
+- cURL handler при `curl_exec() === false` берёт `curl_error($handle)`, пишет его в logger и выбрасывает `Http\NetworkException` с тем же текстом. Следовательно, детали libcurl могут попасть и в `getError()` legacy API, и в исключение PSR-18.
+- `sendRequest()` (PSR-18) не преобразует сетевое исключение в `getError()`: оно выбрасывается вызывающему коду. Проверка URI может выбросить `RequestException`. Эти исключения нельзя выпускать наружу из activity без контролируемой обработки.
+- Важная поправка к предположению «не назначать logger — значит не будет логов»: базовый `Http\Handler::getLogger()` лениво создаёт `Diag\Logger` с id `main.HttpClient`, если logger не назначен. И Socket handler, и cURL handler на сетевой ошибке вызывают `getLogger()->error(...)` независимо от `debugLevel`. `debugLevel=0` отключает подробные debug-логи запросов/заголовков/тела, но не гарантирует отсутствие error-записи при транспортной ошибке. Фактический destination/retention этого logger необходимо проверять на целевой коробке.
+- В опубликованной реализации диагностические сообщения обычно содержат транспортную причину (например, hostname/адрес/порт/сообщение TLS/сокета); не следует считать их гарантированно очищенными от инфраструктурных деталей. Исходник не показывает, что в `NETWORK` автоматически добавляются request headers или body, но это не основание передавать `getError()` в интерфейс, workflow tracking или внешний лог без фильтрации.
+
+**Правило для AI Activity:** пользователю и workflow tracking возвращать только собственный стабильный код/категорию (`NETWORK_ERROR`, `TLS_ERROR`, `TIMEOUT`, `INVALID_RESPONSE`) и безопасное обобщённое сообщение. Не сохранять и не показывать `$e->getMessage()`, `HttpClient::getError()`, raw response body, URL целиком или заголовки. Не включать `HttpDebug::REQUEST_HEADERS`, `REQUEST_BODY`, `RESPONSE_HEADERS`, `RESPONSE_BODY`; `debugLevel=0` оставить. На границе activity перехватывать ожидаемые `ClientExceptionInterface`/`Throwable`, не позволяя исключению прерывать жизненный цикл без нормализованного результата. Внутренний logger Bitrix всё равно может записать сетевую причину; отдельно проверить настройки `Diag\\Logger` и журналы целевой коробки.
+
+**Ограничение:** это поведение опубликованного Main 25.700.0, не доказательство точного поведения целевой коробки. Точные сообщения PHP/libcurl и фактическое место записи логов зависят от runtime/окружения.
