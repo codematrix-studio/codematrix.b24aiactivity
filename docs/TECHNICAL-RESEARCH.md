@@ -873,3 +873,61 @@
 - Поиск Activity-файла: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/findactivityfile
 - Подключение Activity-файла и `include_once`: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/includeactivityfile
 - Копирование memoized описания: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/copyoffiledescription
+
+
+
+### 10.8. Разные пути: список в дизайнере, загрузка шаблона и восстановление процесса
+
+Повторная сверка `runtime.php` из ветки `source` уточняет три независимых этапа.
+
+**1. Получение доступных действий и RETURN**
+
+`CBPRuntime::searchActivitiesByType()`:
+- нормализует тип;
+- получает Activity Searcher через `Bitrix\\Bizproc\\Internal\\Service\\Container`;
+- вызывает `searchByType($type, $documentType)`;
+- применяет `computeDescriptionFilter($documentType)`;
+- сортирует результат для типов, отличных от CONDITION;
+- возвращает массив описаний.
+
+Внешний опубликованный исходник `Bitrix\\Bizproc\\Activity\\PropertiesDialog` (версия документации 25.700.0) показывает отдельное применение этого API для получения RETURN: `getReturnProperties()` вызывает `searchActivitiesByType('activity', $documentType)`, после чего извлекает RETURN из описаний уже размещённых дочерних действий шаблона. Это подтверждает, что описание действия и его RETURN могут использоваться при построении диалога свойств и выборе результатов предыдущих действий.
+
+Ограничение: сам дизайнер, его AJAX/HTTP handlers и клиентский код в snapshot отсутствуют. Поэтому нельзя утверждать точный endpoint, UI-компонент или что все запросы дизайнера проходят через один и тот же handler. Подтверждён серверный runtime API и его использование для RETURN во внешнем опубликованном PropertiesDialog, но не весь UI-маршрут.
+
+**2. Создание нового экземпляра из сохранённого шаблона**
+
+В snapshot `CBPRuntime::createWorkflow()`:
+- получает `CBPWorkflowTemplateLoader::GetLoader()`;
+- вызывает `LoadWorkflow($workflowTemplateId)`;
+- получает корневое действие и типы переменных/параметров;
+- затем инициализирует объект `CBPWorkflow`.
+
+Внешний опубликованный исходник `CBPWorkflowTemplateLoader` версии 25.700.0 показывает, что `loadWorkflow()` читает из хранилища поля TEMPLATE, VARIABLES и PARAMETERS и передаёт их в `loadWorkflowFromArray()`; тот вызывает `parseWorkflowTemplate()` для построения дерева Activity. Это сравнительный материал другой публикации, а не доказательство внутренностей загрузчика в snapshot. В самом snapshot вызов `LoadWorkflow()` подтверждён, реализация загрузчика отсутствует.
+
+**3. Восстановление уже сохранённого экземпляра**
+
+В snapshot `CBPRuntime::getWorkflow()` при отсутствии экземпляра в локальном массиве runtime:
+- создаёт объект workflow через `getWorkflowInstance()`;
+- вызывает `$workflow->getPersister()->LoadWorkflow($workflowId, $silent)`;
+- проверяет корневое действие;
+- вызывает `reload($rootActivity)`;
+- сохраняет объект в массиве `$this->workflows`.
+
+Отдельно `unserializeWorkflowStream()` сначала читает из потока список использованных кодов Activity, вызывает `includeActivityFile()` для каждого кода, формирует список разрешённых классов с учётом загруженных Activity и только затем десериализует поток. Это прямое подтверждение, что восстановление сохранённого состояния требует загрузки классов, а не только получения описаний для дизайнера.
+
+**Следствие для жизненного цикла**
+
+Нельзя сводить проверку к одному вопросу «видно ли действие в дизайнере». Нужны независимые проверки:
+1. действие присутствует в списке доступных Activity для нужного document type;
+2. описание и RETURN доступны в диалоге настройки;
+3. новый workflow загружает шаблон и создаёт объект действия;
+4. сохранённый экземпляр восстанавливается из persisted stream и загружает класс действия;
+5. выполнение работает в отдельном worker/process, если конкретная коробка использует такой путь.
+
+Разные HTTP requests обычно имеют отдельные PHP runtime objects, но snapshot не описывает конфигурацию PHP-FPM/Apache, фоновых агентов и очередей целевой коробки. Не утверждать, что дизайнер и worker обязательно используют разные процессы, и не обещать, что обновление файла немедленно попадёт в долгоживущий worker. Это нужно установить на целевой коробке.
+
+**Что остаётся внешним справочным материалом**
+- Опубликованный `PropertiesDialog::getReturnProperties()`, версия 25.700.0: https://www.doc.budagov.ru/propertiesdialog_8php_source.html
+- Опубликованный `CBPWorkflowTemplateLoader::loadWorkflow()` и `loadWorkflowFromArray()`, версия 25.700.0: https://budagov.ru/doc/general_2workflowtemplateloader_8php_source.html
+
+Эти ссылки используются только для понимания связей API; приоритет имеет source snapshot целевой коробки. Для окончательного подтверждения дизайнерского UI-маршрута и worker lifecycle нужны соответствующие файлы целевой коробки или отдельная проверка на стенде.
