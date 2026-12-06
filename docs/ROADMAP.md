@@ -117,3 +117,6 @@
 - [x] По переданному `option.php` уточнить порядок: DB write → clear cache → `option_triggers.php` → `OnAfterSetOption_<name>` → `OnAfterSetOption`; оба события получают секретное `value`.
 - [ ] На целевой коробке провести полный аудит trigger-файлов и обработчиков событий, включая runtime-регистрации и постоянные регистрации в БД; установить, нет ли логирования/экспорта API key.
 - [ ] Установить назначение обфусцированного блока в переданном `option.php` (проверка `~PARAM_MAX_USERS` / `LICENSE_KEY` / HMAC и редирект на `license_restriction.php`); проверить связанный файл, не изменяя этот блок.
+
+- [x] По опубликованным исходникам Main 25.700.0 выявить публичный `HttpClient::setContextOptions()`: произвольные `ssl.verify_peer` / `ssl.verify_peer_name` могут ослабить TLS даже без `disableSslVerification()`. Socket handler передаёт контекст в PHP stream context; cURL handler и TLS options на целевой коробке остаются непроверенными. Для MVP не принимать внешний SSL context и оставить `useCurl=false`.
+- [ ] На целевой коробке проверить `setContextOptions()`, фактические TLS-параметры Socket/cURL handlers и отсутствие стороннего кода, меняющего TLS-контекст.
