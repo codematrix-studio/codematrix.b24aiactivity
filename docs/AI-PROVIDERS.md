@@ -79,7 +79,7 @@
 - VseGPT: https://vsegpt.ru/Docs/API
 - AITUNNEL: https://aitunnel.ru/docs
 - Ollama: https://github.com/ollama/ollama/blob/main/docs/api/openai-compatibility.mdx
-- vLLM: https://docs.vllm.ai/en/stable/serving/openai_compatible_server/
+- vLLM: https://docs.vllm.ai/en/stable/serving/online_serving/
 - LM Studio: https://lmstudio.ai/docs/developer/openai-compat
 - Yandex AI Studio: https://aistudio.yandex.ru/ru/docs/
 - GigaChat: https://developers.sber.ru/docs/ru/gigachat/guides/main
