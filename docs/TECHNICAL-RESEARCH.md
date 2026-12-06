@@ -1111,3 +1111,70 @@ Activity создаёт тот же `PropertiesDialog` и задаёт map, но
 - `bitrix/activities/bitrix/createworkgroup/createworkgroup.php`
 - `bitrix/activities/bitrix/absenceactivity/absenceactivity.php`
 - `bitrix/activities/bitrix/delayactivity/delayactivity.php`
+
+
+### 10.17. Валидация свойств и ошибки: сохранение шаблона против runtime
+
+Проверены bitrix/modules/bizproc/lib/activity/baseactivity.php и реализации штатных Activity randomstringactivity, absenceactivity, createdocumentactivity, delayactivity, codeactivity. Выводы относятся к коду этих Activity и базовому классу из snapshot; реализация UI-диспетчера дизайнера и общего workflow engine в snapshot отсутствует.
+
+#### 1. Проверка при сохранении настроек (design-time)
+
+У современного BaseActivity::getPropertiesDialogValues() последовательность следующая:
+
+1. Создаётся PropertiesDialog, извлекаются значения через extractPropertiesValues().
+2. Ошибки FieldType/DocumentService преобразуются в массивы code, message, parameter.
+3. Если извлечение прошло успешно, вызывается static::ValidateProperties() с текущим пользователем.
+4. При непустом массиве ошибок метод возвращает false; узел шаблона не обновляется.
+5. Только при отсутствии ошибок Properties записываются в найденный узел шаблона.
+
+BaseActivity::validateProperties() проверяет обязательные поля из карты (Required) через CBPHelper::isEmptyValue(), затем объединяет результат с parent::ValidateProperties(). Это статическая проверка конфигурации, а не проверка уже разрешённых runtime-значений.
+
+Классические Activity подтверждают тот же общий контракт, но реализуют его самостоятельно:
+- randomstringactivity формирует массив свойств из значений формы, вызывает ValidateProperties() и сохраняет узел только при отсутствии ошибок;
+- absenceactivity проверяет обязательные поля и права, а затем сохраняет значения;
+- delayactivity сначала преобразует поля формы в свойства, затем вызывает validateProperties();
+- codeactivity проверяет права текущего пользователя и непустой код до записи в шаблон.
+
+Формат ошибок в примерах — массивы с code, message и, где требуется, parameter. В современном BaseActivity ошибки извлечения FieldType имеют структуру Bitrix\Main\Error, затем адаптируются в этот формат. Конкретное отображение ошибок рядом с полями и поведение UI при ответе false нельзя подтвердить без исходников дизайнера/handlers.
+
+#### 2. Проверка и ошибки во время выполнения (runtime)
+
+BaseActivity::execute():
+- проверяет обязательные модули; при неуспехе сразу возвращает Closed;
+- вызывает prepareProperties(), затем checkProperties();
+- вызывает internalExecute() только если ErrorCollection пуст;
+- каждую ошибку из коллекции передаёт в logError($error->getMessage()), а тот записывает сообщение через WriteToTrackingService() с типом CBPTrackingType::Error;
+- после этого возвращает CBPActivityExecutionStatus::Closed.
+
+Следствия:
+- ошибка в ErrorCollection блокирует internalExecute(), но по этому коду сама по себе не переводит Activity в Faulted и не доказывает остановку всего БП;
+- штатный checkProperties() в базовом классе возвращает пустую коллекцию; runtime-валидация должна быть реализована в переопределении checkProperties() или внутри internalExecute();
+- исключение из internalExecute() в показанном BaseActivity::execute() не перехватывается общим catch;
+- сообщение ErrorCollection целиком попадает в tracking. Поэтому туда нельзя помещать текст исключения провайдера, URL с секретами, prompt, request/response body, токены или stack trace.
+
+У прямых наследников CBPActivity нет автоматического контракта BaseActivity. Примеры показывают различия:
+- absenceactivity при отсутствии модулей или настроенного инфоблока возвращает Closed; результат CIBlockElement::Add() в рассмотренном участке не проверяется;
+- delayactivity использует Executing для подписки на Scheduler и отдельный внешний event lifecycle; это не образец синхронной AI Activity;
+- codeactivity выполняет eval() с подавлением ошибок оператором @ и затем возвращает Closed. Это пример поведения конкретной штатной Activity, а не рекомендуемый шаблон обработки ошибок.
+
+#### 3. Практический контракт для AI Activity
+
+- На этапе сохранения проверять структуру профиля/модели, допустимые значения настроек и обязательность промпта; не обращаться к AI-провайдеру и не отправлять тестовый запрос автоматически.
+- На runtime отдельно проверять разрешённое значение промпта: фактический тип, непустое содержимое и максимальную длину. Ошибки design-time не заменяют эту проверку.
+- Для современного BaseActivity возвращать из checkProperties() / internalExecute() только безопасные фиксированные сообщения и внутренние коды. Исключения транспорта/JSON/провайдера преобразовывать в заранее определённые категории ошибок; исходный текст исключения не передавать в ErrorCollection.
+- Не считать Closed признаком успешного ответа. Успех должен определяться внутренним результатом вызова и только после полной проверки ответа присваиваться RETURN.
+- Перед каждым выполнением очищать RETURN; при любой ошибке не оставлять результат предыдущего запуска.
+- Семантику ошибки для пользователя БП выбрать отдельно: текущий базовый контракт записывает tracking error и закрывает Activity. Если требуется гарантированное прерывание/ошибка workflow, это нужно доказать и проверить на целевой коробке, а не предполагать по записи tracking.
+- Не включать prompt, разрешённые значения, API key, request/response body и stack trace в tracking/debug.
+
+#### 4. Что не подтверждено snapshot
+
+Не представлены designer dispatcher/handlers, общий workflow engine и обработчик результата Activity на уровне workflow. Поэтому не установлены: UI-поведение при GetPropertiesDialogValues() === false, отображение parameter у конкретного поля, глобальная реакция workflow на tracking error, и точная семантика необработанного исключения на целевой версии. Эти вопросы остаются проверками стенда.
+
+Проверенные файлы source:
+- bitrix/modules/bizproc/lib/activity/baseactivity.php
+- bitrix/activities/bitrix/randomstringactivity/randomstringactivity.php
+- bitrix/activities/bitrix/absenceactivity/absenceactivity.php
+- bitrix/activities/bitrix/createdocumentactivity/createdocumentactivity.php
+- bitrix/activities/bitrix/delayactivity/delayactivity.php
+- bitrix/activities/bitrix/codeactivity/codeactivity.php
