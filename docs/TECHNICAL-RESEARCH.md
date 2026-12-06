@@ -36,16 +36,18 @@
 
 ## 4. Обнаружение и размещение activity
 
-Runtime делегирует поиск сервису `ActivitySearcher`. Реализация Searcher и его регистрация отсутствуют в просмотренном source-снимке целевого Bizproc 26.200.0.
+В source-снимке Bizproc 26.200.0 `CBPRuntime` делегирует обнаружение activity сервису `ActivitySearcher`:
+- `includeActivityFile()` вызывает `getActivitySearcherService()->includeActivityFile()`;
+- `searchActivitiesByType()` использует тот же сервис и `searchByType()`;
+- `getActivityReturnProperties()` получает описание activity, читает `RETURN` и нормализует типы через `Bizproc\FieldType::normalizeProperty()`.
 
-Опубликованный Searcher 26.1400.0 и исторический Runtime 25.700.0 показывают каталоги `/local/activities`, `/local/activities/custom`, `/bitrix/activities/custom`, `/bitrix/activities/bitrix` и `/bitrix/modules/bizproc/activities`. Это не доказательство, что все пути присутствуют в целевой версии.
+Сам класс Searcher отсутствует в доступном source-снимке по ожидаемому пути `bitrix/modules/bizproc/lib/Runtime/ActivitySearcher/Searcher.php`. Поэтому каталоги обнаружения, приоритеты, кеширование и фактическую реализацию нельзя выводить из этого snapshot. Это остаётся read-only задачей на целевой VM.
 
-Официальный курс Bitrix, обновлённый 24.03.2026, прямо указывает `/bitrix/activities/custom/<activity>/` как путь пользовательских действий и сообщает, что собственные действия в этом пространстве не затрагиваются обновлениями модуля Bizproc.
+Официальный курс Bitrix, обновлённый 24.03.2026, указывает `/bitrix/activities/custom/<activity>/` как путь пользовательских действий. Это официальная инструкция, но она сама по себе не подтверждает поведение Searcher именно установленного Bizproc 26.200.0.
 
-Дополнительный source-факт: установщик Bestrank AI Коннектор в `install/index.php` копирует каталог `install/activities` в `/local/activities/`. Это подтверждает выбор пути конкретным сторонним модулем, но не подтверждает, что Searcher установленного Bizproc 26.200.0 обнаруживает этот путь. Детали source-аудита — [COMPETITORS.md, раздел 10](COMPETITORS.md).
+Дополнительный source-факт: установщик Bestrank AI Коннектор копирует `install/activities` в `/local/activities/`. Это выбор пути конкретным сторонним модулем, не доказательство, что целевой Searcher обнаруживает этот каталог. Детали — [COMPETITORS.md, раздел 10](COMPETITORS.md).
 
-**Решение о каталоге не принято.** До разработки установщика необходимо подтвердить фактические каталоги Searcher целевой версии. Не копировать activity одновременно в несколько каталогов и не выбирать `/local` только по опубликованному примеру более новой версии.
-
+**Решение о каталоге не принято.** Не копировать activity одновременно в несколько каталогов и не выбирать `/local` только по примеру стороннего модуля или более новой версии платформы.
 ## 5. Открытые технические вопросы
 
 1. **Обнаружение:** фактическая реализация Searcher, список каталогов, порядок, кеширование и обновление кеша на Bizproc 26.200.0.
