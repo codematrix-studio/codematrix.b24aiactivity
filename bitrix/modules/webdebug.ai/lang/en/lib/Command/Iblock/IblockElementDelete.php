@@ -1,0 +1,8 @@
+<?php
+
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_ELEMENT_DELETE_TITLE'] = 'Delete element';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_ELEMENT_DELETE_DESCRIPTION'] = 'Deletes an iblock element by ID.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_ELEMENT_DELETE_PARAM_ID'] = 'Element ID.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_ELEMENT_DELETE_ERROR_MODULE'] = 'The information block module is unavailable.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_ELEMENT_DELETE_ERROR_ELEMENT_NOT_FOUND_DELETE'] = 'Element #ID# was not found or you have no permission to delete it.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_ELEMENT_DELETE_ERROR_DELETE'] = 'Failed to delete the element.';

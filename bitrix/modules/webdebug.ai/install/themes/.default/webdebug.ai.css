@@ -1,0 +1,20 @@
+.wd-ai-admin__placeholder {
+	background: #fff;
+	border: 1px dashed #c7c7c7;
+	padding: 32px;
+	text-align: center;
+}
+
+.webdebug_ai_menu_icon {
+	background: url("data:image/webp;base64,UklGRnYDAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSO0AAAABkHJt27HZuq+xI+OsabZtm81WcjOa7Um2m20z2p694+fveZ6ImAAQxtw9pYOlCYfD4TiwyBYoY6EjYMoC3s8fwWA7fwaGctrmdje/bo66ClSU0+aeOCKfp6IliGIfOYTXwQRVHIqFYiVzqMaLIcGhLCNMsWKb1n6lCgDpUw7DKzkgisM0Fqhh0wI0sOkAMtjkAKpsNAHY7j/Qejp0hlCZAToTshAtu0ljXwFiF9+TPJaDVForZUXUZpa2LMiNBu5EPY7agNybQxhGtktyTbZFckHmQRJMhkzxCkDTZU/UqR8oB/ac//t/3RsBsQEAVlA4IGICAAAQDQCdASogACAAPpE8mEgloyKhKA1QsBIJbACxJUE6X+AOMBogH9r6gDeH/2w/bn2a7s7+x/hB1jpueSczjxkXf975Pvnf/pe4F+oH/B4E39bmthvQpSTMWuCUuh0rVQSMl4RVtX/ukCsB/W4RVKjgAAD+/3yB/tOwnz4OAoFEDMa3ovQU2WGY7MH+P+vPffOvzcU+lf23RJPWKKQbHTjDp/5E//8DLfG128HP7XdhSO6xuZVLMvhr7H4KLlsOQamutnzv//XS/t0PYdn7ECacM8PxHSe9x6x83Hzm0KeNzTH+Jj+CgHxoe1/I8f95+H1hf+MtK242zNZ7YMGThWLE4EzxO4+xH/dbCsfBmytZNx3Gph76HBuWhXf8rygW1ce0Xdt3Cqqwva60wzfoAuhxQqlLmrcXkLXXBqSevcXG8mY0i3XVAS/CT/wZ4U+K0mu66If9H/8iv5aHunaf9z8qsOv2Re+hexUoabC5dvdAekX/+CVruocul21c/h9vmpzrSA7w/gVb8G3DdAwRA5lfQfujiUKB7Uk5milqHfkPWLoqvFn6Ovv398Cbak/3Ow8eFHP5KDOHilJ9//Er/oMqh9f7+oh/5QWuKTpbK0WX30S/XdqJwh+xYzpPeTXTUn0V2yGnHc7PbXBz268rft5+F0MqxfZWkH6WSwZjiD/VNi0qWIoqwGicL6dRp4edpjPJuOxKFZ1UbF35umftWpyZaPuYnAsUO/q85OuUICGf3J36itFL/Sqng5KiC9aBUQdaOeyqEUpjKGfxZbanwb+O8lofZ+M9CLoLX758bNRIoAAA") center center /24px no-repeat;
+}
+
+.wd-ai-admin__placeholder-title {
+	font-size: 16px;
+	font-weight: bold;
+	margin-bottom: 8px;
+}
+
+.wd-ai-admin__placeholder-text {
+	color: #666;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI генерация ИИ-контента для SEO и GEO — Настройки</title>
+  <link rel="stylesheet" href="../../install/css/ai.generator/style.css" />
+</head>
+<body class="ai-generator-module" data-ai-page="settings">
+  <div class="ai-generator-module__inner">
+    <main class="ai-generator-module__main">
+
+      <div data-ai-tab-root class="mt-lg">
+        <div class="ui-tabs" data-ai-tabs>
+          <button type="button" class="ui-tabs__tab ui-tabs__tab--active" data-tab="openrouter">OpenRouter</button>
+          <button type="button" class="ui-tabs__tab" data-tab="openai">OpenAI</button>
+          <button type="button" class="ui-tabs__tab" data-tab="gemini">Gemini</button>
+          <button type="button" class="ui-tabs__tab" data-tab="anthropic">Anthropic</button>
+          <button type="button" class="ui-tabs__tab" data-tab="deepseek">DeepSeek</button>
+          <button type="button" class="ui-tabs__tab" data-tab="gigachat">GigaChat</button>
+          <button type="button" class="ui-tabs__tab" data-tab="cron">Агенты</button>
+          <button type="button" class="ui-tabs__tab" data-tab="access">Доступ</button>
+        </div>
+
+        <div class="ui-tabs__panel ui-tabs__panel--active" data-tab-panel="openrouter" data-ai-settings-provider-panel="openrouter"></div>
+        <div class="ui-tabs__panel" data-tab-panel="openai" data-ai-settings-provider-panel="openai"></div>
+        <div class="ui-tabs__panel" data-tab-panel="gemini" data-ai-settings-provider-panel="gemini"></div>
+        <div class="ui-tabs__panel" data-tab-panel="anthropic" data-ai-settings-provider-panel="anthropic"></div>
+        <div class="ui-tabs__panel" data-tab-panel="deepseek" data-ai-settings-provider-panel="deepseek"></div>
+        <div class="ui-tabs__panel" data-tab-panel="gigachat" data-ai-settings-provider-panel="gigachat"></div>
+
+        <div class="ui-tabs__panel" data-tab-panel="cron">
+          <div class="ai-card" data-ai-settings-agent>
+            <div class="ai-card__header"><span class="ai-card__title">Фоновые задачи</span></div>
+            <div class="ai-card__body ui-form">
+              <div class="ui-form-row ui-form-row--inline">
+                <label class="ui-form-label">
+                  <span class="ai-label-with-help">
+                    Обработка очереди
+                    <span class="ai-help-tooltip" data-tooltip="Включает или отключает агент Bitrix, который обрабатывает очередь генерации в фоне." tabindex="0" role="note" aria-label="Включает или отключает агент Bitrix, который обрабатывает очередь генерации в фоне.">?</span>
+                  </span>
+                </label>
+                <button type="button" class="ui-toggle ui-toggle--on" data-ai-settings-agent-enabled aria-label="Вкл"></button>
+                <span class="text-muted">Включить агент Bitrix</span>
+              </div>
+              <div class="ai-provider-select__row">
+                <div class="ui-form-row">
+                  <label class="ui-form-label">
+                    <span class="ai-label-with-help">
+                      Интервал агента (сек)
+                      <span class="ai-help-tooltip" data-tooltip="Как часто агент Bitrix забирает задачи из очереди (в секундах)." tabindex="0" role="note" aria-label="Как часто агент Bitrix забирает задачи из очереди (в секундах).">?</span>
+                    </span>
+                  </label>
+                  <input class="ui-form-input" type="number" data-ai-settings-agent-interval min="60" />
+                </div>
+                <div class="ui-form-row">
+                  <label class="ui-form-label">
+                    <span class="ai-label-with-help">
+                      Batch size
+                      <span class="ai-help-tooltip" data-tooltip="Сколько элементов очереди обрабатывается за один запуск агента." tabindex="0" role="note" aria-label="Сколько элементов очереди обрабатывается за один запуск агента.">?</span>
+                    </span>
+                  </label>
+                  <input class="ui-form-input" type="number" data-ai-settings-batch-size min="1" max="100" />
+                </div>
+              </div>
+              <div class="ai-provider-select__row">
+                <div class="ui-form-row">
+                  <label class="ui-form-label">
+                    <span class="ai-label-with-help">
+                      Лимит активных заданий
+                      <span class="ai-help-tooltip" data-tooltip="Максимальное число заданий в статусе «в процессе» одновременно." tabindex="0" role="note" aria-label="Максимальное число заданий в статусе «в процессе» одновременно.">?</span>
+                    </span>
+                  </label>
+                  <input class="ui-form-input" type="number" data-ai-settings-max-jobs min="1" />
+                </div>
+                <div class="ui-form-row">
+                  <label class="ui-form-label">
+                    <span class="ai-label-with-help">
+                      Retry count
+                      <span class="ai-help-tooltip" data-tooltip="Сколько раз повторять обработку элемента при ошибке." tabindex="0" role="note" aria-label="Сколько раз повторять обработку элемента при ошибке.">?</span>
+                    </span>
+                  </label>
+                  <input class="ui-form-input" type="number" data-ai-settings-retry-count min="0" />
+                </div>
+              </div>
+              <div class="ai-provider-select__row">
+                <div class="ui-form-row">
+                  <label class="ui-form-label">
+                    <span class="ai-label-with-help">
+                      Retry delay (сек)
+                      <span class="ai-help-tooltip" data-tooltip="Пауза между повторными попытками обработки элемента (в секундах)." tabindex="0" role="note" aria-label="Пауза между повторными попытками обработки элемента (в секундах).">?</span>
+                    </span>
+                  </label>
+                  <input class="ui-form-input" type="number" data-ai-settings-retry-delay min="0" />
+                </div>
+                <div class="ui-form-row">
+                  <label class="ui-form-label">
+                    <span class="ai-label-with-help">
+                      При ошибке API
+                      <span class="ai-help-tooltip" data-tooltip="Остановить только текущий товар или всё задание при ошибке ответа API." tabindex="0" role="note" aria-label="Остановить только текущий товар или всё задание при ошибке ответа API.">?</span>
+                    </span>
+                  </label>
+                  <select class="ui-form-input" data-ai-settings-on-error>
+                    <option value="stop_item">Остановить только товар</option>
+                    <option value="stop_all">Остановить всё задание</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ui-alert ui-alert--warning">Убедитесь, что на сервере настроены агенты Bitrix.</div>
+              <div class="ui-form-row mt-md">
+                <label class="ui-form-label">
+                  <span class="ai-label-with-help">
+                    Общий лимит токенов
+                    <span class="ai-help-tooltip" data-tooltip="Лимит потребления токенов по всем провайдерам. 0 — без ограничения." tabindex="0" role="note" aria-label="Лимит потребления токенов по всем провайдерам. 0 — без ограничения.">?</span>
+                  </span>
+                </label>
+                <input class="ui-form-input" type="number" data-ai-settings-token-limit min="0" />
+              </div>
+              <div class="ui-form-row">
+                <label class="ui-form-label">
+                  <span class="ai-label-with-help">
+                    Использовано токенов (все провайдеры)
+                    <span class="ai-help-tooltip" data-tooltip="Суммарное число токенов, списанных по всем провайдерам с момента установки или последнего сброса." tabindex="0" role="note" aria-label="Суммарное число токенов, списанных по всем провайдерам с момента установки или последнего сброса.">?</span>
+                  </span>
+                </label>
+                <div class="text-muted" data-ai-settings-tokens-used>—</div>
+              </div>
+              <div class="ui-form-row">
+                <label class="ui-form-label">
+                  <span class="ai-label-with-help">
+                    Срок хранения истории (дней)
+                    <span class="ai-help-tooltip" data-tooltip="Записи истории генераций старше указанного срока автоматически удаляются." tabindex="0" role="note" aria-label="Записи истории генераций старше указанного срока автоматически удаляются.">?</span>
+                  </span>
+                </label>
+                <input class="ui-form-input" type="number" data-ai-settings-history-days min="1" />
+              </div>
+              <div class="ai-toolbar-actions">
+                <button type="button" class="ui-btn ui-btn--primary" data-ai-settings-save-agent>Сохранить</button>
+              </div>
+              <p class="ai-settings-save-status" data-ai-settings-save-status="agent" hidden role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-tabs__panel" data-tab-panel="access">
+          <div class="ai-card" data-ai-settings-access-security hidden>
+            <div class="ai-card__header"><span class="ai-card__title">Безопасность исходящих запросов</span></div>
+            <div class="ai-card__body ui-form">
+              <div class="ui-form-row">
+                <label class="ui-form-label">
+                  <span class="ai-label-with-help">
+                    <span class="ui-checkbox">
+                      <input type="checkbox" data-ai-settings-allow-internal-urls />
+                      <span>Разрешить внутренние URL (self-hosted LLM, локальный SEO API)</span>
+                    </span>
+                    <span class="ai-help-tooltip" data-tooltip="Разрешает base URL на localhost и частные IP. Только для администратора Bitrix. По умолчанию выключено." tabindex="0" role="note" aria-label="Разрешает base URL на localhost и частные IP.">?</span>
+                  </span>
+                </label>
+                <p class="text-muted">Используйте для корпоративных установок с self-hosted LLM или внутренним API. Публичные адреса работают без этой опции.</p>
+              </div>
+            </div>
+          </div>
+          <div class="ai-card">
+            <div class="ai-card__header"><span class="ai-card__title">Доступ к модулю</span></div>
+            <div class="ai-card__body ui-form">
+              <div class="ui-form-row">
+                <label class="ui-form-label">
+                  <span class="ai-label-with-help">
+                    Группы пользователей Bitrix
+                    <span class="ai-help-tooltip" data-tooltip="Пользователи из выбранных групп видят модуль в меню. Без доступа к модулю пункт меню скрыт." tabindex="0" role="note" aria-label="Пользователи из выбранных групп видят модуль в меню. Без доступа к модулю пункт меню скрыт.">?</span>
+                  </span>
+                </label>
+                <select
+                  class="ui-form-input ai-settings-groups-select"
+                  data-ai-settings-module-groups
+                  multiple
+                  size="8"
+                  aria-label="Группы с доступом к модулю"
+                ></select>
+                <p class="ai-settings-groups-select__hint text-muted">Удерживайте Ctrl (Cmd на Mac), чтобы выбрать несколько групп. По умолчанию после установки — только администраторы.</p>
+              </div>
+              <div class="ai-settings-page-access">
+                <div class="ai-generation-form__section-title">Доступ к разделам модуля</div>
+                <p class="text-muted ai-settings-page-access__hint">
+                  Для каждой страницы укажите группы с доступом. Пустой список — доступ для всех групп с доступом к модулю.
+                </p>
+                <div class="ai-settings-page-access__list" data-ai-settings-page-access-list></div>
+              </div>
+              <div class="ai-toolbar-actions">
+                <button type="button" class="ui-btn ui-btn--primary" data-ai-settings-save-access>Сохранить</button>
+              </div>
+              <p class="ai-settings-save-status" data-ai-settings-save-status="access" hidden role="status"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="../../install/js/ai.generator/hcaig.api.js"></script>
+  <script src="../../install/js/ai.generator/ai.generator.js"></script>
+</body>
+</html>

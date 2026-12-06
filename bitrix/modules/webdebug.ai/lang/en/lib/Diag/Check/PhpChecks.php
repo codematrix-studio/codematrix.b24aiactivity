@@ -1,0 +1,30 @@
+<?php
+
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_EXTENSIONS'] = 'PHP extensions and functions';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_VERSION'] = 'PHP version';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_SETTINGS'] = 'PHP settings';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_MBSTRING'] = 'Mbstring';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_PCRE'] = 'PCRE limits';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_GD'] = 'GD library';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_COMPRESSION'] = 'Zlib compression';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MISSING_EXTENSIONS'] = 'Required functions or extensions are missing.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_ALL_EXTENSIONS'] = 'All required functions and extensions are available.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_VERSION_FAIL'] = 'PHP version is below the minimum.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_VERSION_OK'] = 'PHP version is supported.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_CURRENT'] = 'Current version: #CURRENT#, minimum: #REQUIRED#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_INI_VALUE'] = '#NAME#: current value #CURRENT#, required #REQUIRED#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_INI_MIN'] = '#NAME#: current value #CURRENT#, minimum #REQUIRED#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_DECIMAL_POINT'] = 'Locale decimal separator must be a dot, current: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_SETTINGS_FAIL'] = 'PHP settings contain errors.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_SETTINGS_WARN'] = 'Some PHP settings have non-recommended values.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_SETTINGS_OK'] = 'PHP settings are correct.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MBSTRING_MISSING'] = 'The mbstring extension is not installed.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MBSTRING_ENCODING'] = 'mbstring internal encoding differs from UTF-8: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MBSTRING_OK'] = 'Mbstring is configured correctly.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_PCRE_WARN'] = 'PCRE limits are low, regular expressions may fail.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_PCRE_OK'] = 'PCRE limits are sufficient.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_GD_MISSING'] = 'The GD library is unavailable.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_GD_NO_JPEG'] = 'GD lacks JPEG support.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_GD_OK'] = 'The GD library is available.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_ZLIB_MISSING'] = 'Zlib functions are unavailable.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_ZLIB_OK'] = 'Zlib compression is available.';

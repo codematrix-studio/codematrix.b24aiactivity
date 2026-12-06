@@ -1,0 +1,3 @@
+<?php
+
+$MESS['WD_AI_CONVERSATION_STORE_FORK_IMAGE_TITLE'] = 'image';

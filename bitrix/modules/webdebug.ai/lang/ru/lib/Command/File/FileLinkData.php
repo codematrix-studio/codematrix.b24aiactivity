@@ -1,0 +1,4 @@
+<?php
+
+$MESS['WD_AI_COMMAND_FILE_FILE_LINK_DATA_ERROR_SITE_NOT_FOUND'] = 'Сайт `#SITE_ID#` не найден.';
+$MESS['WD_AI_COMMAND_FILE_FILE_LINK_DATA_ERROR_LANG'] = 'Некорректный код языка.';

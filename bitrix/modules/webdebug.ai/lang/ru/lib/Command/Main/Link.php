@@ -1,0 +1,35 @@
+<?php
+
+$MESS['WD_AI_COMMAND_MAIN_LINK_TITLE'] = 'Админ-ссылки на объекты';
+$MESS['WD_AI_COMMAND_MAIN_LINK_DESCRIPTION'] = 'Возвращает админ-ссылки на объекты одним вызовом. Каждый объект передаётся строкой `тип:значение`: `element:123`, `file:/catalog/index.php`, `directory:/bitrix/templates/.default`, `site:s1`, `payment:<order_id>/<id>`. Поддерживаемые типы: `admin_page` — произвольная страница, `agent` — агент, `delivery` — служба доставки, `directory` — каталог, `element` — элемент инфоблока, `extra` — наценка, `file` — файл, `group` — группа пользователей, `iblock` — инфоблок, `iblock_type` — тип инфоблока, `measure` — единица измерения, `module_settings` — настройки модуля, `order` — заказ, `order_status` — статус заказа, `pay_system` — платёжная система, `payment` — оплата, `person_type` — тип плательщика, `price_type` — тип цены, `product` — товар, `rounding` — правило округления, `section` — раздел инфоблока, `shipment` — отгрузка, `site` — сайт, `store` — склад, `template` — шаблон сайта, `user` — пользователь, `vat` — ставка НДС.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_PARAM_OBJECTS'] = 'Объекты в формате `тип:значение`. Для `file` и `directory` значение — путь, для `payment` и `shipment` — `order_id/id`, для остальных — ID или код.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_PARAM_SITE_ID'] = 'ID сайта для типов `file` и `directory`; по умолчанию текущий или сайт по умолчанию.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_OBJECTS'] = 'Передавай все объекты одним вызовом в `objects`; для каждого элемента вернётся `url` или `error`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_CODE'] = 'Для `site`, `iblock_type`, `order_status`, `module_settings` и `admin_page` после `:` передавай строковый код.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_ORDER_ID'] = 'Для `payment` и `shipment` используй `тип:<order_id>/<id>`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_ID'] = 'Сначала получи ID объекта через команды чтения, если он неизвестен.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_URL'] = 'Используй `url` из результата без изменений.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_OBJECTS'] = 'Передай хотя бы один объект для построения ссылки.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_OBJECT_FORMAT'] = 'Укажи объект в формате `тип:значение`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_OBJECT_VALUE'] = 'Для типа `#TYPE#` укажи значение после `:`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_TYPE'] = 'Неизвестный тип объекта.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ID'] = 'Для типа `#TYPE#` укажи числовой ID.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ORDER_ID'] = 'Для типа `#TYPE#` укажи `order_id/id`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_USER_ACCESS'] = 'Недостаточно прав для просмотра пользователей.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_GROUP_ACCESS'] = 'Недостаточно прав для просмотра групп.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_MODULE_ACCESS'] = 'Недостаточно прав для чтения модуля `#MODULE_ID#`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_IBLOCK_MODULE'] = 'Модуль инфоблоков недоступен.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ELEMENT_NOT_FOUND'] = 'Элемент ##ID# не найден или нет доступа.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_PRODUCT_NOT_FOUND'] = 'Товар ##ID# не найден в каталоге.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ELEMENT_URL'] = 'Не удалось построить ссылку для элемента ##ID#.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_IBLOCK_NOT_FOUND'] = 'Инфоблок ##ID# не найден или нет доступа.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_IBLOCK_TYPE'] = 'Не удалось определить тип инфоблока ##ID#.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_SECTION_NOT_FOUND'] = 'Раздел ##ID# не найден или нет доступа.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_SECTION_URL'] = 'Не удалось построить ссылку для раздела ##ID#.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_NOT_SUPPORTED'] = 'Для типа `#TYPE#` ссылка не поддерживается.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_SYMLINK'] = 'Символические ссылки не поддерживаются.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_NOT_DIR'] = 'Указанный путь не является каталогом.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_NOT_FILE'] = 'Указанный путь не является файлом.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_RIGHTS'] = 'Недостаточно прав Битрикса для этого пути.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_READABLE'] = 'Недостаточно прав сервера: путь недоступен для чтения.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ACCESS'] = 'Недостаточно прав.';

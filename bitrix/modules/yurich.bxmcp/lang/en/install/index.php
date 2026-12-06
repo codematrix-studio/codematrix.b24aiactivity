@@ -1,0 +1,19 @@
+<?php
+$MESS['MCP_GATEWAY_MODULE_NAME'] = 'bxmcp: ChatGPT, Claude and other AI for your site';
+$MESS['MCP_GATEWAY_MODULE_DESC'] = 'Connects your site to AI assistants (ChatGPT, Claude): publish articles, change prices, stock, page texts, SEO. Works together with an external paid gateway service, see the description for details.';
+$MESS['MCP_GATEWAY_PARTNER_NAME'] = 'yurich.dev';
+$MESS['MCP_ERR_MAIN_VERSION'] = 'Main module version 20.0.0 or higher is required.';
+$MESS['MCP_INSTALL_TITLE'] = 'Installing the bxmcp module';
+$MESS['MCP_UNINSTALL_TITLE'] = 'Uninstalling the bxmcp module';
+$MESS['MCP_UNINSTALLED_TITLE'] = 'The bxmcp module was removed';
+$MESS['MCP_STEP_SUCCESS_TITLE'] = 'The bxmcp module is installed';
+$MESS['MCP_STEP_SUCCESS_DESC'] = 'One step is left: connect the site to the service. It takes about two minutes and there are no keys or passwords to copy.';
+$MESS['MCP_GOTO_SETTINGS'] = 'Open the module settings';
+$MESS['MCP_UNSTEP1_WARNING'] = 'You are about to uninstall the bxmcp module. Choose whether to keep the settings and the key:';
+$MESS['MCP_SAVE_DATA'] = 'Keep module settings (key and infoblock access)';
+$MESS['MCP_PROCEED_UNINSTALL'] = 'Uninstall module';
+$MESS['MCP_UNSTEP2_SUCCESS'] = 'The bxmcp module was removed. Your own site files were not touched.';
+$MESS['MCP_BACK_TO_MODULES'] = 'Back to the module list';
+$MESS['MCP_ERR_PHP_VERSION'] = 'The module needs PHP 8.2 or newer; this site runs PHP #VERSION#. Update PHP in the hosting panel and install again.';
+$MESS['MCP_STEP_NEXT_ACCESS'] = 'Open the module settings: the “Connecting” tab is already open. Check which site sections the assistant may work with.';
+$MESS['MCP_STEP_NEXT_CONNECT'] = 'Press “Connect to the AI assistant”, sign in or create an account and confirm the connection. Then add the connector to ChatGPT or Claude: the account shows the address and steps.';

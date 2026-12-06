@@ -1,0 +1,31 @@
+<?php
+
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_TITLE'] = 'Add order';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_DESCRIPTION'] = 'Creates an order with products for a user.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_USER_ID'] = 'Customer ID.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_SITE_ID'] = 'Site ID. Defaults to the default site.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_PERSON_TYPE_ID'] = 'Payer type ID from `sale:person-type.list`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_CURRENCY'] = 'Order currency code. Defaults to the site currency.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_STATUS_ID'] = 'Initial order status.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_COMMENTS'] = 'Order comment.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_PROPERTIES'] = 'Order properties: property code and value.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_ITEMS'] = 'Order items.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_PRODUCT_ID'] = 'Catalog product or SKU ID.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_QUANTITY'] = 'Product quantity greater than zero.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_ITEMS'] = '`product_id` is the catalog product or SKU ID.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_USER'] = 'The user must exist; check it via `main:user.get`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_PERSON_TYPE'] = 'Take the payer type from `sale:person-type.list`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_CURRENCY'] = 'Currency may be omitted: the site currency is used.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_SEPARATE'] = 'Payments and shipments are created by separate commands.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_MODULE'] = 'The sale and catalog modules are unavailable.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ACCESS'] = 'Insufficient permissions to create an order.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_USER_REQUIRED'] = 'Customer is not specified.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_PERSON_TYPE_REQUIRED'] = 'Payer type is not specified.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ITEMS_REQUIRED'] = 'Order items are not specified.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_SITE_NOT_FOUND'] = 'Site ##ID# was not found.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_SITE_DEFAULT'] = 'Default site was not found.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ITEM_INVALID'] = 'An order item must contain valid `product_id` and `quantity`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ITEMS_UNAVAILABLE'] = 'No item is available for ordering.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_PROPERTY_NOT_FOUND'] = 'Order property #CODE# was not found.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_SAVE'] = 'Failed to create the order.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_LOST'] = 'Order was not found after creation.';

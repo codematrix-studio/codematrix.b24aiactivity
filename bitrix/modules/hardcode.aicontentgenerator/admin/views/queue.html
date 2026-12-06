@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI генерация ИИ-контента для SEO и GEO — Очередь заданий</title>
+  <link rel="stylesheet" href="../../install/css/ai.generator/style.css" />
+</head>
+<body class="ai-generator-module">
+  <div class="ai-generator-module__inner">
+    <main class="ai-generator-module__main">
+
+      <div class="ai-card ai-card--highlight mt-lg">
+        <div class="ai-card__header ai-queue-card__header">
+          <span class="ai-card__title">Очередь фоновых задач</span>
+        </div>
+        <div class="ai-card__body">
+          <div class="ai-filters-row ai-queue-toolbar" data-ai-queue-filters>
+            <div class="ai-queue-toolbar__main">
+              <div class="ui-form-row ai-queue-toolbar__filter">
+                <label class="ui-form-label">Статус задания</label>
+                <select class="ui-form-input" data-ai-queue-status-filter>
+                  <option value="">Все</option>
+                  <option value="running">В процессе</option>
+                  <option value="pending">В очереди</option>
+                  <option value="done">Завершено</option>
+                  <option value="skipped">Пропущено</option>
+                  <option value="error">Ошибка</option>
+                </select>
+              </div>
+              <div class="ai-queue-bulk-actions">
+                <button type="button" class="ui-btn ui-btn--secondary" data-ai-queue-refresh-status>Обновить статус</button>
+                <button type="button" class="ui-btn ui-btn--secondary" data-ai-queue-restart disabled>Перезапустить генерацию</button>
+                <button type="button" class="ui-btn ui-btn--danger" data-ai-queue-cancel disabled>Отменить генерацию</button>
+                <span class="text-muted" data-ai-queue-selected-count>выбрано 0 задач</span>
+              </div>
+            </div>
+            <div class="ui-form-row ai-queue-page-size">
+              <label class="ui-form-label">На странице</label>
+              <select class="ui-form-input" data-ai-queue-page-size>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+          </div>
+          <div class="adm-list-table-wrap">
+            <table class="adm-list-table ai-queue-table">
+              <colgroup>
+                <col class="ai-queue-col-check" />
+                <col class="ai-queue-col-expand" />
+                <col class="ai-queue-col-id" />
+                <col class="ai-queue-col-type" />
+                <col class="ai-queue-col-provider" />
+                <col class="ai-queue-col-progress" />
+                <col class="ai-queue-col-status" />
+                <col class="ai-queue-col-date-start" />
+                <col class="ai-queue-col-date-end" />
+                <col class="ai-queue-col-log" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th style="width:38px">
+                    <input type="checkbox" data-ai-queue-check-all aria-label="Выбрать все задания" />
+                  </th>
+                  <th style="width:42px"></th>
+                  <th>Задание</th>
+                  <th>Тип</th>
+                  <th>Провайдер</th>
+                  <th>Прогресс</th>
+                  <th>Статус</th>
+                  <th>Начало</th>
+                  <th>Окончание</th>
+                  <th>Логи</th>
+                </tr>
+              </thead>
+              <tbody data-ai-queue-tbody></tbody>
+            </table>
+          </div>
+          <p class="text-muted mt-sm" data-ai-queue-filter-empty hidden>Нет заданий с выбранным статусом</p>
+          <div class="ai-history-pagination ai-queue-pagination" data-ai-queue-pagination hidden></div>
+        </div>
+      </div>
+      <div class="ai-queue-preview-modal" data-ai-queue-preview-modal hidden>
+        <div class="ai-queue-preview-modal__backdrop" data-ai-queue-preview-close></div>
+        <div class="ai-queue-preview-modal__box" role="dialog" aria-modal="true" aria-labelledby="ai-queue-preview-title">
+          <div class="ai-queue-preview-modal__head">
+            <span id="ai-queue-preview-title" data-ai-queue-preview-title>Результат предпросмотра</span>
+            <button type="button" class="ui-sidepanel__close" data-ai-queue-preview-close aria-label="Закрыть">×</button>
+          </div>
+          <div class="ai-queue-preview-modal__body">
+            <p class="ai-result-preview__note text-muted" data-ai-queue-preview-note hidden></p>
+            <div data-ai-queue-preview-generated-block hidden>
+              <div class="ai-result-preview__generated-head">
+                <div class="ai-generation-form__section-title">Сгенерированный текст</div>
+                <div class="ai-segment-toggle ai-result-preview__view-toggle" data-ai-preview-view-toggle hidden role="group" aria-label="Режим просмотра результата">
+                  <button type="button" class="ai-segment-toggle__btn ai-segment-toggle__btn--active" data-ai-preview-view="text">HTML</button>
+                  <button type="button" class="ai-segment-toggle__btn" data-ai-preview-view="html">Текст</button>
+                </div>
+              </div>
+              <pre class="ai-result-preview__textarea ai-result-preview__source" data-ai-preview-text></pre>
+              <div class="ai-result-preview__html" data-ai-preview-html hidden></div>
+            </div>
+            <div data-ai-queue-preview-snippet-block hidden>
+              <div class="ai-generation-form__section-title">Превью генерации (Google snippet)</div>
+              <div class="ai-seo-snippet">
+                <div class="ai-seo-snippet__title" data-ai-queue-preview-title-snippet>Заголовок страницы товара</div>
+                <div class="ai-seo-snippet__url text-muted">—</div>
+                <p class="ai-seo-snippet__desc" data-ai-queue-preview-desc-snippet>Meta description появится после генерации.</p>
+              </div>
+            </div>
+            <div class="ai-generation-form__section-title">Было</div>
+            <div class="ai-diff-viewer ai-diff-viewer--single">
+              <div class="ai-diff-viewer__col">
+                <pre class="ai-diff-viewer__body ai-diff-viewer__body--before" data-ai-preview-before>—</pre>
+                <div class="ai-result-preview__html ai-diff-viewer__body ai-diff-viewer__body--before" data-ai-preview-before-html hidden></div>
+              </div>
+            </div>
+          </div>
+          <div class="ai-queue-preview-modal__foot">
+            <p class="ai-queue-preview-modal__status text-muted" data-ai-queue-preview-save-status hidden role="status"></p>
+            <button type="button" class="ui-btn ui-btn--success" data-ai-queue-preview-save>Сохранить результат</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../install/js/ai.generator/hcaig.api.js"></script>
+  <script src="../../install/js/ai.generator/ai.generator.js"></script>
+</body>
+</html>

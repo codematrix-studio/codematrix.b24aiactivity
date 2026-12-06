@@ -1,0 +1,16 @@
+/* Иконки пункта меню в разделе «Сервисы» */
+.adm-submenu-item-link-icon.hcaig_menu_icon,
+.adm-submenu-item-icon.hcaig_menu_icon,
+.adm-submenu-item-link-icon.hcaig_page_icon,
+.adm-submenu-item-icon.hcaig_page_icon,
+span.hcaig_menu_icon,
+span.hcaig_page_icon {
+  background-image: url(icons/hardcode.aicontentgenerator/favicon.png) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 18px 18px !important;
+}
+
+.adm-title-icon.hcaig_page_icon {
+  background-size: 32px 32px !important;
+}

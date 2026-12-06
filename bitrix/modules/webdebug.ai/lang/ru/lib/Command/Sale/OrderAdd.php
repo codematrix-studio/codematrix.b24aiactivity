@@ -1,0 +1,31 @@
+<?php
+
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_TITLE'] = 'Добавить заказ';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_DESCRIPTION'] = 'Создаёт заказ с товарами для пользователя.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_USER_ID'] = 'Идентификатор покупателя.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_SITE_ID'] = 'Идентификатор сайта. По умолчанию — сайт по умолчанию.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_PERSON_TYPE_ID'] = 'Идентификатор типа плательщика из `sale:person-type.list`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_CURRENCY'] = 'Код валюты заказа. По умолчанию — валюта сайта.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_STATUS_ID'] = 'Начальный статус заказа.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_COMMENTS'] = 'Комментарий к заказу.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_PROPERTIES'] = 'Свойства заказа: код свойства и значение.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_ITEMS'] = 'Товары заказа.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_PRODUCT_ID'] = 'ID товара или торгового предложения каталога.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_PARAM_QUANTITY'] = 'Количество товара больше нуля.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_ITEMS'] = '`product_id` — ID товара или торгового предложения из каталога.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_USER'] = 'Пользователь должен существовать; проверь его через `main:user.get`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_PERSON_TYPE'] = 'Тип плательщика бери из `sale:person-type.list`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_CURRENCY'] = 'Валюту можно не указывать: используется валюта сайта.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_HINT_SEPARATE'] = 'Оплаты и отгрузки создаются отдельными командами.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_MODULE'] = 'Модули sale и catalog недоступны.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ACCESS'] = 'Недостаточно прав для создания заказа.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_USER_REQUIRED'] = 'Не указан покупатель.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_PERSON_TYPE_REQUIRED'] = 'Не указан тип плательщика.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ITEMS_REQUIRED'] = 'Не указаны товары заказа.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_SITE_NOT_FOUND'] = 'Сайт #ID# не найден.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_SITE_DEFAULT'] = 'Сайт по умолчанию не найден.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ITEM_INVALID'] = 'Товар заказа должен содержать корректные `product_id` и `quantity`.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_ITEMS_UNAVAILABLE'] = 'Ни один товар недоступен для заказа.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_PROPERTY_NOT_FOUND'] = 'Свойство заказа #CODE# не найдено.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_SAVE'] = 'Не удалось создать заказ.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_ADD_ERROR_LOST'] = 'Заказ не найден после создания.';

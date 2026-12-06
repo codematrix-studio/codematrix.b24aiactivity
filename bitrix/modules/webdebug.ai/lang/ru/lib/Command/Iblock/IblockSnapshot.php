@@ -1,0 +1,3 @@
+<?php
+
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SNAPSHOT_ERROR_NOT_FOUND'] = 'Инфоблок не найден.';

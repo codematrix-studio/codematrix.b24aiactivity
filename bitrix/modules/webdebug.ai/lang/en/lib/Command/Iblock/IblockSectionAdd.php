@@ -1,0 +1,23 @@
+<?php
+
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_TITLE'] = 'Create section';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_DESCRIPTION'] = 'Creates an iblock section: name, parent section, code, active flag, sort and description.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_IBLOCK_ID'] = 'Iblock ID.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_NAME'] = 'Section name.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_PARENT_ID'] = 'Parent section ID.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_CODE'] = 'Section code.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_ACTIVE'] = 'Section active flag.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_SORT'] = 'Sort order.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_DESCRIPTION'] = 'Section description.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_TEXT_CREATED_SECTION'] = 'Created section.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_HINT_PARENT'] = '`parent_id=0` creates a root section.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_HINT_AFTER_CREATE'] = 'After creation use `ID` in `element.add` and `section.edit`.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_TEXT_EXAMPLE_NAME'] = 'New section';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_ERROR_MODULE'] = 'The information block module is unavailable.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_ERROR_IBLOCK'] = 'Iblock is not specified.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_ERROR_NAME'] = 'Section name is not specified.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_ERROR_ACCESS'] = 'Insufficient permissions to create a section.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_ERROR_ADD'] = 'Failed to create the section.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_ERROR_LOST'] = 'Section was not found after creation.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_PARAM_PROPERTIES'] = 'Section UF properties: `UF_* => value`.';
+$MESS['WD_AI_COMMAND_IBLOCK_IBLOCK_SECTION_ADD_HINT_PROPERTIES'] = '`properties` saves UF fields during creation.';

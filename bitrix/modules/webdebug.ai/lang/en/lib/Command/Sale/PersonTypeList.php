@@ -1,0 +1,9 @@
+<?php
+
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_TITLE'] = 'Payer types';
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_DESCRIPTION'] = 'Returns payer types.';
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_PARAM_SITE_ID'] = 'Site ID.';
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_PARAM_ACTIVE'] = 'Filter by active status.';
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_PARAM_LIMIT'] = 'Maximum number of records.';
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_ERROR_MODULE'] = 'The sale module is unavailable.';
+$MESS['WD_AI_COMMAND_SALE_PERSON_TYPE_LIST_ERROR_ACCESS'] = 'Insufficient permissions to read payer types.';

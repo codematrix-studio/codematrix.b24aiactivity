@@ -1,0 +1,71 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+use Bitrix\Main\Loader;
+
+// Explicit map: the Marketplace build is installed under another module id, where the
+// namespace-based D7 autoload would not find these files
+Loader::registerAutoLoadClasses('yurich.bxmcp', [
+    '\\Mcp\\Gateway\\Controller\\Api' => 'lib/controller/api.php',
+    '\\Mcp\\Gateway\\Controller\\Filter\\HmacAuth' => 'lib/controller/filter/hmacauth.php',
+    '\\Mcp\\Gateway\\Service\\SecurityService' => 'lib/service/securityservice.php',
+    '\\Mcp\\Gateway\\Service\\IblockService' => 'lib/service/iblockservice.php',
+    '\\Mcp\\Gateway\\Service\\ElementService' => 'lib/service/elementservice.php',
+    '\\Mcp\\Gateway\\Service\\SectionService' => 'lib/service/sectionservice.php',
+    '\\Mcp\\Gateway\\Service\\FileService' => 'lib/service/fileservice.php',
+    '\\Mcp\\Gateway\\Service\\PairingService' => 'lib/service/pairingservice.php',
+    '\\Mcp\\Gateway\\Service\\PageService' => 'lib/service/pageservice.php',
+    '\\Mcp\\Gateway\\Service\\PriceService' => 'lib/service/priceservice.php',
+    '\\Mcp\\Gateway\\Service\\ProductResolver' => 'lib/service/productresolver.php',
+    '\\Mcp\\Gateway\\Service\\StockService' => 'lib/service/stockservice.php',
+    '\\Mcp\\Gateway\\Service\\OfferService' => 'lib/service/offerservice.php',
+    '\\Mcp\\Gateway\\Service\\CatalogReportService' => 'lib/service/catalogreportservice.php',
+    '\\Mcp\\Gateway\\Service\\BulkGuard' => 'lib/service/bulkguard.php',
+    '\\Mcp\\Gateway\\Service\\ActiveContent' => 'lib/service/activecontent.php',
+    '\\Mcp\\Gateway\\Service\\PriceGuard' => 'lib/service/priceguard.php',
+    '\\Mcp\\Gateway\\Service\\PropertyBulkService' => 'lib/service/propertybulkservice.php',
+    '\\Mcp\\Gateway\\Service\\PriceTableService' => 'lib/service/pricetableservice.php',
+    '\\Mcp\\Gateway\\Service\\SeoService' => 'lib/service/seoservice.php',
+    '\\Mcp\\Gateway\\Service\\ActivityService' => 'lib/service/activityservice.php',
+    '\\Mcp\\Gateway\\Service\\OrderService' => 'lib/service/orderservice.php',
+    '\\Mcp\\Gateway\\Service\\AnalyticsService' => 'lib/service/analyticsservice.php',
+    '\\Mcp\\Gateway\\Service\\CustomerService' => 'lib/service/customerservice.php',
+    '\\Mcp\\Gateway\\Service\\OrderEditService' => 'lib/service/ordereditservice.php',
+    '\\Mcp\\Gateway\\Service\\StoreService' => 'lib/service/storeservice.php',
+    '\\Mcp\\Gateway\\Service\\ActionRouter' => 'lib/service/actionrouter.php',
+    '\\Mcp\\Gateway\\Service\\RobotsService' => 'lib/service/robotsservice.php',
+    '\\Mcp\\Gateway\\Service\\RedirectService' => 'lib/service/redirectservice.php',
+    '\\Mcp\\Gateway\\Service\\RedirectTable' => 'lib/service/redirectservice.php',
+    '\\Mcp\\Gateway\\Service\\FormService' => 'lib/service/formservice.php',
+    '\\Mcp\\Gateway\\Service\\SchemaService' => 'lib/service/schemaservice.php',
+    '\\Mcp\\Gateway\\Service\\UndoService' => 'lib/service/undoservice.php',
+    '\\Mcp\\Gateway\\Service\\UserService' => 'lib/service/userservice.php',
+    '\\Mcp\\Gateway\\Service\\ActorService' => 'lib/service/actorservice.php',
+    '\\Mcp\\Gateway\\Service\\CharsetService' => 'lib/service/charsetservice.php',
+    '\\Mcp\\Gateway\\Service\\UserProfileService' => 'lib/service/userprofileservice.php',
+    '\\Mcp\\Gateway\\Service\\HlblockService' => 'lib/service/hlblockservice.php',
+    '\\Mcp\\Gateway\\Service\\ShopSettingsService' => 'lib/service/shopsettingsservice.php',
+    '\\Mcp\\Gateway\\Service\\SiteService' => 'lib/service/siteservice.php',
+    '\\Mcp\\Gateway\\Service\\MediaService' => 'lib/service/mediaservice.php',
+    '\\Mcp\\Gateway\\Service\\DiscountService' => 'lib/service/discountservice.php',
+    '\\Mcp\\Gateway\\Service\\AccessService' => 'lib/service/accessservice.php',
+    '\\Mcp\\Gateway\\Service\\EndpointSync' => 'lib/service/endpointsync.php',
+    '\\Mcp\\Gateway\\Service\\MerchandisingService' => 'lib/service/merchandisingservice.php',
+    '\\Mcp\\Gateway\\Service\\PropertyCleanupService' => 'lib/service/propertycleanupservice.php',
+    '\\Mcp\\Gateway\\Service\\SmartFilterService' => 'lib/service/smartfilterservice.php',
+    '\\Mcp\\Gateway\\Service\\SiteWatchService' => 'lib/service/sitewatchservice.php',
+    '\\Mcp\\Gateway\\Service\\OrderCommentService' => 'lib/service/ordercommentservice.php',
+    '\\Mcp\\Gateway\\Service\\ReviewService' => 'lib/service/reviewservice.php',
+    '\\Mcp\\Gateway\\Service\\BannerService' => 'lib/service/bannerservice.php',
+    '\\Mcp\\Gateway\\Service\\MailingService' => 'lib/service/mailingservice.php',
+    '\\Mcp\\Gateway\\Service\\MailTemplateService' => 'lib/service/mailtemplateservice.php',
+    '\\Mcp\\Gateway\\Service\\HiddenService' => 'lib/service/hiddenservice.php',
+    '\\Mcp\\Gateway\\Service\\IncludeAreaService' => 'lib/service/includeareaservice.php',
+    '\\Mcp\\Gateway\\Service\\UrlMoveService' => 'lib/service/urlmoveservice.php',
+    '\\Mcp\\Gateway\\Service\\SeoAuditService' => 'lib/service/seoauditservice.php',
+    '\\Mcp\\Gateway\\Service\\SearchTagService' => 'lib/service/searchtagservice.php',
+]);
+
+const MCP_GATEWAY_MODULE_ID = 'yurich.bxmcp';
+const MCP_DEFAULT_REPLAY_WINDOW = 60;
+

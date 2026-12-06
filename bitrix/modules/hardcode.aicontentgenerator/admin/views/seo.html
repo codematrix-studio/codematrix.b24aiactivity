@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI генерация ИИ-контента для SEO и GEO — Генерация SEO</title>
+  <link rel="stylesheet" href="../../install/css/ai.generator/style.css" />
+</head>
+<body class="ai-generator-module">
+  <div class="ai-generator-module__inner">
+    <main class="ai-generator-module__main">
+      <div class="ai-page-header">
+        <span class="ai-token-badge ai-token-badge--warning" data-ai-seo-pro-status-badge aria-live="polite">SEO PRO…</span>
+      </div>
+
+      <div class="ai-seo-pro-banner mt-md">
+        <div>
+          <h2 class="ai-seo-pro-banner__title">Версия Pro</h2>
+          <ul class="ai-seo-pro-banner__list">
+            <li>Тексты, которые ранжируются, а не просто заполняют страницы — рост трафика из поиска</li>
+            <li>Не обычный промт, а цепочка из 10+ шагов и 5+ моделей: без воды, галлюцинаций и «ИИ-следов»</li>
+            <li>Написан под вашего покупателя — алгоритм изучает товар и формирует УТП для конверсии</li>
+            <li>Без настройки API и промтов: выбрали товары — получили готовый SEO/GEO-контент</li>
+          </ul>
+        </div>
+        <a href="https://bot-gena.ru/" target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn--primary" title="Демо">Узнать больше</a>
+      </div>
+
+      <div class="ai-seo-wizard-wrap">
+          <div class="ai-seo-wizard" data-ai-seo-wizard>
+            <div class="ai-seo-stepper" role="tablist" aria-label="Шаги генерации SEO">
+              <button type="button" class="ai-seo-stepper__item ai-seo-stepper__item--active" data-ai-step-goto="1" aria-current="step">
+                <span class="ai-seo-stepper__num">1</span>
+                <span>Товары</span>
+              </button>
+              <button type="button" class="ai-seo-stepper__item" data-ai-step-goto="2">
+                <span class="ai-seo-stepper__num">2</span>
+                <span>Тип генерации</span>
+              </button>
+              <button type="button" class="ai-seo-stepper__item" data-ai-step-goto="3">
+                <span class="ai-seo-stepper__num">3</span>
+                <span>Настройки и результат</span>
+              </button>
+            </div>
+
+            <div class="ai-seo-wizard__panel ai-seo-wizard__panel--active" data-ai-step-panel="1">
+              <div class="ai-card ai-generation-form">
+                <div class="ai-card__header"><span class="ai-card__title">Шаг 1. Выбор товаров</span></div>
+                <div class="ai-card__body">
+                  <p class="ai-seo-wizard__intro text-muted">Выберите инфоблок, разделы и товары для генерации.</p>
+                  <div class="ai-product-step-layout">
+                    <div class="ai-product-step-layout__catalog">
+                      <div class="ai-catalog-step__inner">
+                      <div class="ui-form-row ai-product-step-row">
+                        <label class="ui-form-label">Инфоблок</label>
+                        <select class="ui-form-input" name="iblock" data-ai-iblock-select>
+                          <option value="">— Выберите инфоблок —</option>
+                        </select>
+                      </div>
+                      <div class="ui-form-row ai-iblock-sections ai-iblock-sections--hidden" data-ai-iblock-sections>
+                        <div class="ai-iblock-sections__head">
+                          <label class="ui-form-label">Разделы инфоблока</label>
+                          <label class="ui-checkbox ai-iblock-sections__select-all">
+                            <input type="checkbox" data-ai-sections-check-all checked />
+                            Выбрать все
+                          </label>
+                        </div>
+                        <div class="ai-iblock-sections__list" data-ai-sections-list role="group" aria-label="Разделы инфоблока"></div>
+                        <p class="ai-iblock-sections__hint text-muted">Отметьте разделы для фильтрации товаров. Если разделы не выбраны, показываются все товары инфоблока.</p>
+                        <p class="ai-iblock-sections__count text-muted" data-ai-sections-count hidden></p>
+                      </div>
+                      <div class="ai-product-picker__loading ai-catalog-step__loading" data-ai-catalog-loading hidden aria-live="polite" aria-busy="false">
+                        <div class="ai-product-picker__loading-inner">
+                          <span class="ai-product-picker__spinner" aria-hidden="true"></span>
+                          <span class="ai-product-picker__loading-text">Загрузка каталога…</span>
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                    <div class="ai-product-step-layout__products">
+                      <div class="ui-form-row ai-product-step-products-row">
+                        <label class="ui-form-label">Товары</label>
+                        <div class="ai-product-picker" data-ai-product-picker>
+                          <div class="ai-bx-filter" data-ai-bx-filter>
+                            <div class="ai-bx-filter__search-wrap">
+                              <input
+                                type="text"
+                                class="ai-bx-filter__search-input"
+                                placeholder="Фильтр + поиск"
+                                data-ai-bx-filter-search
+                                autocomplete="off"
+                              />
+                              <button
+                                type="button"
+                                class="ai-bx-filter__search-clear"
+                                data-ai-bx-filter-clear
+                                hidden
+                                title="Очистить"
+                                aria-label="Очистить поиск"
+                              >×</button>
+                              <button
+                                type="button"
+                                class="ai-bx-filter__search-toggle"
+                                data-ai-bx-filter-toggle
+                                aria-expanded="false"
+                                aria-label="Показать или скрыть фильтр"
+                              ></button>
+                            </div>
+                            <div class="ai-bx-filter__panel" data-ai-bx-filter-panel hidden>
+                              <div class="ai-bx-filter__inner">
+                                <aside class="ai-bx-filter__sidebar">
+                                  <div class="ai-bx-filter__sidebar-title">Фильтры</div>
+                                  <ul class="ai-bx-filter__preset-list" data-ai-bx-filter-presets></ul>
+                                  <div class="ai-bx-filter__sidebar-foot">
+                                    <button type="button" class="ai-bx-filter__save-preset" data-ai-bx-filter-save-preset>+ Сохранить фильтр</button>
+                                    <button type="button" class="ai-bx-filter__sidebar-gear" data-ai-product-filters-gear title="Настроить поля" aria-label="Настроить поля">⚙</button>
+                                  </div>
+                                </aside>
+                                <div class="ai-bx-filter__body">
+                                  <div class="ai-bx-filter__fields" data-ai-bx-filter-fields>
+                                    <div class="ai-bx-filter-field" data-ai-product-filter-row="name">
+                                      <label class="ai-bx-filter-field__label">Название</label>
+                                      <div class="ai-bx-filter-field__control">
+                                        <input class="ui-form-input" type="search" placeholder="Например, Galaxy или кресло" data-ai-product-name-filter autocomplete="off" />
+                                      </div>
+                                      <button type="button" class="ai-bx-filter-field__remove" data-ai-bx-filter-remove-field="name" title="Удалить поле" aria-label="Удалить поле">×</button>
+                                    </div>
+                                    <div class="ai-bx-filter-field ai-product-filter-row--hidden" data-ai-product-filter-row="characteristic" hidden>
+                                      <label class="ai-bx-filter-field__label">Тип товара</label>
+                                      <div class="ai-bx-filter-field__control">
+                                        <select class="ui-form-input" data-ai-product-characteristic-filter>
+                                          <option value="">Не указан</option>
+                                        </select>
+                                      </div>
+                                      <button type="button" class="ai-bx-filter-field__remove" data-ai-bx-filter-remove-field="characteristic" title="Удалить поле" aria-label="Удалить поле">×</button>
+                                    </div>
+                                    <div class="ai-bx-filter-field ai-product-filter-row--hidden" data-ai-product-filter-row="brand" hidden>
+                                      <label class="ai-bx-filter-field__label">Бренд / серия</label>
+                                      <div class="ai-bx-filter-field__control">
+                                        <select class="ui-form-input" data-ai-product-brand-filter>
+                                          <option value="">Не указан</option>
+                                        </select>
+                                      </div>
+                                      <button type="button" class="ai-bx-filter-field__remove" data-ai-bx-filter-remove-field="brand" title="Удалить поле" aria-label="Удалить поле">×</button>
+                                    </div>
+                                    <div data-ai-product-filters-dynamic></div>
+                                  </div>
+                                  <div class="ai-bx-filter__body-foot">
+                                    <button type="button" class="ai-bx-filter__link" data-ai-bx-filter-add-field>Добавить поле</button>
+                                    <button type="button" class="ai-bx-filter__link ai-bx-filter__link--muted" data-ai-bx-filter-reset-fields>Вернуть поля по умолчанию</button>
+                                    <div class="ai-bx-filter__actions">
+                                      <button type="button" class="ui-btn ui-btn--primary ai-bx-filter__btn-find" data-ai-product-filters-find>
+                                        <span class="ai-bx-filter__btn-icon" aria-hidden="true"></span>
+                                        Найти
+                                      </button>
+                                      <button type="button" class="ui-btn ui-btn--light ai-bx-filter__btn-reset" data-ai-product-filters-reset>Сбросить</button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="ai-prop-map-overlay" data-ai-product-filters-overlay aria-hidden="true">
+                            <div class="ai-product-filters-modal ai-product-filters-modal--bx" role="dialog" aria-labelledby="ai-product-filters-title" aria-modal="true">
+                              <div class="ai-prop-map-modal__head">
+                                <h3 id="ai-product-filters-title">Добавить поле фильтра</h3>
+                                <button type="button" class="ai-prop-map-modal__close" aria-label="Закрыть" data-ai-product-filters-close>✕</button>
+                              </div>
+                              <div class="ai-product-filters-modal__body">
+                                <div class="ui-form-row">
+                                  <label class="ui-form-label">Поиск по полям</label>
+                                  <input class="ui-form-input" type="search" placeholder="Введите название поля" data-ai-product-filters-search autocomplete="off" />
+                                </div>
+                                <div class="ai-product-filters-modal__list ai-product-filters-modal__list--bx" data-ai-product-filters-options></div>
+                              </div>
+                              <div class="ai-prop-map-modal__foot">
+                                <button type="button" class="ui-btn ui-btn--light" data-ai-product-filters-select-all>Выбрать все</button>
+                                <div class="ai-prop-map-modal__actions">
+                                  <button type="button" class="ui-btn ui-btn--primary" data-ai-product-filters-apply>Добавить</button>
+                                  <button type="button" class="ui-btn ui-btn--secondary" data-ai-product-filters-cancel>Отменить</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="ai-product-picker__loading" data-ai-product-picker-loading hidden aria-live="polite" aria-busy="false">
+                            <div class="ai-product-picker__loading-inner">
+                              <span class="ai-product-picker__spinner" aria-hidden="true"></span>
+                              <span class="ai-product-picker__loading-text">Загрузка каталога…</span>
+                            </div>
+                          </div>
+                          <div class="ai-product-picker__list" data-ai-product-list role="group" aria-label="Товары инфоблока"></div>
+                      <div class="ai-product-picker__pagination" data-ai-products-pagination hidden></div>
+                      <div data-ai-products-hidden hidden></div>
+                      <p class="ai-product-picker__hint text-muted">Отметьте нужные товары галочками или выберите «Все товары» для генерации по всему инфоблоку.</p>
+                      <p class="ai-product-picker__count text-muted" data-ai-products-count hidden></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ai-seo-wizard__nav ai-seo-wizard__nav--end">
+                    <button type="button" class="ui-btn ui-btn--primary" data-ai-step-next>Далее</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-seo-wizard__panel" data-ai-step-panel="2" hidden>
+              <div class="ai-card ai-generation-form">
+                <div class="ai-card__header"><span class="ai-card__title">Шаг 2. Тип генерации</span></div>
+                <div class="ai-card__body">
+                  <p class="ai-gen-type-list__hint text-muted">Выберите один тип генерации и укажите поле элемента каталога, в которое записать результат.</p>
+                  <div data-ai-cost-estimator>
+                    <div class="ai-gen-type-list" data-ai-gen-type-list>
+                      <div class="ai-gen-type-header" aria-hidden="true">
+                        <span>Тип</span>
+                        <span>Поле записи</span>
+                        <span>
+                          Html
+                          <span class="ai-help-tooltip" data-tooltip="Генерация в HTML формате" tabindex="0" role="note" aria-label="Генерация в HTML формате">?</span>
+                        </span>
+                      </div>
+                      <div class="ai-gen-type-row">
+                        <label class="ui-radio ai-gen-type-row__check">
+                          <input type="radio" name="generation_type" value="seo_title" checked data-cost-weight="400" data-ai-gen-type-toggle />
+                          <span>SEO title <span class="ai-help-tooltip" data-tooltip="SEO PRO будет доступен в будущих обновлениях" tabindex="0" role="note" aria-label="SEO PRO будет доступен в будущих обновлениях">?</span></span>
+                        </label>
+                        <select class="ui-form-input ai-gen-type-row__field" name="gen_field_seo_title" data-ai-gen-type-field aria-label="Поле для SEO title">
+                          <option value="IPROPERTY_TEMPLATES_ELEMENT_META_TITLE">Meta Title элемента</option>
+                          <option value="IPROPERTY_TEMPLATES_SECTION_META_TITLE">Meta Title раздела</option>
+                          <option value="NAME">Название (NAME)</option>
+                        </select>
+                        <span class="ai-gen-type-row__html" aria-hidden="true"></span>
+                      </div>
+                      <div class="ai-gen-type-row">
+                        <label class="ui-radio ai-gen-type-row__check">
+                          <input type="radio" name="generation_type" value="seo_description" data-cost-weight="400" data-ai-gen-type-toggle />
+                          <span>SEO description <span class="ai-help-tooltip" data-tooltip="SEO PRO будет доступен в будущих обновлениях" tabindex="0" role="note" aria-label="SEO PRO будет доступен в будущих обновлениях">?</span></span>
+                        </label>
+                        <select class="ui-form-input ai-gen-type-row__field" name="gen_field_seo_desc" disabled data-ai-gen-type-field aria-label="Поле для SEO description">
+                          <option value="IPROPERTY_TEMPLATES_ELEMENT_META_DESCRIPTION">Meta Description элемента</option>
+                          <option value="IPROPERTY_TEMPLATES_SECTION_META_DESCRIPTION">Meta Description раздела</option>
+                          <option value="PREVIEW_TEXT">Анонс (PREVIEW_TEXT)</option>
+                        </select>
+                        <span class="ai-gen-type-row__html" aria-hidden="true"></span>
+                      </div>
+                      <div class="ai-gen-type-row">
+                        <label class="ui-radio ai-gen-type-row__check">
+                          <input type="radio" name="generation_type" value="keywords" data-cost-weight="300" data-ai-gen-type-toggle />
+                          <span>Keywords <span class="ai-help-tooltip" data-tooltip="SEO PRO будет доступен в будущих обновлениях" tabindex="0" role="note" aria-label="SEO PRO будет доступен в будущих обновлениях">?</span></span>
+                        </label>
+                        <select class="ui-form-input ai-gen-type-row__field" name="gen_field_keywords" disabled data-ai-gen-type-field aria-label="Поле для ключевых слов">
+                          <option value="IPROPERTY_TEMPLATES_ELEMENT_META_KEYWORDS">Meta Keywords элемента</option>
+                          <option value="TAGS">Теги (TAGS)</option>
+                          <option value="PROPERTY_KEYWORDS">Свойство «Ключевые слова»</option>
+                        </select>
+                        <span class="ai-gen-type-row__html" aria-hidden="true"></span>
+                      </div>
+                      <div class="ai-gen-type-row">
+                        <label class="ui-radio ai-gen-type-row__check">
+                          <input type="radio" name="generation_type" value="description" data-cost-weight="800" data-ai-gen-type-toggle />
+                          <span>Описание товара (доступен PRO SEO)</span>
+                        </label>
+                        <select class="ui-form-input ai-gen-type-row__field" name="gen_field_description" disabled data-ai-gen-type-field aria-label="Поле для описания товара">
+                          <option value="DETAIL_TEXT">Детальное описание (DETAIL_TEXT)</option>
+                          <option value="PREVIEW_TEXT">Анонс (PREVIEW_TEXT)</option>
+                          <option value="DETAIL_TEXT_TYPE">Тип детального текста</option>
+                        </select>
+                        <label class="ui-checkbox ai-gen-type-row__html">
+                          <input type="checkbox" name="html_format_description" value="Y" checked disabled data-ai-html-format />
+                          <span>Html</span>
+                        </label>
+                      </div>
+                      <div class="ai-gen-type-row">
+                        <label class="ui-radio ai-gen-type-row__check">
+                          <input type="radio" name="generation_type" value="short_description" data-cost-weight="250" data-ai-gen-type-toggle />
+                          <span>Краткое описание товара (доступен PRO SEO)</span>
+                        </label>
+                        <select class="ui-form-input ai-gen-type-row__field" name="gen_field_short" disabled data-ai-gen-type-field aria-label="Поле для краткого описания товара">
+                          <option value="PREVIEW_TEXT">Анонс (PREVIEW_TEXT)</option>
+                          <option value="DETAIL_TEXT">Детальное описание (DETAIL_TEXT)</option>
+                          <option value="PROPERTY_SHORT_DESC">Свойство «Краткое описание»</option>
+                        </select>
+                        <label class="ui-checkbox ai-gen-type-row__html">
+                          <input type="checkbox" name="html_format_short" value="Y" checked disabled data-ai-html-format />
+                          <span>Html</span>
+                        </label>
+                      </div>
+                    </div>
+                    <label class="ai-overwrite-option ui-checkbox">
+                      <input type="checkbox" name="overwrite_content" value="Y" data-ai-overwrite-content />
+                      <span>
+                        <strong>Перезаписывать контент</strong>
+                        <span class="ai-overwrite-option__hint text-muted">Не включайте, если хотите сохранить наполнение контента, где оно уже есть.</span>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="ai-seo-wizard__nav">
+                    <button type="button" class="ui-btn ui-btn--secondary" data-ai-step-prev>Назад</button>
+                    <button type="button" class="ui-btn ui-btn--primary" data-ai-step-next>Далее</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-seo-wizard__panel" data-ai-step-panel="3" hidden>
+              <div class="ai-layout-split">
+                <div class="ai-layout-split__col">
+                  <div class="ai-card ai-generation-form">
+                    <div class="ai-card__header"><span class="ai-card__title">Шаг 3. Настройки и результат</span></div>
+                    <div class="ai-card__body">
+                  <div class="ui-form-row ui-form-row--inline ai-seo-mode-row">
+                    <label class="ui-form-label">SEO режим</label>
+                    <span class="text-muted">обычный</span>
+                    <button type="button" class="ui-toggle" data-seo-pro-toggle aria-label="Версия Pro"></button>
+                    <span class="text-muted">Версия Pro</span>
+                  </div>
+                  <div class="ai-seo-catalog-desc ui-alert ui-alert--info" data-ai-seo-pro-disabled-hint hidden>
+                    SEO PRO доступен для типов «Описание товара» и «Краткое описание товара».
+                  </div>
+                  <p class="text-muted" data-ai-seo-pro-group-hint hidden>
+                    У вашей группы нет доступа к режиму SEO PRO. Обратитесь к администратору модуля.
+                  </p>
+                  <span class="ai-token-badge ai-seo-pro-step-badge" data-ai-seo-pro-step-hint hidden aria-live="polite"></span>
+
+                  <div class="ai-seo-pro-access-embed" data-ai-seo-pro-access-embed hidden>
+
+                    <div class="ai-card" data-ai-seo-billing-access-manual>
+
+                      <div class="ai-card__header"><span class="ai-card__title">Подключение SEO PRO</span></div>
+
+                      <div class="ai-card__body ui-form">
+
+                        <div class="ui-alert ui-alert--info" data-ai-seo-access-manual-info>
+
+                          Укажите API key, подключитесь по токену организации (для второго сайта) или получите ключ через саморегистрацию ниже.
+
+                        </div>
+
+                        <div class="ai-seo-access-connect-mode mt-md" data-ai-seo-access-connect-mode role="radiogroup" aria-label="Способ подключения SEO PRO">
+
+                          <label class="ui-form-row ui-form-row--inline">
+
+                            <input type="radio" name="ai-seo-access-connect-mode" value="register" data-ai-seo-access-connect-mode checked />
+
+                            <span>Получить APIkey</span>
+
+                          </label>
+
+                          <label class="ui-form-row ui-form-row--inline mt-sm">
+
+                            <input type="radio" name="ai-seo-access-connect-mode" value="api_key" data-ai-seo-access-connect-mode />
+
+                            <span>У меня есть API key</span>
+
+                          </label>
+
+                          <label class="ui-form-row ui-form-row--inline mt-sm">
+
+                            <input type="radio" name="ai-seo-access-connect-mode" value="org_token" data-ai-seo-access-connect-mode />
+
+                            <span>У меня есть токен организации (olt_…)</span>
+
+                          </label>
+
+                        </div>
+
+                        <div data-ai-seo-access-manual-api-panel hidden>
+
+                          <div class="ui-form-row mt-md" data-ai-seo-access-api-key-primary-row>
+
+                            <label class="ui-form-label" data-ai-seo-access-api-key-label>Ваш API key SEO PRO</label>
+
+                            <div class="ai-settings-api-key-row">
+
+                              <div class="ai-secret-field ai-settings-api-key-row__field" data-ai-seo-access-api-key-saved-wrap hidden>
+
+                                <input class="ui-form-input" type="password" data-ai-seo-access-api-key-display data-placeholder-default="—" readonly autocomplete="off" />
+
+                              </div>
+
+                              <div class="ai-settings-api-key-row__field" data-ai-seo-access-api-key-input-wrap>
+
+                                <input class="ui-form-input" type="password" data-ai-seo-access-api-key placeholder="seo_..." autocomplete="off" />
+
+                              </div>
+
+                              <span class="ai-settings-api-key-status" data-ai-seo-access-api-key-status hidden></span>
+
+                            </div>
+
+                          </div>
+
+                          <div class="ui-form-row mt-md" data-ai-seo-access-api-key-replace-row hidden>
+
+                            <label class="ui-form-label" data-ai-seo-access-api-key-replace-label>Новый API key (необязательно)</label>
+
+                            <div class="ai-settings-api-key-row">
+
+                              <input class="ui-form-input" type="password" data-ai-seo-access-api-key-replace placeholder="Введите новый ключ, чтобы заменить текущий" autocomplete="off" />
+
+                            </div>
+
+                          </div>
+
+                          <div class="ai-toolbar-actions" data-ai-seo-access-api-actions>
+
+                            <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-save>Сохранить</button>
+
+                            <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-test-key>Проверить ключ</button>
+
+                          </div>
+
+                        </div>
+
+                        <div data-ai-seo-access-manual-token-panel hidden>
+
+                          <div class="ui-alert ui-alert--info mt-md">
+
+                            Подключите этот сайт к существующей организации SEO PRO. Токен выдаётся на первом подключённом магазине. API key будет получен автоматически.
+
+                          </div>
+
+                          <div class="ui-form-row mt-md">
+
+                            <label class="ui-form-label">Organization link token<span class="ui-form-label__required">*</span></label>
+
+                            <input class="ui-form-input" type="text" data-ai-seo-access-org-link-token placeholder="olt_..." autocomplete="off" />
+
+                          </div>
+
+                          <div class="ui-form-row mt-md">
+
+                            <label class="ui-form-label">Название магазина (необязательно)</label>
+
+                            <input class="ui-form-input" type="text" data-ai-seo-access-add-shop-name placeholder="Мой магазин" />
+
+                          </div>
+
+                          <div class="ui-form-row mt-md" data-ai-seo-access-manual-token-email-row>
+
+                            <label class="ui-form-label">Email<span class="ui-form-label__required">*</span></label>
+
+                            <input class="ui-form-input" type="email" data-ai-seo-access-manual-token-email placeholder="owner@shop.ru" autocomplete="email" />
+
+                            <p class="text-muted mt-sm">Контакт организации — код подтверждения для второго сайта не требуется, если org уже verified.</p>
+
+                          </div>
+
+                          <div class="ui-form-row mt-md" data-ai-seo-access-manual-token-phone-row>
+
+                            <label class="ui-form-label">Телефон<span class="ui-form-label__required">*</span></label>
+
+                            <input class="ui-form-input" type="tel" data-ai-seo-access-manual-token-phone placeholder="+7..." autocomplete="tel" />
+
+                          </div>
+
+                          <div class="mt-md" data-ai-seo-access-manual-token-captcha-wrap hidden>
+
+                            <div data-ai-seo-access-manual-token-captcha></div>
+
+                          </div>
+
+                          <div class="ai-toolbar-actions mt-md">
+
+                            <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-add-shop disabled>Подключить к организации</button>
+
+                          </div>
+
+                        </div>
+
+                        <p class="text-muted mt-md" data-ai-seo-access-status hidden role="status"></p>
+
+                      </div>
+
+                    </div>
+
+                    <div class="ai-card" data-ai-seo-billing-access-register>
+
+                      <div class="ai-card__header"><span class="ai-card__title">Получить ключ SEO PRO</span></div>
+
+                      <div class="ai-card__body ui-form" data-ai-seo-access-wizard>
+
+                        <div data-ai-seo-access-step="1">
+
+                          <div class="ui-alert ui-alert--info">
+
+                            Данные магазина отправляются автоматически. Сначала пройдите captcha и подтвердите согласия.
+
+                          </div>
+
+                          <div class="ui-form-row mt-md">
+
+                            <label class="ui-form-label">Магазин</label>
+
+                            <input class="ui-form-input" type="text" data-ai-seo-access-shop-name readonly />
+
+                          </div>
+
+                          <div class="ui-form-row">
+
+                            <label class="ui-form-label">URL магазина</label>
+
+                            <input class="ui-form-input" type="url" data-ai-seo-access-shop-url readonly />
+
+                          </div>
+
+                          <div class="ui-form-row" data-ai-seo-access-email-row>
+
+                            <label class="ui-form-label">Email<span class="ui-form-label__required">*</span></label>
+
+                            <input class="ui-form-input" type="email" data-ai-seo-access-contact-email placeholder="owner@shop.ru" autocomplete="email" />
+
+                            <p class="text-muted mt-sm" data-ai-seo-access-email-hint hidden></p>
+
+                          </div>
+
+                          <div class="ui-form-row" data-ai-seo-access-phone-row>
+
+                            <label class="ui-form-label">Телефон<span class="ui-form-label__required">*</span></label>
+
+                            <input class="ui-form-input" type="tel" data-ai-seo-access-contact-phone placeholder="+7..." autocomplete="tel" />
+
+                            <p class="text-muted mt-sm" data-ai-seo-access-phone-hint hidden></p>
+
+                          </div>
+
+                          <div class="mt-md" data-ai-seo-access-consents></div>
+
+                          <div class="mt-md" data-ai-seo-access-captcha-wrap hidden>
+
+                            <div data-ai-seo-access-captcha></div>
+
+                          </div>
+
+                          <div class="ai-toolbar-actions mt-md">
+
+                            <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-register disabled>Отправить код подтверждения</button>
+
+                          </div>
+
+                          <p class="text-muted mt-md" data-ai-seo-access-register-status hidden role="status"></p>
+
+                        </div>
+
+                        <div data-ai-seo-access-step="2" hidden>
+
+                          <div class="ui-alert ui-alert--warning" data-ai-seo-access-pending-intro>
+
+                            Ключ SEO PRO получен, но регистрация ещё не завершена. Подтвердите email или SMS ниже, чтобы открыть генерацию.
+
+                          </div>
+
+                          <div class="ui-alert ui-alert--info mt-md" data-ai-seo-access-verify-intro>
+
+                            Коды подтверждения отправлены. Введите коды для активации доступа.
+
+                          </div>
+
+                          <div class="ui-form-row mt-md" data-ai-seo-access-verify-email-block hidden>
+
+                            <label class="ui-form-label">Код из email</label>
+
+                            <input class="ui-form-input" type="text" inputmode="numeric" maxlength="12" data-ai-seo-access-verify-email-code placeholder="123456" />
+
+                            <div class="ai-toolbar-actions mt-sm">
+
+                              <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-verify-email>Подтвердить email</button>
+
+                              <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-resend-email>Отправить код повторно</button>
+
+                            </div>
+
+                            <div class="mt-sm" data-ai-seo-access-resend-email-captcha hidden></div>
+
+                          </div>
+
+                          <div class="ui-form-row mt-md" data-ai-seo-access-verify-phone-block hidden>
+
+                            <label class="ui-form-label">Код из SMS</label>
+
+                            <input class="ui-form-input" type="text" inputmode="numeric" maxlength="12" data-ai-seo-access-verify-phone-code placeholder="123456" />
+
+                            <div class="ai-toolbar-actions mt-sm">
+
+                              <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-verify-phone>Подтвердить телефон</button>
+
+                              <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-resend-phone>Отправить код повторно</button>
+
+                            </div>
+
+                            <div class="mt-sm" data-ai-seo-access-resend-phone-captcha hidden></div>
+
+                          </div>
+
+                        </div>
+
+                        <div data-ai-seo-access-step="3" hidden>
+
+                          <div class="ui-alert ui-alert--success">
+
+                            Ключ SEO PRO получен и активирован. Доступ к генерации открыт.
+
+                          </div>
+
+                          <p class="text-muted mt-md" data-ai-seo-access-welcome-bonus hidden></p>
+
+                        </div>
+
+                        <div class="ai-toolbar-actions">
+
+                          <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-refresh-status hidden>Обновить статус</button>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                    <div class="ai-card" data-ai-seo-billing-access-registration-card hidden>
+
+                      <div class="ai-card__header"><span class="ai-card__title">Статус регистрации</span></div>
+
+                      <div class="ai-card__body">
+
+                        <p class="text-muted" data-ai-seo-access-registration-status>—</p>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="ai-seo-pro-workspace" data-ai-seo-pro-workspace>
+                  <div class="ai-seo-pro-options" data-ai-seo-pro-options hidden>
+                    <div class="ui-form-row mt-md">
+                      <label class="ui-form-label">Продукт</label>
+                      <select class="ui-form-input" data-ai-seo-pipeline aria-label="Продукт SEO PRO"></select>
+                      <div class="ai-seo-catalog-desc ui-alert ui-alert--info" data-ai-seo-pipeline-desc hidden></div>
+                    </div>
+                    <div class="ui-form-row">
+                      <label class="ui-form-label">Версия продукта <span class="ai-help-tooltip" data-tooltip="От выбора версии зависит качество сгенерированного текста и стоимость генерации" tabindex="0" role="note" aria-label="От выбора версии зависит качество сгенерированного текста и стоимость генерации">?</span></label>
+                      <select class="ui-form-input" data-ai-seo-pipeline-version aria-label="Версия продукта SEO PRO"></select>
+                      <div class="ai-seo-catalog-desc ui-alert ui-alert--info" data-ai-seo-version-desc hidden></div>
+                    </div>
+                    <div class="ui-form-row">
+                      <label class="ui-form-label">Дополнительные требования <span class="ai-help-tooltip" data-tooltip="Заполните поле, если необходимо скорректировать генерацию. Например, не использовать заголовки h1, h2 и т.д" tabindex="0" role="note" aria-label="Заполните поле, если необходимо скорректировать генерацию. Например, не использовать заголовки h1, h2 и т.д">?</span></label>
+                      <textarea class="ui-form-input" rows="4" data-ai-seo-brief placeholder="О компании, ЦА, ограничения по HTML…" spellcheck="false"></textarea>
+                    </div>
+                    <div class="ui-form-row" data-ai-text-volume-seo-pro hidden>
+                      <label class="ui-form-label">Объем текста <span class="ai-help-tooltip" data-tooltip="Целевое число слов в готовом тексте (от 50 до 5000). Алгоритм Версии Pro стремится сгенерировать описание примерно такого объёма." tabindex="0" role="note" aria-label="Целевое число слов в готовом тексте (от 50 до 5000). Алгоритм Версии Pro стремится сгенерировать описание примерно такого объёма.">?</span></label>
+                      <input class="ui-form-input" type="number" min="50" max="5000" step="1" value="400" data-ai-seo-max-words aria-label="Объем текста" />
+                    </div>
+                  </div>
+                  <div class="ai-prop-map-inline" data-ai-prop-map-inline hidden>
+                    <div class="ai-prop-map-inline__head">
+                      <div class="ai-generation-form__section-title">Сопоставление свойств инфоблока <span class="ai-help-tooltip" data-tooltip="Для более качественной генерации необходимо верно передать значение свойств, выберите свойства в правой части и добавьте их в характеристики" tabindex="0" role="note" aria-label="Для более качественной генерации необходимо верно передать значение свойств, выберите свойства в правой части и добавьте их в характеристики">?</span></div>
+                      <button type="button" class="ui-btn ui-btn--light" data-ai-prop-map-toggle aria-expanded="true">Скрыть</button>
+                    </div>
+                    <div class="ai-prop-map-inline__body" data-ai-prop-map-body>
+                    <div class="ai-prop-map-modal__body ai-prop-map-modal__body--inline">
+                      <div class="ai-prop-map-modal__col ai-prop-map-modal__col--types">
+                        <p class="ai-prop-map-modal__col-title">1. Тип данных (куда)</p>
+                        <p class="text-muted ai-prop-map-modal__step-hint">Выберите блок, в который нужно записать свойство</p>
+                        <div class="ai-prop-map-type" data-map-type="name" tabindex="0">
+                          <h4 class="ai-prop-map-type__title">Название продукта</h4>
+                          <ul class="ai-prop-map-type__list" data-map-list="name"></ul>
+                        </div>
+                        <div class="ai-prop-map-type ai-prop-map-type--seo-pro-hidden" data-map-type="description" tabindex="0" hidden aria-hidden="true">
+                          <h4 class="ai-prop-map-type__title">Описание продукта</h4>
+                          <ul class="ai-prop-map-type__list" data-map-list="description"></ul>
+                        </div>
+                        <div class="ai-prop-map-type ai-prop-map-type--seo-pro-hidden" data-map-type="price" tabindex="0" hidden aria-hidden="true">
+                          <h4 class="ai-prop-map-type__title">Цена продукта</h4>
+                          <ul class="ai-prop-map-type__list" data-map-list="price"></ul>
+                        </div>
+                        <div class="ai-prop-map-type" data-map-type="characteristics" tabindex="0">
+                          <h4 class="ai-prop-map-type__title">Характеристики продукта</h4>
+                          <ul class="ai-prop-map-type__list" data-map-list="characteristics"></ul>
+                        </div>
+                      </div>
+                      <div class="ai-prop-map-modal__col ai-prop-map-modal__col--action">
+                        <div class="ai-prop-map-assign">
+                          <p class="ai-prop-map-assign__status" data-ai-prop-map-status>Выберите тип слева и свойство справа</p>
+                          <button type="button" class="ai-prop-map-assign__btn" data-ai-prop-map-assign disabled title="Сначала выберите тип и свойство">
+                            <span class="ai-prop-map-assign__arrow" aria-hidden="true">←</span>
+                            <span class="ai-prop-map-assign__label">Сопоставить</span>
+                          </button>
+                          <p class="text-muted ai-prop-map-assign__help">Свойство переносится в выбранный блок</p>
+                        </div>
+                      </div>
+                      <div class="ai-prop-map-modal__col ai-prop-map-modal__col--sources">
+                        <p class="ai-prop-map-modal__col-title">2. Свойство инфоблока (откуда)</p>
+                        <p class="text-muted ai-prop-map-modal__step-hint">Выберите поле или свойство каталога</p>
+                        <div class="ai-prop-map-props" data-ai-prop-map-sources></div>
+                      </div>
+                    </div>
+                    <div class="ai-directory-labels" data-ai-directory-labels hidden>
+                      <p class="ai-prop-map-modal__col-title" style="margin-top:12px;margin-bottom:8px">Справочники: поле для названия</p>
+                      <p class="text-muted ai-directory-labels__hint">Для свойств типа «справочник» выберите UF-поле HL-блока с человекочитаемым названием значения.</p>
+                      <div class="ai-directory-labels__list" data-ai-directory-labels-list></div>
+                    </div>
+                    <div class="ai-prop-map-modal__footer ai-prop-map-modal__footer--inline">
+                      <p class="ai-prop-map-modal__col-title" style="margin-bottom:8px">Текущее сопоставление</p>
+                      <div class="ai-prop-map-preview" data-ai-prop-map-preview>
+                        <span class="text-muted">Сопоставления пока не заданы</span>
+                      </div>
+                      <div class="ai-prop-map-modal__foot-actions">
+                        <button type="button" class="ui-btn ui-btn--light" data-ai-prop-map-reset>Сбросить</button>
+                        <button type="button" class="ui-btn ui-btn--primary" data-ai-prop-map-save>Сохранить</button>
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                  <div class="ai-provider-select ai-seo-locked-block" data-ai-provider-panel data-ai-seo-locked-block>
+                    <div class="ai-generation-form__section-title">AI настройки</div>
+                    <p class="ai-provider-select__hint text-muted" data-ai-seo-lock-hint hidden>
+                      В режиме «Версия Pro» провайдер и промпт не используются. Задайте brief и объём текста, сопоставьте характеристики товара.
+                    </p>
+                    <div class="ai-provider-select__row">
+                      <div class="ui-form-row">
+                        <label class="ui-form-label">Провайдер</label>
+                        <select class="ui-form-input" data-ai-generation-provider data-ai-seo-locked-control>
+                          <option value="">Загрузка…</option>
+                        </select>
+                      </div>
+                      <div class="ui-form-row">
+                        <label class="ui-form-label">Модель</label>
+                        <div class="ai-entity-search ai-model-combobox" data-ai-openrouter-model-wrap>
+                          <input
+                            type="text"
+                            class="ui-form-input ai-entity-search__input"
+                            data-ai-openrouter-model-input
+                            placeholder="Выберите или найдите модель…"
+                            autocomplete="off"
+                            role="combobox"
+                            aria-expanded="false"
+                            aria-controls="ai-openrouter-model-list"
+                            data-ai-seo-locked-control
+                          />
+                          <input type="hidden" name="ai_model" data-ai-openrouter-model value="" />
+                          <div
+                            class="ai-entity-search__dropdown"
+                            id="ai-openrouter-model-list"
+                            data-ai-openrouter-model-dropdown
+                            hidden
+                            role="listbox"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ui-form-row">
+                      <label class="ui-form-label">Температура: <span id="ai-temp-label">0.7</span> <span class="ai-help-tooltip" data-tooltip="Степень «творчества» модели: ближе к 0 — более предсказуемый и строгий текст, ближе к 1 — более разнообразные формулировки. Для SEO обычно достаточно 0,5–0,7." tabindex="0" role="note" aria-label="Степень «творчества» модели: ближе к 0 — более предсказуемый и строгий текст, ближе к 1 — более разнообразные формулировки. Для SEO обычно достаточно 0,5–0,7.">?</span></label>
+                      <input class="ui-form-control" type="range" min="0" max="1" step="0.05" value="0.7" id="ai-temp-range" data-ai-generation-temperature data-ai-seo-locked-control />
+                    </div>
+                    <div class="ui-form-row" data-ai-text-volume-ai hidden>
+                      <label class="ui-form-label">Объем текста <span class="ai-help-tooltip" data-tooltip="Ограничивает максимальную длину ответа модели (лимит токенов). Ориентир: короткий — около 400 слов, средний — около 800, большой — около 1500. Точное число слов зависит от модели и языка." tabindex="0" role="note" aria-label="Ограничивает максимальную длину ответа модели (лимит токенов). Ориентир: короткий — около 400 слов, средний — около 800, большой — около 1500. Точное число слов зависит от модели и языка.">?</span></label>
+                      <select class="ui-form-input" data-ai-generation-max-tokens data-ai-seo-locked-control>
+                        <option value="512">Короткий</option>
+                        <option value="1024" selected>Средний</option>
+                        <option value="2048">Большой</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="ai-prompt-block ai-seo-locked-block" data-ai-prompt-block data-ai-seo-locked-block>
+                    <div class="ai-prompt-block__head">
+                      <div class="ai-generation-form__section-title">
+                        Редактор промптов
+                        <span class="ai-help-tooltip" data-tooltip="Инструкция для AI-модели: что и как сгенерировать. Используйте переменные полей товара в фигурных скобках, например {NAME}." tabindex="0" role="note" aria-label="Инструкция для AI-модели: что и как сгенерировать. Используйте переменные полей товара в фигурных скобках, например {NAME}.">?</span>
+                      </div>
+                      <button type="button" class="ui-btn ui-btn--primary" data-ai-prompt-params-open>
+                        Добавить параметры товара
+                      </button>
+                    </div>
+                    <textarea class="ai-generation-form__prompt" data-ai-prompt-autosave data-ai-seo-locked-control spellcheck="false" aria-label="Редактор промптов">Ты — эксперт по e-commerce. Создай Title для товара {NAME}.</textarea>
+                    <div class="ai-generation-form__prompt-vars" data-ai-prompt-vars-wrap>
+                      <div class="ai-generation-form__prompt-vars-label">Переменные:</div>
+                      <div class="ai-generation-form__prompt-vars-list" data-ai-prompt-vars-list>
+                        <span class="text-muted">Нажмите «Добавить параметры товара», чтобы выбрать поля инфоблока</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ai-generation-form__actions">
+                    <div class="ai-generation-form__estimate" data-ai-preliminary-cost>
+                      Предварительная стоимость генерации: <strong>—</strong>
+                    </div>
+                    <p class="text-muted ai-seo-estimate-deficit" data-ai-seo-estimate-deficit hidden></p>
+                    <p class="ai-generation-form__provider-hint ai-token-badge ai-token-badge--warning" data-ai-provider-key-hint hidden>
+                      AI-провайдер · Без доступа ·
+                      <a href="#" data-ai-provider-settings-link class="ai-token-badge__link">Перейдите в настройки и подключите API ключ для нужного провайдера.</a>
+                    </p>
+                    <button type="button" class="ui-btn ui-btn--secondary" data-ai-step-prev>Назад</button>
+                    <span class="ai-instant-tooltip-wrap" data-ai-seo-pro-preview-tooltip-wrap>
+                      <button type="button" class="ui-btn ui-btn--primary" data-ai-generate-demo data-ai-generation-action>Посмотреть результат</button>
+                    </span>
+                    <div class="ai-apply-actions">
+                      <button type="button" class="ui-btn ui-btn--success" data-ai-generation-apply data-ai-generation-action>Сгенерировать и сохранить</button>
+                      <span class="ai-apply-actions__count text-muted" data-ai-target-products-count>выбрано 0 товаров</span>
+                    </div>
+                    <p class="ai-generation-form__queue-status" data-ai-generation-queue-status hidden role="status" aria-live="polite"></p>
+                    <p class="ai-generation-form__queue-status" data-ai-seo-pro-preview-status hidden role="status" aria-live="polite"></p>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ai-layout-split__col ai-layout-split__col--sticky-preview">
+              <div class="ai-card ai-result-preview">
+                <div class="ai-card__header"><span class="ai-card__title">Превью результата</span></div>
+                <div class="ai-card__body">
+                  <p class="ai-result-preview__note text-muted" data-ai-preview-product-note hidden></p>
+                  <div data-ai-preview-generated-block hidden>
+                    <div class="ai-result-preview__generated-head">
+                      <div class="ai-generation-form__section-title">Сгенерированный текст</div>
+                      <div class="ai-segment-toggle ai-result-preview__view-toggle" data-ai-preview-view-toggle hidden role="group" aria-label="Режим просмотра результата">
+                        <button type="button" class="ai-segment-toggle__btn ai-segment-toggle__btn--active" data-ai-preview-view="text">HTML</button>
+                        <button type="button" class="ai-segment-toggle__btn" data-ai-preview-view="html">Текст</button>
+                      </div>
+                    </div>
+                    <pre class="ai-result-preview__textarea ai-result-preview__source" id="ai-result-text" data-ai-preview-text>Результат появится здесь…</pre>
+                    <div class="ai-result-preview__html" data-ai-preview-html hidden></div>
+                  </div>
+                  <div data-ai-preview-snippet-block>
+                    <div class="ai-generation-form__section-title">Превью генерации (Google snippet)</div>
+                    <div class="ai-seo-snippet">
+                      <div class="ai-seo-snippet__title" id="ai-seo-title">Заголовок страницы товара</div>
+                      <div class="ai-seo-snippet__url">https://shop.example/catalog/phone/galaxy-a55/</div>
+                      <p class="ai-seo-snippet__desc" id="ai-seo-desc">Meta description появится после генерации.</p>
+                    </div>
+                  </div>
+                  <div class="ai-generation-form__section-title">Было</div>
+                  <div class="ai-diff-viewer ai-diff-viewer--single">
+                    <div class="ai-diff-viewer__col">
+                      <pre class="ai-diff-viewer__body ai-diff-viewer__body--before" id="ai-diff-before" data-ai-preview-before>Короткое заводское описание без SEO.</pre>
+                      <div class="ai-result-preview__html ai-diff-viewer__body ai-diff-viewer__body--before" data-ai-preview-before-html hidden></div>
+                    </div>
+                  </div>
+                  <div class="ai-progress" data-ai-preview-progress hidden>
+                    <div class="ai-progress__meta"><span>Генерация предпросмотра</span><span id="ai-gen-percent">0%</span></div>
+                    <div class="ai-progress__bar"><div class="ai-progress__fill" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+            </div>
+          </div>
+      </div>
+
+      <div class="ai-prop-map-overlay" data-ai-prompt-params-overlay aria-hidden="true">
+        <div class="ai-prompt-params-modal" role="dialog" aria-labelledby="ai-prompt-params-title" aria-modal="true">
+          <div class="ai-prop-map-modal__head">
+            <span id="ai-prompt-params-title">Параметры товара для промпта</span>
+            <button type="button" class="ai-prop-map-modal__close" data-ai-prompt-params-close aria-label="Закрыть">×</button>
+          </div>
+          <div class="ai-prompt-params-modal__body">
+            <p class="text-muted ai-prompt-params-modal__hint">
+              Отметьте свойства инфоблока — в блоке «Переменные» появятся подсказки, как подставлять значения в промпт (например, <code>{NAME}</code>).
+            </p>
+            <label class="ui-checkbox ai-prompt-params-modal__select-all">
+              <input type="checkbox" data-ai-prompt-params-check-all />
+              Выбрать все
+            </label>
+            <div class="ai-prompt-params-modal__list" data-ai-prompt-params-list></div>
+          </div>
+          <div class="ai-prop-map-modal__footer">
+            <div class="ai-prop-map-modal__foot-actions">
+              <button type="button" class="ui-btn ui-btn--light" data-ai-prompt-params-reset>Сбросить</button>
+              <button type="button" class="ui-btn ui-btn--primary" data-ai-prompt-params-apply>Применить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="ai-prop-map-overlay" data-ai-prop-map-overlay aria-hidden="true">
+    <div class="ai-prop-map-modal" role="dialog" aria-labelledby="ai-prop-map-title" aria-modal="true">
+      <div class="ai-prop-map-modal__head">
+        <span id="ai-prop-map-title">Сопоставление свойств инфоблока</span>
+        <button type="button" class="ai-prop-map-modal__close" data-ai-prop-map-close aria-label="Закрыть">×</button>
+      </div>
+      <div class="ai-prop-map-modal__body">
+        <div class="ai-prop-map-modal__col ai-prop-map-modal__col--types">
+          <p class="ai-prop-map-modal__col-title">1. Тип данных (куда)</p>
+          <p class="text-muted ai-prop-map-modal__step-hint">Выберите блок, в который нужно записать свойство</p>
+          <div class="ai-prop-map-type" data-map-type="name" tabindex="0">
+            <h4 class="ai-prop-map-type__title">Название продукта</h4>
+            <ul class="ai-prop-map-type__list" data-map-list="name"></ul>
+          </div>
+          <div class="ai-prop-map-type" data-map-type="description" tabindex="0">
+            <h4 class="ai-prop-map-type__title">Описание продукта</h4>
+            <ul class="ai-prop-map-type__list" data-map-list="description"></ul>
+          </div>
+          <div class="ai-prop-map-type" data-map-type="price" tabindex="0">
+            <h4 class="ai-prop-map-type__title">Цена продукта</h4>
+            <ul class="ai-prop-map-type__list" data-map-list="price"></ul>
+          </div>
+          <div class="ai-prop-map-type" data-map-type="characteristics" tabindex="0">
+            <h4 class="ai-prop-map-type__title">Характеристики продукта</h4>
+            <ul class="ai-prop-map-type__list" data-map-list="characteristics"></ul>
+          </div>
+        </div>
+        <div class="ai-prop-map-modal__col ai-prop-map-modal__col--action">
+          <div class="ai-prop-map-assign">
+            <p class="ai-prop-map-assign__status" data-ai-prop-map-status>Выберите тип слева и свойство справа</p>
+            <button type="button" class="ai-prop-map-assign__btn" data-ai-prop-map-assign disabled title="Сначала выберите тип и свойство">
+              <span class="ai-prop-map-assign__arrow" aria-hidden="true">←</span>
+              <span class="ai-prop-map-assign__label">Сопоставить</span>
+            </button>
+            <p class="text-muted ai-prop-map-assign__help">Свойство переносится в выбранный блок</p>
+          </div>
+        </div>
+        <div class="ai-prop-map-modal__col ai-prop-map-modal__col--sources">
+          <p class="ai-prop-map-modal__col-title">2. Свойство инфоблока (откуда)</p>
+          <p class="text-muted ai-prop-map-modal__step-hint">Выберите поле или свойство каталога</p>
+          <div class="ai-prop-map-props" data-ai-prop-map-sources></div>
+        </div>
+      </div>
+      <div class="ai-prop-map-modal__footer">
+        <p class="ai-prop-map-modal__col-title" style="margin-bottom:8px">Текущее сопоставление</p>
+        <div class="ai-prop-map-preview" data-ai-prop-map-preview>
+          <span class="text-muted">Сопоставления пока не заданы</span>
+        </div>
+        <div class="ai-prop-map-modal__foot-actions">
+          <button type="button" class="ui-btn ui-btn--light" data-ai-prop-map-reset>Сбросить</button>
+          <button type="button" class="ui-btn ui-btn--primary" data-ai-prop-map-save>Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("ai-temp-range").addEventListener("input", function () {
+      document.getElementById("ai-temp-label").textContent = this.value;
+    });
+  </script>
+  <script src="../../install/js/ai.generator/hcaig.api.js"></script>
+  <script src="../../install/js/ai.generator/ai.generator.js"></script>
+</body>
+</html>

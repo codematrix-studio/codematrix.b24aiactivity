@@ -1,0 +1,1776 @@
+[
+    {
+        "id": "about",
+        "name": "О фреймворке",
+        "section": "О фреймворке",
+        "type": "section",
+        "items": [
+            {
+                "id": "about/cms-comparison",
+                "path": "about/cms-comparison.md",
+                "title": "Отличия от других CMS",
+                "type": "article"
+            },
+            {
+                "id": "about/ecosystem",
+                "path": "about/ecosystem.md",
+                "title": "Экосистема",
+                "type": "article"
+            },
+            {
+                "id": "about/framework-comparison",
+                "path": "about/framework-comparison.md",
+                "title": "Отличия от других фреймворков",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "advanced",
+        "name": "Расширенные знания",
+        "section": "Расширенные знания",
+        "type": "section",
+        "items": [
+            {
+                "id": "advanced/backup",
+                "path": "advanced/backup.md",
+                "title": "Резервное копирование",
+                "type": "article"
+            },
+            {
+                "id": "advanced/datetime",
+                "path": "advanced/datetime.md",
+                "title": "Дата и время",
+                "type": "article"
+            },
+            {
+                "id": "advanced/debug",
+                "path": "advanced/debug.md",
+                "title": "Отладка",
+                "type": "article"
+            },
+            {
+                "id": "advanced/encoding",
+                "path": "advanced/encoding.md",
+                "title": "Кодировка",
+                "type": "article"
+            },
+            {
+                "id": "advanced/geolocation",
+                "path": "advanced/geolocation.md",
+                "title": "Геолокация",
+                "type": "article"
+            },
+            {
+                "id": "advanced/http-client",
+                "path": "advanced/http-client.md",
+                "title": "HTTP-клиент",
+                "type": "article"
+            },
+            {
+                "id": "advanced/images",
+                "path": "advanced/images.md",
+                "title": "Работа с изображениями",
+                "type": "article"
+            },
+            {
+                "id": "advanced/localization",
+                "path": "advanced/localization.md",
+                "title": "Локализация",
+                "type": "article"
+            },
+            {
+                "id": "advanced/logger",
+                "path": "advanced/logger.md",
+                "title": "Логгеры",
+                "type": "article"
+            },
+            {
+                "id": "advanced/multisite",
+                "path": "advanced/multisite.md",
+                "title": "Многосайтовость",
+                "type": "article"
+            },
+            {
+                "id": "advanced/numerator",
+                "path": "advanced/numerator.md",
+                "title": "Нумератор",
+                "type": "article"
+            },
+            {
+                "id": "advanced/quality-monitor",
+                "path": "advanced/quality-monitor.md",
+                "title": "Монитор качества",
+                "type": "article"
+            },
+            {
+                "id": "advanced/stepper",
+                "path": "advanced/stepper.md",
+                "title": "Итератор",
+                "type": "article"
+            },
+            {
+                "id": "advanced/user-consent",
+                "path": "advanced/user-consent.md",
+                "title": "Пользовательские соглашения",
+                "type": "article"
+            },
+            {
+                "id": "advanced/uuid",
+                "path": "advanced/uuid.md",
+                "title": "Идентификатор UUID",
+                "type": "article"
+            },
+            {
+                "id": "advanced/vue",
+                "path": "advanced/vue.md",
+                "title": "Vue.js",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "cms-basics",
+        "name": "Основы CMS",
+        "section": "Основы CMS",
+        "type": "section",
+        "items": [
+            {
+                "id": "cms-basics/admin-panel",
+                "path": "cms-basics/admin-panel.md",
+                "title": "Панель администрирования",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/breadcrumbs",
+                "path": "cms-basics/breadcrumbs.md",
+                "title": "Хлебные крошки",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/includes",
+                "path": "cms-basics/includes.md",
+                "title": "Включаемые области",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/mail",
+                "path": "cms-basics/mail.md",
+                "title": "Работа с почтой",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/menu",
+                "path": "cms-basics/menu.md",
+                "title": "Меню",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/page-navigation",
+                "path": "cms-basics/page-navigation.md",
+                "title": "Постраничная навигация",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/page-navigation-class",
+                "path": "cms-basics/page-navigation-class.md",
+                "title": "Класс PageNavigation",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/page-templates",
+                "path": "cms-basics/page-templates.md",
+                "title": "Шаблоны страницы",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/properties",
+                "path": "cms-basics/properties.md",
+                "title": "Свойства страницы и раздела",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/reverse-page-navigation",
+                "path": "cms-basics/reverse-page-navigation.md",
+                "title": "Класс ReversePageNavigation",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/site-templates",
+                "path": "cms-basics/site-templates.md",
+                "title": "Шаблоны сайтов",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/sites",
+                "path": "cms-basics/sites.md",
+                "title": "Сайты",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/sms",
+                "path": "cms-basics/sms.md",
+                "title": "Работа с СМС",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/styles",
+                "path": "cms-basics/styles.md",
+                "title": "Работа со стилями",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/titles",
+                "path": "cms-basics/titles.md",
+                "title": "Заголовки страницы",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/user-groups",
+                "path": "cms-basics/user-groups.md",
+                "title": "Группы пользователей",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/userfields",
+                "path": "cms-basics/userfields.md",
+                "title": "Пользовательские поля",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/userfields-main-rendering",
+                "path": "cms-basics/userfields-main-rendering.md",
+                "title": "Отрисовка пользовательских полей в главном модуле",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/userfields-main-types",
+                "path": "cms-basics/userfields-main-types.md",
+                "title": "Типы и компоненты пользовательских полей в главном модуле",
+                "type": "article"
+            },
+            {
+                "id": "cms-basics/users",
+                "path": "cms-basics/users.md",
+                "title": "Пользователи",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "database",
+        "name": "База данных",
+        "section": "База данных",
+        "type": "section",
+        "items": [
+            {
+                "id": "database/configuration",
+                "path": "database/configuration.md",
+                "title": "Конфигурация",
+                "type": "article"
+            },
+            {
+                "id": "database/handlersocket",
+                "path": "database/handlersocket.md",
+                "title": "HandlerSocket",
+                "type": "article"
+            },
+            {
+                "id": "database/nosql",
+                "path": "database/nosql.md",
+                "title": "NoSQL",
+                "type": "article"
+            },
+            {
+                "id": "database/query-builder",
+                "path": "database/query-builder.md",
+                "title": "Построитель запросов",
+                "type": "article"
+            },
+            {
+                "id": "database/query-execution",
+                "path": "database/query-execution.md",
+                "title": "Выполнение запросов",
+                "type": "article"
+            },
+            {
+                "id": "database/sql-helper-and-expression",
+                "path": "database/sql-helper-and-expression.md",
+                "title": "Формирование запросов",
+                "type": "article"
+            },
+            {
+                "id": "database/sql-tracker",
+                "path": "database/sql-tracker.md",
+                "title": "Отладка запросов",
+                "type": "article"
+            },
+            {
+                "id": "database/transactions",
+                "path": "database/transactions.md",
+                "title": "Транзакции",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "database-postgresql",
+        "name": "Миграция на PostgreSQL",
+        "section": "Миграция на PostgreSQL",
+        "type": "section",
+        "items": [
+            {
+                "id": "database-postgresql/compatible-code",
+                "path": "database-postgresql/compatible-code.md",
+                "title": "Как писать код, совместимый с PostgreSQL",
+                "type": "article"
+            },
+            {
+                "id": "database-postgresql/installation-macos",
+                "path": "database-postgresql/installation-macos.md",
+                "title": "Установка PostgreSQL на macOS",
+                "type": "article"
+            },
+            {
+                "id": "database-postgresql/migration",
+                "path": "database-postgresql/migration.md",
+                "title": "Как перейти с MySQL на PostgreSQL",
+                "type": "article"
+            },
+            {
+                "id": "database-postgresql/module-support",
+                "path": "database-postgresql/module-support.md",
+                "title": "Поддержка PostgreSQL в модулях",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "framework",
+        "name": "Основы фреймворка",
+        "section": "Основы фреймворка",
+        "type": "section",
+        "items": [
+            {
+                "id": "framework/app-and-context",
+                "path": "framework/app-and-context.md",
+                "title": "Объект приложения и контекст",
+                "type": "article"
+            },
+            {
+                "id": "framework/architecture",
+                "path": "framework/architecture.md",
+                "title": "Архитектура",
+                "type": "article"
+            },
+            {
+                "id": "framework/autoloading",
+                "path": "framework/autoloading.md",
+                "title": "Автозагрузка классов",
+                "type": "article"
+            },
+            {
+                "id": "framework/background-jobs",
+                "path": "framework/background-jobs.md",
+                "title": "Агенты и фоновые задачи",
+                "type": "article"
+            },
+            {
+                "id": "framework/components",
+                "path": "framework/components.md",
+                "title": "Компоненты",
+                "type": "article"
+            },
+            {
+                "id": "framework/console-commands",
+                "path": "framework/console-commands.md",
+                "title": "Консольные команды",
+                "type": "article"
+            },
+            {
+                "id": "framework/controllers",
+                "path": "framework/controllers.md",
+                "title": "Контроллеры",
+                "type": "article"
+            },
+            {
+                "id": "framework/cookies",
+                "path": "framework/cookies.md",
+                "title": "Cookie-файлы",
+                "type": "article"
+            },
+            {
+                "id": "framework/events",
+                "path": "framework/events.md",
+                "title": "События",
+                "type": "article"
+            },
+            {
+                "id": "framework/extensions",
+                "path": "framework/extensions.md",
+                "title": "Расширения",
+                "type": "article"
+            },
+            {
+                "id": "framework/messenger",
+                "path": "framework/messenger.md",
+                "title": "Очереди сообщений",
+                "type": "article"
+            },
+            {
+                "id": "framework/pre-post-filters",
+                "path": "framework/pre-post-filters.md",
+                "title": "Пре- и постфильтры",
+                "type": "article"
+            },
+            {
+                "id": "framework/request-lifecycle",
+                "path": "framework/request-lifecycle.md",
+                "title": "Жизненный цикл запроса",
+                "type": "article"
+            },
+            {
+                "id": "framework/request-response",
+                "path": "framework/request-response.md",
+                "title": "Request и Response",
+                "type": "article"
+            },
+            {
+                "id": "framework/results-and-errors",
+                "path": "framework/results-and-errors.md",
+                "title": "Результат работы и ошибки",
+                "type": "article"
+            },
+            {
+                "id": "framework/routing",
+                "path": "framework/routing.md",
+                "title": "Роутинг",
+                "type": "article"
+            },
+            {
+                "id": "framework/script-error",
+                "path": "framework/script-error.md",
+                "title": "Как найти причину ошибки скрипта",
+                "type": "article"
+            },
+            {
+                "id": "framework/service-locator",
+                "path": "framework/service-locator.md",
+                "title": "Service Locator",
+                "type": "article"
+            },
+            {
+                "id": "framework/sessions",
+                "path": "framework/sessions.md",
+                "title": "Сессии",
+                "type": "article"
+            },
+            {
+                "id": "framework/settings",
+                "path": "framework/settings.md",
+                "title": "Конфигурация ядра",
+                "type": "article"
+            },
+            {
+                "id": "framework/storage",
+                "path": "framework/storage.md",
+                "title": "Временное хранение",
+                "type": "article"
+            },
+            {
+                "id": "framework/validation",
+                "path": "framework/validation.md",
+                "title": "Валидация",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "get-started",
+        "name": "С чего начать",
+        "section": "С чего начать",
+        "type": "section",
+        "items": [
+            {
+                "id": "get-started/composer",
+                "path": "get-started/composer.md",
+                "title": "Composer",
+                "type": "article"
+            },
+            {
+                "id": "get-started/create-component",
+                "path": "get-started/create-component.md",
+                "title": "Создание компонента",
+                "type": "article"
+            },
+            {
+                "id": "get-started/create-controller",
+                "path": "get-started/create-controller.md",
+                "title": "Создание контроллера",
+                "type": "article"
+            },
+            {
+                "id": "get-started/create-module",
+                "path": "get-started/create-module.md",
+                "title": "Создание модуля",
+                "type": "article"
+            },
+            {
+                "id": "get-started/create-page",
+                "path": "get-started/create-page.md",
+                "title": "Создание страницы",
+                "type": "article"
+            },
+            {
+                "id": "get-started/debug-xdebug",
+                "path": "get-started/debug-xdebug.md",
+                "title": "Отладка с помощью Xdebug",
+                "type": "article"
+            },
+            {
+                "id": "get-started/directory-structure",
+                "path": "get-started/directory-structure.md",
+                "title": "Структура директорий",
+                "type": "article"
+            },
+            {
+                "id": "get-started/how-customize",
+                "path": "get-started/how-customize.md",
+                "title": "Как кастомизировать",
+                "type": "article"
+            },
+            {
+                "id": "get-started/install-distr",
+                "path": "get-started/install-distr.md",
+                "title": "Установка дистрибутива",
+                "type": "article"
+            },
+            {
+                "id": "get-started/install-env",
+                "path": "get-started/install-env.md",
+                "title": "Установка окружения",
+                "type": "article"
+            },
+            {
+                "id": "get-started/install-solution",
+                "path": "get-started/install-solution.md",
+                "title": "Установка решения",
+                "type": "article"
+            },
+            {
+                "id": "get-started/next-steps",
+                "path": "get-started/next-steps.md",
+                "title": "Что дальше",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules",
+        "name": "Модули",
+        "section": "Модули",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules/architecture",
+                "path": "modules/architecture.md",
+                "title": "Архитектура модулей",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-catalog",
+        "name": "Торговый каталог",
+        "section": "Торговый каталог",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-catalog/architecture",
+                "path": "modules-catalog/architecture.md",
+                "title": "Схема работы торгового каталога и основные объекты",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/availability-prices-subscription",
+                "path": "modules-catalog/availability-prices-subscription.md",
+                "title": "Доступность, цены и подписка",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/bundles-sets-discounts",
+                "path": "modules-catalog/bundles-sets-discounts.md",
+                "title": "Комплекты, наборы и скидки",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/catalog-settings",
+                "path": "modules-catalog/catalog-settings.md",
+                "title": "Базовые настройки каталога",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/choose-catalog-api",
+                "path": "modules-catalog/choose-catalog-api.md",
+                "title": "Как выбрать API торгового каталога",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/export-import",
+                "path": "modules-catalog/export-import.md",
+                "title": "Экспорт и импорт",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/inventory-management",
+                "path": "modules-catalog/inventory-management.md",
+                "title": "Складской учет",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/overview",
+                "path": "modules-catalog/overview.md",
+                "title": "Введение и базовые концепции",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/performance",
+                "path": "modules-catalog/performance.md",
+                "title": "Производительность и частые ошибки",
+                "type": "article"
+            },
+            {
+                "id": "modules-catalog/products-and-offers",
+                "path": "modules-catalog/products-and-offers.md",
+                "title": "Работа с товарами и торговыми предложениями",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-crm",
+        "name": "CRM",
+        "section": "CRM",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-crm/activities",
+                "path": "modules-crm/activities.md",
+                "title": "Дела и история взаимодействий",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/architecture",
+                "path": "modules-crm/architecture.md",
+                "title": "Схема работы CRM и основные объекты API",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/categories-and-stages",
+                "path": "modules-crm/categories-and-stages.md",
+                "title": "Направления и стадии",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/choose-crm-api",
+                "path": "modules-crm/choose-crm-api.md",
+                "title": "Как выбрать API CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/events-and-extension",
+                "path": "modules-crm/events-and-extension.md",
+                "title": "События и расширение поведения CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/fields-and-client-data",
+                "path": "modules-crm/fields-and-client-data.md",
+                "title": "Поля и данные клиента",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/items",
+                "path": "modules-crm/items.md",
+                "title": "Работа с элементами CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/overview",
+                "path": "modules-crm/overview.md",
+                "title": "Введение в CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/performance-and-errors",
+                "path": "modules-crm/performance-and-errors.md",
+                "title": "Производительность и типовые ошибки CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/permissions",
+                "path": "modules-crm/permissions.md",
+                "title": "Права доступа в PHP API CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/product-rows",
+                "path": "modules-crm/product-rows.md",
+                "title": "Товары в элементах CRM",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/relations",
+                "path": "modules-crm/relations.md",
+                "title": "Связи между элементами",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/smart-processes",
+                "path": "modules-crm/smart-processes.md",
+                "title": "Смарт-процессы",
+                "type": "article"
+            },
+            {
+                "id": "modules-crm/synchronization",
+                "path": "modules-crm/synchronization.md",
+                "title": "Синхронизация CRM с внешней системой",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-documentgenerator",
+        "name": "Генератор документов",
+        "section": "Генератор документов",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-documentgenerator/architecture",
+                "path": "modules-documentgenerator/architecture.md",
+                "title": "Схема работы генератора документов и основные объекты",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/components",
+                "path": "modules-documentgenerator/components.md",
+                "title": "Встраивание документов в интерфейс",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/data-providers",
+                "path": "modules-documentgenerator/data-providers.md",
+                "title": "Провайдеры данных",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/document-generation",
+                "path": "modules-documentgenerator/document-generation.md",
+                "title": "Документы",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/events-and-extension",
+                "path": "modules-documentgenerator/events-and-extension.md",
+                "title": "События и расширение модуля",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/files-and-transformation",
+                "path": "modules-documentgenerator/files-and-transformation.md",
+                "title": "Файлы, форматы и преобразование",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/overview",
+                "path": "modules-documentgenerator/overview.md",
+                "title": "Введение и базовые концепции",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/performance",
+                "path": "modules-documentgenerator/performance.md",
+                "title": "Производительность и частые ошибки",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/permissions",
+                "path": "modules-documentgenerator/permissions.md",
+                "title": "Права доступа",
+                "type": "article"
+            },
+            {
+                "id": "modules-documentgenerator/templates-and-fields",
+                "path": "modules-documentgenerator/templates-and-fields.md",
+                "title": "Шаблоны, поля и форматирование",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-highloadblocks",
+        "name": "Highload-блоки",
+        "section": "Highload-блоки",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-highloadblocks/architecture",
+                "path": "modules-highloadblocks/architecture.md",
+                "title": "Архитектура и основные объекты",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/components",
+                "path": "modules-highloadblocks/components.md",
+                "title": "Вывод данных компонентами",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/events",
+                "path": "modules-highloadblocks/events.md",
+                "title": "События записей и права доступа",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/manage-highloadblocks",
+                "path": "modules-highloadblocks/manage-highloadblocks.md",
+                "title": "Создание, настройка и перенос Highload-блоков",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/overview",
+                "path": "modules-highloadblocks/overview.md",
+                "title": "Введение и базовые концепции",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/performance",
+                "path": "modules-highloadblocks/performance.md",
+                "title": "Производительность и частые ошибки",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/records",
+                "path": "modules-highloadblocks/records.md",
+                "title": "Работа с записями",
+                "type": "article"
+            },
+            {
+                "id": "modules-highloadblocks/relations-and-directories",
+                "path": "modules-highloadblocks/relations-and-directories.md",
+                "title": "Связи и справочники на Highload-блоках",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-humanresources",
+        "name": "Управление персоналом",
+        "section": "Управление персоналом",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-humanresources/architecture",
+                "path": "modules-humanresources/architecture.md",
+                "title": "Архитектура модуля и выбор сервиса",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/data-builders",
+                "path": "modules-humanresources/data-builders.md",
+                "title": "Выборки узлов и участников через билдеры",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/node-members",
+                "path": "modules-humanresources/node-members.md",
+                "title": "Участники и роли",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/nodes",
+                "path": "modules-humanresources/nodes.md",
+                "title": "Узлы структуры компании",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/overview",
+                "path": "modules-humanresources/overview.md",
+                "title": "Введение и базовые концепции",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/performance",
+                "path": "modules-humanresources/performance.md",
+                "title": "Производительность и частые ошибки",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/settings",
+                "path": "modules-humanresources/settings.md",
+                "title": "Настройки узлов и пользователей",
+                "type": "article"
+            },
+            {
+                "id": "modules-humanresources/users-and-hierarchy",
+                "path": "modules-humanresources/users-and-hierarchy.md",
+                "title": "Пользователи и управленческая иерархия",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-iblocks",
+        "name": "Информационные блоки",
+        "section": "Информационные блоки",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-iblocks/api",
+                "path": "modules-iblocks/api.md",
+                "title": "Работа с инфоблоками через API",
+                "type": "article"
+            },
+            {
+                "id": "modules-iblocks/architecture",
+                "path": "modules-iblocks/architecture.md",
+                "title": "Схема работы инфоблоков и основные объекты",
+                "type": "article"
+            },
+            {
+                "id": "modules-iblocks/overview",
+                "path": "modules-iblocks/overview.md",
+                "title": "Введение и базовые концепции",
+                "type": "article"
+            },
+            {
+                "id": "modules-iblocks/performance",
+                "path": "modules-iblocks/performance.md",
+                "title": "Производительность и частые ошибки",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-pull",
+        "name": "Push and Pull",
+        "section": "Push and Pull",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-pull/configuration",
+                "path": "modules-pull/configuration.md",
+                "title": "Настройка модуля и сервера очередей",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/events-and-extension",
+                "path": "modules-pull/events-and-extension.md",
+                "title": "Обновление компонента после фоновой операции",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/javascript-client",
+                "path": "modules-pull/javascript-client.md",
+                "title": "Обработка команд в JavaScript",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/maintenance-and-troubleshooting",
+                "path": "modules-pull/maintenance-and-troubleshooting.md",
+                "title": "Диагностика и обслуживание Push and Pull",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/overview",
+                "path": "modules-pull/overview.md",
+                "title": "Введение и принципы работы",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/push-notifications",
+                "path": "modules-pull/push-notifications.md",
+                "title": "Отправка мобильных push-уведомлений",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/quick-start",
+                "path": "modules-pull/quick-start.md",
+                "title": "Обновление страницы по команде сервера",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/sending-events",
+                "path": "modules-pull/sending-events.md",
+                "title": "Отправка команд из PHP",
+                "type": "article"
+            },
+            {
+                "id": "modules-pull/watch-subscriptions",
+                "path": "modules-pull/watch-subscriptions.md",
+                "title": "Подписки по тегам",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-sale",
+        "name": "Интернет-магазин",
+        "section": "Интернет-магазин",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-sale/architecture",
+                "path": "modules-sale/architecture.md",
+                "title": "Схема работы интернет-магазина и основные объекты",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/archive",
+                "path": "modules-sale/archive.md",
+                "title": "Архив заказов",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/basket",
+                "path": "modules-sale/basket.md",
+                "title": "Работа с корзиной",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/buyers-accounts",
+                "path": "modules-sale/buyers-accounts.md",
+                "title": "Покупатели и внутренние счета",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/cashbox-checks",
+                "path": "modules-sale/cashbox-checks.md",
+                "title": "Кассы и чеки",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/choose-sale-api",
+                "path": "modules-sale/choose-sale-api.md",
+                "title": "Как выбрать API интернет-магазина",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/delivery-requests",
+                "path": "modules-sale/delivery-requests.md",
+                "title": "Транспортные заявки",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/delivery-shipments",
+                "path": "modules-sale/delivery-shipments.md",
+                "title": "Доставка и отгрузки",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/discounts-coupons",
+                "path": "modules-sale/discounts-coupons.md",
+                "title": "Правила работы с корзиной",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/exchange-import-export",
+                "path": "modules-sale/exchange-import-export.md",
+                "title": "Обмен, импорт и экспорт заказов",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/locations-taxes",
+                "path": "modules-sale/locations-taxes.md",
+                "title": "Местоположения и налоги",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/order-checkout-component",
+                "path": "modules-sale/order-checkout-component.md",
+                "title": "Оформление заказа и публичные сценарии",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/order-create",
+                "path": "modules-sale/order-create.md",
+                "title": "Создание заказа",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/order-documents",
+                "path": "modules-sale/order-documents.md",
+                "title": "Печатные формы заказа",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/order-notifications",
+                "path": "modules-sale/order-notifications.md",
+                "title": "Уведомления по заказам",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/order-update",
+                "path": "modules-sale/order-update.md",
+                "title": "Изменение и чтение заказа",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/overview",
+                "path": "modules-sale/overview.md",
+                "title": "Введение и базовые концепции",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/payments",
+                "path": "modules-sale/payments.md",
+                "title": "Оплаты и платежные системы",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/performance",
+                "path": "modules-sale/performance.md",
+                "title": "Производительность и частые ошибки",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/permissions",
+                "path": "modules-sale/permissions.md",
+                "title": "Права доступа и ограничения",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/properties",
+                "path": "modules-sale/properties.md",
+                "title": "Свойства заказа",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/reports",
+                "path": "modules-sale/reports.md",
+                "title": "Отчеты и аналитические выборки",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/reservation-deduct",
+                "path": "modules-sale/reservation-deduct.md",
+                "title": "Резервирование и списание",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/sale-settings",
+                "path": "modules-sale/sale-settings.md",
+                "title": "Базовые настройки интернет-магазина",
+                "type": "article"
+            },
+            {
+                "id": "modules-sale/statuses-events",
+                "path": "modules-sale/statuses-events.md",
+                "title": "Статусы и события",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "modules-search",
+        "name": "Поиск",
+        "section": "Поиск",
+        "type": "section",
+        "items": [
+            {
+                "id": "modules-search/architecture",
+                "path": "modules-search/architecture.md",
+                "title": "Архитектура и поисковый индекс",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/components",
+                "path": "modules-search/components.md",
+                "title": "Поиск на сайте через компоненты",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/events-and-extension",
+                "path": "modules-search/events-and-extension.md",
+                "title": "События и расширение поиска",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/index-custom-content",
+                "path": "modules-search/index-custom-content.md",
+                "title": "Индексация собственного контента",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/maintenance-and-troubleshooting",
+                "path": "modules-search/maintenance-and-troubleshooting.md",
+                "title": "Переиндексация и диагностика поиска",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/overview",
+                "path": "modules-search/overview.md",
+                "title": "Введение и выбор способа поиска",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/search-engines",
+                "path": "modules-search/search-engines.md",
+                "title": "Выбор и настройка поискового движка",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/search-quality",
+                "path": "modules-search/search-quality.md",
+                "title": "Ранжирование, теги и поисковые подсказки",
+                "type": "article"
+            },
+            {
+                "id": "modules-search/search-queries",
+                "path": "modules-search/search-queries.md",
+                "title": "Поисковые запросы через CSearch",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "orm",
+        "name": "ORM",
+        "section": "ORM",
+        "type": "section",
+        "items": [
+            {
+                "id": "orm/annotations",
+                "path": "orm/annotations.md",
+                "title": "Аннотации классов",
+                "type": "article"
+            },
+            {
+                "id": "orm/collections",
+                "path": "orm/collections.md",
+                "title": "Коллекции",
+                "type": "article"
+            },
+            {
+                "id": "orm/entity-operations",
+                "path": "orm/entity-operations.md",
+                "title": "Операции с сущностями и события",
+                "type": "article"
+            },
+            {
+                "id": "orm/entity-relations",
+                "path": "orm/entity-relations.md",
+                "title": "Отношения между сущностями",
+                "type": "article"
+            },
+            {
+                "id": "orm/objects",
+                "path": "orm/objects.md",
+                "title": "Объекты",
+                "type": "article"
+            },
+            {
+                "id": "orm/orm-concepts",
+                "path": "orm/orm-concepts.md",
+                "title": "Концепция ORM",
+                "type": "article"
+            },
+            {
+                "id": "orm/query-builder",
+                "path": "orm/query-builder.md",
+                "title": "Построитель запросов",
+                "type": "article"
+            },
+            {
+                "id": "orm/querying-data",
+                "path": "orm/querying-data.md",
+                "title": "Выборка данных",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "performance",
+        "name": "Производительность",
+        "section": "Производительность",
+        "type": "section",
+        "items": [
+            {
+                "id": "performance/caching",
+                "path": "performance/caching.md",
+                "title": "Кеширование",
+                "type": "article"
+            },
+            {
+                "id": "performance/composite-site",
+                "path": "performance/composite-site.md",
+                "title": "Композитный сайт",
+                "type": "article"
+            },
+            {
+                "id": "performance/hot-and-cold-session",
+                "path": "performance/hot-and-cold-session.md",
+                "title": "Сессия в разделенном режиме",
+                "type": "article"
+            },
+            {
+                "id": "performance/query-optimization",
+                "path": "performance/query-optimization.md",
+                "title": "Как оптимизировать запросы к базе данных",
+                "type": "article"
+            },
+            {
+                "id": "performance/replication-and-clustering",
+                "path": "performance/replication-and-clustering.md",
+                "title": "Репликация и кластер",
+                "type": "article"
+            },
+            {
+                "id": "performance/sharding",
+                "path": "performance/sharding.md",
+                "title": "Шардинг",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "security",
+        "name": "Безопасность",
+        "section": "Безопасность",
+        "type": "section",
+        "items": [
+            {
+                "id": "security/access-control",
+                "path": "security/access-control.md",
+                "title": "Права доступа",
+                "type": "article"
+            },
+            {
+                "id": "security/captcha",
+                "path": "security/captcha.md",
+                "title": "CAPTCHA",
+                "type": "article"
+            },
+            {
+                "id": "security/cipher",
+                "path": "security/cipher.md",
+                "title": "Шифрование данных",
+                "type": "article"
+            },
+            {
+                "id": "security/cryptofield",
+                "path": "security/cryptofield.md",
+                "title": "Криптографические поля в ORM",
+                "type": "article"
+            },
+            {
+                "id": "security/csrf-ssrf",
+                "path": "security/csrf-ssrf.md",
+                "title": "CSRF и SSRF",
+                "type": "article"
+            },
+            {
+                "id": "security/firewall",
+                "path": "security/firewall.md",
+                "title": "Firewall",
+                "type": "article"
+            },
+            {
+                "id": "security/frame-protection",
+                "path": "security/frame-protection.md",
+                "title": "Защита от фреймов",
+                "type": "article"
+            },
+            {
+                "id": "security/jwt",
+                "path": "security/jwt.md",
+                "title": "JWT",
+                "type": "article"
+            },
+            {
+                "id": "security/proactive-security",
+                "path": "security/proactive-security.md",
+                "title": "Проактивная защита",
+                "type": "article"
+            },
+            {
+                "id": "security/sanitizer",
+                "path": "security/sanitizer.md",
+                "title": "Санитайзер",
+                "type": "article"
+            },
+            {
+                "id": "security/secure-cookies",
+                "path": "security/secure-cookies.md",
+                "title": "Защищенные cookie",
+                "type": "article"
+            },
+            {
+                "id": "security/sql-injection",
+                "path": "security/sql-injection.md",
+                "title": "SQL-инъекции",
+                "type": "article"
+            },
+            {
+                "id": "security/two-factor-auth",
+                "path": "security/two-factor-auth.md",
+                "title": "Двухэтапная авторизация",
+                "type": "article"
+            },
+            {
+                "id": "security/xss",
+                "path": "security/xss.md",
+                "title": "XSS",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "ui",
+        "name": "Пользовательский интерфейс UI",
+        "section": "Пользовательский интерфейс UI",
+        "type": "section",
+        "items": [
+            {
+                "id": "ui/color-picker",
+                "path": "ui/color-picker.md",
+                "title": "Диалог выбора цвета color_picker",
+                "type": "article"
+            },
+            {
+                "id": "ui/dialogs-checkbox-list",
+                "path": "ui/dialogs-checkbox-list.md",
+                "title": "Диалог с флажками ui.dialogs.checkbox-list",
+                "type": "article"
+            },
+            {
+                "id": "ui/dialogs-messagebox",
+                "path": "ui/dialogs-messagebox.md",
+                "title": "Окно сообщения",
+                "type": "article"
+            },
+            {
+                "id": "ui/emoji",
+                "path": "ui/emoji.md",
+                "title": "Работа с эмодзи",
+                "type": "article"
+            },
+            {
+                "id": "ui/file-input",
+                "path": "ui/file-input.md",
+                "title": "Поле выбора файлов FileInput",
+                "type": "article"
+            },
+            {
+                "id": "ui/hint",
+                "path": "ui/hint.md",
+                "title": "Подсказка",
+                "type": "article"
+            },
+            {
+                "id": "ui/icons",
+                "path": "ui/icons.md",
+                "title": "Иконки",
+                "type": "article"
+            },
+            {
+                "id": "ui/lottie",
+                "path": "ui/lottie.md",
+                "title": "Анимации Lottie",
+                "type": "article"
+            },
+            {
+                "id": "ui/main-popup",
+                "path": "ui/main-popup.md",
+                "title": "Всплывающие окна и меню main.popup",
+                "type": "article"
+            },
+            {
+                "id": "ui/main-sidepanel",
+                "path": "ui/main-sidepanel.md",
+                "title": "Боковая панель main.sidepanel",
+                "type": "article"
+            },
+            {
+                "id": "ui/main-ui-filter",
+                "path": "ui/main-ui-filter.md",
+                "title": "Фильтр main.ui.filter",
+                "type": "article"
+            },
+            {
+                "id": "ui/main-ui-grid",
+                "path": "ui/main-ui-grid.md",
+                "title": "Таблица main.ui.grid",
+                "type": "article"
+            },
+            {
+                "id": "ui/notification-manager",
+                "path": "ui/notification-manager.md",
+                "title": "Менеджер уведомлений",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-alert",
+                "path": "ui/system-alert.md",
+                "title": "Системный алерт",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-chip",
+                "path": "ui/system-chip.md",
+                "title": "Системный чип",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-dialog",
+                "path": "ui/system-dialog.md",
+                "title": "Системный диалог",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-highlighter",
+                "path": "ui/system-highlighter.md",
+                "title": "Системный хайлайтер",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-input",
+                "path": "ui/system-input.md",
+                "title": "Системное поле ввода",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-label",
+                "path": "ui/system-label.md",
+                "title": "Системная метка",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-menu",
+                "path": "ui/system-menu.md",
+                "title": "Системное меню",
+                "type": "article"
+            },
+            {
+                "id": "ui/system-skeleton",
+                "path": "ui/system-skeleton.md",
+                "title": "Скелетон загрузки",
+                "type": "article"
+            },
+            {
+                "id": "ui/typography",
+                "path": "ui/typography.md",
+                "title": "Типографика",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-buttons",
+                "path": "ui/ui-buttons.md",
+                "title": "Кнопки ui.buttons",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-counter",
+                "path": "ui/ui-counter.md",
+                "title": "Счетчик ui.counter",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-entity-catalog",
+                "path": "ui/ui-entity-catalog.md",
+                "title": "Каталог объектов ui.entity-catalog",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-feedback-form",
+                "path": "ui/ui-feedback-form.md",
+                "title": "Форма обратной связи ui.feedback.form",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-forms",
+                "path": "ui/ui-forms.md",
+                "title": "Поля форм ui.forms",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-label",
+                "path": "ui/ui-label.md",
+                "title": "Метка ui.label",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-layout-form",
+                "path": "ui/ui-layout-form.md",
+                "title": "Сетка формы ui.layout-form",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-menu-configurable",
+                "path": "ui/ui-menu-configurable.md",
+                "title": "Настраиваемое меню ui.menu-configurable",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-progress",
+                "path": "ui/ui-progress.md",
+                "title": "Индикаторы прогресса ui.progressbar и ui.progressround",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-select",
+                "path": "ui/ui-select.md",
+                "title": "Выпадающий список ui.select",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-stageflow",
+                "path": "ui/ui-stageflow.md",
+                "title": "Поток стадий ui.stageflow",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-stepbystep",
+                "path": "ui/ui-stepbystep.md",
+                "title": "Список шагов ui.stepbystep",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-stepprocessing",
+                "path": "ui/ui-stepprocessing.md",
+                "title": "Пошаговое выполнение ui.stepprocessing",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-timeline",
+                "path": "ui/ui-timeline.md",
+                "title": "Лента событий ui.timeline",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-toolbar",
+                "path": "ui/ui-toolbar.md",
+                "title": "Панель инструментов ui.toolbar",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-tooltip",
+                "path": "ui/ui-tooltip.md",
+                "title": "Карточка пользователя ui.tooltip",
+                "type": "article"
+            },
+            {
+                "id": "ui/ui-viewer",
+                "path": "ui/ui-viewer.md",
+                "title": "Просмотр файлов ui.viewer",
+                "type": "article"
+            },
+            {
+                "id": "ui/uploader",
+                "path": "ui/uploader.md",
+                "title": "Загрузка файлов Uploader",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "ui-a11y",
+        "name": "Расширение ui.a11y",
+        "section": "Расширение ui.a11y",
+        "type": "section",
+        "items": [
+            {
+                "id": "ui-a11y/focus-monitor",
+                "path": "ui-a11y/focus-monitor.md",
+                "title": "Монитор фокуса FocusMonitor",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/focus-navigator",
+                "path": "ui-a11y/focus-navigator.md",
+                "title": "Навигация фокуса FocusNavigator",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/focus-trap",
+                "path": "ui-a11y/focus-trap.md",
+                "title": "Ловушка фокуса FocusTrap",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/focus-zone",
+                "path": "ui-a11y/focus-zone.md",
+                "title": "Зона фокуса FocusZone",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/index",
+                "path": "ui-a11y/index.md",
+                "title": "Обзор",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/input-modality-tracker",
+                "path": "ui-a11y/input-modality-tracker.md",
+                "title": "Трекер способа ввода InputModalityTracker",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/interactivity-checker",
+                "path": "ui-a11y/interactivity-checker.md",
+                "title": "Проверка интерактивности InteractivityChecker",
+                "type": "article"
+            },
+            {
+                "id": "ui-a11y/live-announcer",
+                "path": "ui-a11y/live-announcer.md",
+                "title": "Объявления для скринридера LiveAnnouncer",
+                "type": "article"
+            }
+        ]
+    },
+    {
+        "id": "ui-entity-selector",
+        "name": "Диалог выбора объектов ui.entity-selector",
+        "section": "Диалог выбора объектов ui.entity-selector",
+        "type": "section",
+        "items": [
+            {
+                "id": "ui-entity-selector/data-providers",
+                "path": "ui-entity-selector/data-providers.md",
+                "title": "Провайдеры данных",
+                "type": "article"
+            },
+            {
+                "id": "ui-entity-selector/dialog",
+                "path": "ui-entity-selector/dialog.md",
+                "title": "Dialog",
+                "type": "article"
+            },
+            {
+                "id": "ui-entity-selector/index",
+                "path": "ui-entity-selector/index.md",
+                "title": "Обзор",
+                "type": "article"
+            },
+            {
+                "id": "ui-entity-selector/options",
+                "path": "ui-entity-selector/options.md",
+                "title": "Общие параметры",
+                "type": "article"
+            },
+            {
+                "id": "ui-entity-selector/standard-providers",
+                "path": "ui-entity-selector/standard-providers.md",
+                "title": "Стандартные провайдеры",
+                "type": "article"
+            },
+            {
+                "id": "ui-entity-selector/tag-selector",
+                "path": "ui-entity-selector/tag-selector.md",
+                "title": "TagSelector",
+                "type": "article"
+            }
+        ]
+    }
+]

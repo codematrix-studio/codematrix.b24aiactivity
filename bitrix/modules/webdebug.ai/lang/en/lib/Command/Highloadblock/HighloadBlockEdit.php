@@ -1,0 +1,11 @@
+<?php
+
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_TITLE'] = 'Edit highload block';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_DESCRIPTION'] = 'Changes the entity code or title of a highload block.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_PARAM_ID'] = 'Highload block ID.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_PARAM_NAME'] = 'New entity code.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_PARAM_TITLE'] = 'Title for the current language.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_MODULE'] = 'The highloadblock module is unavailable.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_ACCESS'] = 'Insufficient permissions to edit a highload block.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_EMPTY'] = 'No fields to change are specified.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_LOST'] = 'Highload block was not found after the change.';

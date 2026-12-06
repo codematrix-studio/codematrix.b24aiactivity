@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>AI генерация ИИ-контента для SEO и GEO — Биллинг SEO PRO</title>
+
+  <link rel="stylesheet" href="../../install/css/hardcode.aicontentgenerator/style.css" />
+
+</head>
+
+<body class="ai-generator-module">
+
+  <div class="ai-generator-module__inner">
+
+    <main class="ai-generator-module__main">
+
+
+
+      <div data-ai-seo-billing-root>
+
+        <div data-ai-tab-root class="ai-seo-billing-tab-root mt-lg">
+
+          <div class="ui-tabs" data-ai-tabs>
+
+            <button type="button" class="ui-tabs__tab ui-tabs__tab--active" data-tab="billing">Тарифы и оплата</button>
+
+            <button type="button" class="ui-tabs__tab" data-tab="access">Доступ</button>
+
+            <button type="button" class="ui-tabs__tab" data-tab="profiles">Профили плательщика</button>
+
+            <button type="button" class="ui-tabs__tab" data-tab="orders">Счета и заказы</button>
+
+            <button type="button" class="ui-tabs__tab" data-tab="documents">Документооборот</button>
+
+          </div>
+
+
+
+          <div class="ui-tabs__panel ui-tabs__panel--active" data-tab-panel="billing">
+
+            <div class="ui-alert ui-alert--warning mt-lg" data-ai-seo-billing-not-configured hidden>
+
+              SEO PRO не подключён. Перейдите на вкладку «Доступ» и сохраните API key или получите ключ через регистрацию.
+
+            </div>
+
+
+
+        <div data-ai-seo-billing-content class="ai-seo-billing-content--loading-host">
+
+          <div class="ai-seo-billing-loading" data-ai-seo-billing-loading hidden aria-live="polite" aria-busy="false">
+
+            <div class="ai-product-picker__loading-inner">
+
+              <span class="ai-product-picker__spinner" aria-hidden="true"></span>
+
+              <span class="ai-product-picker__loading-text">Загрузка тарифов и описаний…</span>
+
+            </div>
+
+          </div>
+
+          <div class="ai-settings-openrouter-layout mt-lg ai-seo-billing-tab-layout">
+
+            <div class="ai-settings-openrouter-layout__main">
+
+              <div class="ai-card ai-billing-order-panel" data-ai-seo-billing-order-card>
+
+                <div class="ai-card__body" data-ai-seo-billing-order-form>
+
+                  <div data-ai-seo-billing-order-form-fields>
+
+                    <h2 class="ai-billing-order-panel__title" data-ai-seo-billing-order-card-title>Новый заказ</h2>
+
+                    <p class="ai-billing-order-panel__sub">Укажите сумму пополнения — тариф и бонус подберутся автоматически</p>
+
+                    <div class="ui-form-row">
+
+                      <label class="ui-form-label">Сумма пополнения</label>
+
+                      <div class="ai-billing-amount-wrap">
+
+                        <input class="ui-form-input" type="text" inputmode="numeric" data-ai-seo-billing-amount value="10000" autocomplete="off" />
+
+                        <span class="ai-billing-amount-suffix">₽</span>
+
+                      </div>
+
+                      <div class="ai-billing-quick-chips" data-ai-seo-billing-amount-chips></div>
+
+                    </div>
+
+                    <div class="ai-billing-tariff-result" data-ai-seo-billing-tariff-result hidden>
+
+                      <div class="ai-billing-tariff-result__head">
+
+                        <span class="ai-billing-tariff-result__name" data-ai-seo-billing-tariff-result-name>—</span>
+
+                        <span class="ai-billing-tariff-result__badge" data-ai-seo-billing-tariff-result-badge hidden></span>
+
+                      </div>
+
+                      <p class="ai-billing-tariff-result__desc" data-ai-seo-billing-tariff-result-desc></p>
+
+                      <button type="button" class="ai-billing-tariff-result__toggle" data-ai-seo-billing-tariffs-toggle>Показать все тарифы и условия ▾</button>
+
+                      <div class="ai-billing-tariff-grid-collapsed" data-ai-seo-billing-tariffs-collapsed>
+
+                        <div class="ai-seo-billing-tariffs-grid ai-seo-billing-tariffs-grid--picker" data-ai-seo-billing-tariffs-grid></div>
+
+                        <p class="text-muted mt-sm" data-ai-seo-billing-tariffs-empty hidden>Тарифы не найдены в каталоге API.</p>
+
+                      </div>
+
+                    </div>
+
+                    <input type="hidden" data-ai-seo-billing-quantity value="10000" />
+
+                    <select class="ui-form-input" data-ai-seo-billing-tier hidden aria-hidden="true" tabindex="-1">
+
+                      <option value="">Авто</option>
+
+                    </select>
+
+                    <div class="ai-billing-order-summary" data-ai-seo-billing-order-summary hidden></div>
+
+                    <div class="ai-billing-below-min-warning" data-ai-seo-billing-below-min-warning hidden role="alert"></div>
+
+                    <div class="ui-form-row ai-billing-order-section">
+
+                      <label class="ui-form-label">Профиль плательщика</label>
+
+                      <div class="ai-billing-payer-row">
+
+                        <select class="ui-form-input" data-ai-seo-billing-order-profile>
+
+                          <option value="">Профиль по умолчанию</option>
+
+                        </select>
+
+                        <span class="ai-billing-payer-star" data-ai-seo-billing-profile-default-star hidden title="Профиль по умолчанию">★</span>
+
+                      </div>
+
+                      <div data-ai-seo-billing-no-profiles-notice hidden role="status"></div>
+
+                    </div>
+
+                    <div class="ai-billing-info-line" data-ai-seo-billing-payer-info hidden></div>
+
+                    <details class="ai-billing-accordion" data-ai-seo-billing-limits-accordion>
+
+                      <summary>Чек, реквизиты и лимиты по профилю</summary>
+
+                      <div class="ai-billing-accordion__body" data-ai-seo-billing-limits-body></div>
+
+                    </details>
+
+                    <label class="ui-form-row ui-form-row--inline mt-sm" data-ai-seo-billing-save-profile-row hidden>
+
+                      <input type="checkbox" data-ai-seo-billing-save-payment-profile />
+
+                      <span>Сохранить реквизиты из заказа в профиль плательщика</span>
+
+                    </label>
+
+                    <p class="ai-generation-form__queue-status ai-generation-queue-alert ui-alert" data-ai-seo-billing-order-form-status hidden role="alert" aria-live="assertive"></p>
+
+                    <button type="button" class="ui-btn ui-btn--primary ai-billing-cta-btn" data-ai-seo-billing-create-order>Создать заказ</button>
+
+                    <div class="ai-billing-pay-methods" data-ai-seo-billing-pay-methods-footer hidden></div>
+
+                  </div>
+
+                  <div data-ai-seo-billing-order-created hidden>
+
+                    <p class="ai-generation-form__queue-status ai-generation-queue-alert ui-alert ui-alert--success" data-ai-seo-billing-order-status hidden role="status" aria-live="polite"></p>
+
+                    <div class="ai-seo-billing-qr-preview" data-ai-seo-billing-qr-preview hidden></div>
+
+                    <div class="ai-seo-billing-online-payment" data-ai-seo-billing-online-payment hidden></div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+          </div>
+
+
+
+          <div class="ui-tabs__panel" data-tab-panel="profiles">
+
+            <div class="ai-card mt-lg" data-ai-seo-billing-profiles-card>
+
+              <div class="ai-card__header ai-queue-card__header">
+
+                <span class="ai-card__title">Профили плательщика</span>
+
+                <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-billing-profile-create hidden>Создать профиль</button>
+
+              </div>
+
+              <div class="ai-card__body">
+
+                <p class="text-muted" data-ai-seo-billing-profiles-status hidden></p>
+
+                <div data-ai-seo-billing-profiles-list-wrap>
+
+                  <div class="ai-seo-billing-profiles-list" data-ai-seo-billing-profiles-list></div>
+
+                </div>
+
+                <div class="ui-form mt-md" data-ai-seo-billing-profile-form-wrap>
+
+                  <div class="ai-seo-billing-profile-form-header">
+                    <p class="ai-card__title mb-md" data-ai-seo-billing-profile-form-title>Новый профиль</p>
+                    <button type="button" class="ui-btn ui-btn--link ai-seo-billing-profile-form-close" data-ai-seo-billing-profile-close hidden aria-label="Закрыть">×</button>
+                  </div>
+
+                  <div data-ai-seo-billing-profile-form>
+
+                    <input type="hidden" data-ai-seo-billing-profile-id value="" />
+
+                    <div class="ui-form-row">
+
+                      <label class="ui-form-label">Тип профиля</label>
+
+                      <select class="ui-form-input" data-ai-seo-billing-profile-type>
+
+                        <option value="legal_entity">Юридическое лицо</option>
+
+                        <option value="individual_entrepreneur">Индивидуальный предприниматель</option>
+
+                        <option value="individual">Физическое лицо</option>
+
+                      </select>
+
+                    </div>
+
+                    <div class="ui-form-row">
+
+                      <label class="ui-form-label">Идентификатор ЭДО (необязательно)</label>
+
+                      <input class="ui-form-input" type="text" data-ai-seo-billing-profile-label placeholder="Идентификатор ЭДО" />
+
+                    </div>
+
+                    <div data-ai-seo-billing-profile-fields-legal>
+
+                      <div class="ai-seo-billing-form-grid mt-sm">
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">Наименование / ФИО ИП</label>
+
+                          <input class="ui-form-input" type="text" data-ai-seo-billing-profile-field="legal_name" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">ИНН</label>
+
+                          <input class="ui-form-input" type="text" inputmode="numeric" data-ai-seo-billing-profile-field="inn" data-ai-seo-billing-numeric="1" />
+
+                        </div>
+
+                        <div class="ui-form-row" data-ai-seo-billing-profile-kpp-row>
+
+                          <label class="ui-form-label">КПП</label>
+
+                          <input class="ui-form-input" type="text" inputmode="numeric" maxlength="9" data-ai-seo-billing-profile-field="kpp" data-ai-seo-billing-numeric="1" />
+
+                        </div>
+
+                        <div class="ui-form-row ai-seo-billing-form-grid__full">
+
+                          <label class="ui-form-label">Юридический адрес</label>
+
+                          <input class="ui-form-input" type="text" data-ai-seo-billing-profile-field="legal_address" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">Email для счёта</label>
+
+                          <input class="ui-form-input" type="email" data-ai-seo-billing-profile-field="contact_email" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">Банк</label>
+
+                          <input class="ui-form-input" type="text" data-ai-seo-billing-profile-field="bank_name" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">БИК</label>
+
+                          <input class="ui-form-input" type="text" inputmode="numeric" maxlength="9" data-ai-seo-billing-profile-field="bank_bik" data-ai-seo-billing-numeric="1" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">Расчётный счёт</label>
+
+                          <input class="ui-form-input" type="text" inputmode="numeric" maxlength="20" data-ai-seo-billing-profile-field="bank_account" data-ai-seo-billing-numeric="1" />
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                    <div data-ai-seo-billing-profile-fields-individual hidden>
+
+                      <div class="ai-seo-billing-form-grid mt-sm">
+
+                        <div class="ui-form-row ai-seo-billing-form-grid__full">
+
+                          <label class="ui-form-label">ФИО</label>
+
+                          <input class="ui-form-input" type="text" data-ai-seo-billing-profile-field="full_name" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">Email</label>
+
+                          <input class="ui-form-input" type="email" data-ai-seo-billing-profile-field="email" />
+
+                        </div>
+
+                        <div class="ui-form-row">
+
+                          <label class="ui-form-label">Телефон</label>
+
+                          <input class="ui-form-input" type="tel" data-ai-seo-billing-profile-field="phone" data-ai-ru-phone-mask placeholder="+7 (9XX) XXX-XX-XX" />
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                    <label class="ui-form-row ui-form-row--inline mt-sm">
+
+                      <input type="checkbox" data-ai-seo-billing-profile-is-default />
+
+                      <span class="text-muted">Сделать профилем по умолчанию</span>
+
+                    </label>
+
+                    <div class="ai-toolbar-actions mt-md">
+
+                      <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-billing-profile-save>Сохранить профиль</button>
+
+                      <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-billing-profile-reset>Сбросить</button>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="ui-tabs__panel" data-tab-panel="orders">
+
+            <div class="ai-card mt-lg">
+
+              <div class="ai-card__header">
+
+                <span class="ai-card__title">Заказы на ГЕН</span>
+
+              </div>
+
+              <div class="ai-card__body">
+
+                <div class="ai-filters-row ai-seo-billing-orders-filters">
+
+                  <div class="ui-form-row">
+
+                    <label class="ui-form-label">Статус</label>
+
+                    <select class="ui-form-input" data-ai-seo-billing-orders-status>
+
+                      <option value="">Все</option>
+
+                      <option value="awaiting_payment">Ожидает оплаты</option>
+
+                      <option value="paid">Оплачен</option>
+
+                      <option value="fulfilled">Выполнен</option>
+
+                      <option value="cancelled">Отменён</option>
+
+                    </select>
+
+                  </div>
+
+                  <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-billing-orders-refresh>Обновить</button>
+
+                </div>
+
+                <div class="adm-list-table-wrap ai-seo-billing-orders-table-wrap">
+
+                  <table class="adm-list-table ai-seo-billing-orders-table">
+
+                    <colgroup>
+                      <col class="ai-seo-billing-orders-col-id" />
+                      <col class="ai-seo-billing-orders-col-invoice" />
+                      <col class="ai-seo-billing-orders-col-profile" />
+                      <col class="ai-seo-billing-orders-col-status" />
+                      <col class="ai-seo-billing-orders-col-gen" />
+                      <col class="ai-seo-billing-orders-col-sum" />
+                      <col class="ai-seo-billing-orders-col-docs" />
+                      <col class="ai-seo-billing-orders-col-actions" />
+                    </colgroup>
+
+                    <thead>
+
+                      <tr>
+
+                        <th>ID</th>
+
+                        <th>Счёт</th>
+
+                        <th>Профиль</th>
+
+                        <th>Статус</th>
+
+                        <th>ГЕН</th>
+
+                        <th>Сумма</th>
+
+                        <th>Документы</th>
+
+                        <th>Действия</th>
+
+                      </tr>
+
+                    </thead>
+
+                    <tbody data-ai-seo-billing-orders-tbody></tbody>
+
+                  </table>
+
+                </div>
+
+                <p class="text-muted mt-sm" data-ai-seo-billing-orders-empty hidden>Заказов нет</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="ui-tabs__panel" data-tab-panel="documents">
+
+            <div class="ai-card mt-lg" data-ai-seo-billing-docflow-card>
+
+              <div class="ai-card__header">
+
+                <span class="ai-card__title">Документооборот и оплаты</span>
+
+              </div>
+
+              <div class="ai-card__body">
+
+                <div class="ai-filters-row ai-seo-billing-docflow-filters">
+
+                  <div class="ui-form-row">
+
+                    <label class="ui-form-label">Профиль</label>
+
+                    <select class="ui-form-input" data-ai-seo-billing-docflow-profile>
+
+                      <option value="">Все профили</option>
+
+                    </select>
+
+                  </div>
+
+                  <div class="ui-form-row">
+
+                    <label class="ui-form-label">С</label>
+
+                    <input class="ui-form-input" type="date" data-ai-seo-billing-docflow-from />
+
+                  </div>
+
+                  <div class="ui-form-row">
+
+                    <label class="ui-form-label">По</label>
+
+                    <input class="ui-form-input" type="date" data-ai-seo-billing-docflow-to />
+
+                  </div>
+
+                  <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-billing-docflow-refresh>Обновить</button>
+
+                </div>
+
+                <p class="text-muted" data-ai-seo-billing-docflow-status hidden></p>
+
+                <div class="ai-seo-billing-docflow-expectations mt-md" data-ai-seo-billing-docflow-expectations hidden>
+
+                  <div class="ai-generation-form__section-title">Открытые ожидания</div>
+
+                  <div data-ai-seo-billing-docflow-expectations-list></div>
+
+                </div>
+
+                <div class="mt-lg" data-ai-seo-billing-docflow-orders-wrap hidden>
+
+                  <div class="ai-generation-form__section-title">Заказы (состояние оплаты)</div>
+
+                  <div class="adm-list-table-wrap">
+
+                    <table class="adm-list-table">
+
+                      <thead>
+
+                        <tr>
+
+                          <th>ID</th>
+
+                          <th>Профиль</th>
+
+                          <th>Счёт</th>
+
+                          <th>Статус заказа</th>
+
+                          <th>Оплата</th>
+
+                          <th>Получено ₽</th>
+
+                          <th>К оплате ₽</th>
+
+                          <th>Документы</th>
+
+                        </tr>
+
+                      </thead>
+
+                      <tbody data-ai-seo-billing-docflow-orders-tbody></tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+                <div class="mt-lg" data-ai-seo-billing-docflow-period-wrap hidden>
+
+                  <div class="ai-generation-form__section-title">УПД и отчёты расхода ГЕН</div>
+
+                  <div class="adm-list-table-wrap">
+
+                    <table class="adm-list-table">
+
+                      <thead>
+
+                        <tr>
+
+                          <th>Период</th>
+
+                          <th>Профиль</th>
+
+                          <th>УПД, ₽</th>
+
+                          <th>УПД</th>
+
+                          <th>Списано ГЕН</th>
+
+                          <th>Отчёт PDF</th>
+
+                          <th>Отчёт CSV</th>
+
+                        </tr>
+
+                      </thead>
+
+                      <tbody data-ai-seo-billing-docflow-period-tbody></tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+                <div class="mt-lg" data-ai-seo-billing-docflow-returns-wrap hidden>
+
+                  <div class="ai-generation-form__section-title">Заявки на возврат</div>
+
+                  <div class="adm-list-table-wrap">
+
+                    <table class="adm-list-table">
+
+                      <thead>
+
+                        <tr><th>ID</th><th>Профиль</th><th>Сумма</th><th>Статус</th><th></th></tr>
+
+                      </thead>
+
+                      <tbody data-ai-seo-billing-docflow-returns-tbody></tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+                <div class="mt-lg" data-ai-seo-billing-docflow-advance-wrap hidden>
+
+                  <div class="ai-generation-form__section-title">Авансовые СФ (профиль)</div>
+
+                  <div class="adm-list-table-wrap">
+
+                    <table class="adm-list-table">
+
+                      <thead>
+
+                        <tr><th>ID</th><th>Профиль</th><th>Сумма</th><th>Дата</th><th></th></tr>
+
+                      </thead>
+
+                      <tbody data-ai-seo-billing-docflow-advance-tbody></tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+                <div class="mt-lg" data-ai-seo-billing-docflow-corrective-wrap hidden>
+
+                  <div class="ai-generation-form__section-title">Корректировочные СФ (профиль)</div>
+
+                  <div class="adm-list-table-wrap">
+
+                    <table class="adm-list-table">
+
+                      <thead>
+
+                        <tr><th>ID</th><th>Профиль</th><th>Сумма</th><th>Дата</th><th></th></tr>
+
+                      </thead>
+
+                      <tbody data-ai-seo-billing-docflow-corrective-tbody></tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+                <div class="mt-lg" data-ai-seo-billing-docflow-payments-wrap hidden>
+
+                  <div class="ai-generation-form__section-title">Реестр оплат</div>
+
+                  <div class="adm-list-table-wrap">
+
+                    <table class="adm-list-table">
+
+                      <thead>
+
+                        <tr><th>ID</th><th>Профиль</th><th>Тип</th><th>Сумма</th><th>Метод</th><th>Статус</th><th>Чек</th></tr>
+
+                      </thead>
+
+                      <tbody data-ai-seo-billing-docflow-payments-tbody></tbody>
+
+                    </table>
+
+                  </div>
+
+                  <div class="ai-history-pagination ai-seo-billing-docflow-payments-pagination" data-ai-seo-billing-docflow-payments-pagination hidden></div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="ui-tabs__panel" data-tab-panel="access">
+
+            <div class="ai-seo-billing-access-content mt-lg">
+
+                <div class="ai-card" data-ai-seo-billing-access-manual>
+
+                  <div class="ai-card__header"><span class="ai-card__title">Подключение SEO PRO</span></div>
+
+                  <div class="ai-card__body ui-form">
+
+                    <div class="ui-alert ui-alert--info" data-ai-seo-access-manual-info>
+
+                      Укажите API key, подключитесь по токену организации (для второго сайта) или получите ключ через саморегистрацию ниже.
+
+                    </div>
+
+                    <div class="ai-seo-access-connect-mode mt-md" data-ai-seo-access-connect-mode role="radiogroup" aria-label="Способ подключения SEO PRO">
+
+                      <label class="ui-form-row ui-form-row--inline">
+
+                        <input type="radio" name="ai-seo-access-connect-mode" value="register" data-ai-seo-access-connect-mode checked />
+
+                        <span>Получить APIkey</span>
+
+                      </label>
+
+                      <label class="ui-form-row ui-form-row--inline mt-sm">
+
+                        <input type="radio" name="ai-seo-access-connect-mode" value="api_key" data-ai-seo-access-connect-mode />
+
+                        <span>У меня есть API key</span>
+
+                      </label>
+
+                      <label class="ui-form-row ui-form-row--inline mt-sm">
+
+                        <input type="radio" name="ai-seo-access-connect-mode" value="org_token" data-ai-seo-access-connect-mode />
+
+                        <span>У меня есть токен организации (olt_…)</span>
+
+                      </label>
+
+                    </div>
+
+                    <div data-ai-seo-access-manual-api-panel hidden>
+
+                      <div class="ui-form-row mt-md" data-ai-seo-access-api-key-primary-row>
+
+                        <label class="ui-form-label" data-ai-seo-access-api-key-label>Ваш API key SEO PRO</label>
+
+                        <div class="ai-settings-api-key-row">
+
+                          <div class="ai-secret-field ai-settings-api-key-row__field" data-ai-seo-access-api-key-saved-wrap hidden>
+
+                            <input class="ui-form-input" type="password" data-ai-seo-access-api-key-display data-placeholder-default="—" readonly autocomplete="off" />
+
+                          </div>
+
+                          <div class="ai-settings-api-key-row__field" data-ai-seo-access-api-key-input-wrap>
+
+                            <input class="ui-form-input" type="password" data-ai-seo-access-api-key placeholder="seo_..." autocomplete="off" />
+
+                          </div>
+
+                          <span class="ai-settings-api-key-status" data-ai-seo-access-api-key-status hidden></span>
+
+                        </div>
+
+                      </div>
+
+                      <div class="ui-form-row mt-md" data-ai-seo-access-api-key-replace-row hidden>
+
+                        <label class="ui-form-label" data-ai-seo-access-api-key-replace-label>Новый API key (необязательно)</label>
+
+                        <div class="ai-settings-api-key-row">
+
+                          <input class="ui-form-input" type="password" data-ai-seo-access-api-key-replace placeholder="Введите новый ключ, чтобы заменить текущий" autocomplete="off" />
+
+                        </div>
+
+                      </div>
+
+                      <div class="ai-toolbar-actions" data-ai-seo-access-api-actions>
+
+                        <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-save>Сохранить</button>
+
+                        <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-test-key>Проверить ключ</button>
+
+                      </div>
+
+                    </div>
+
+                    <div data-ai-seo-access-manual-token-panel hidden>
+
+                      <div class="ui-alert ui-alert--info mt-md">
+
+                        Подключите этот сайт к существующей организации SEO PRO. Токен выдаётся на первом подключённом магазине. API key будет получен автоматически.
+
+                      </div>
+
+                      <div class="ui-form-row mt-md">
+
+                        <label class="ui-form-label">Organization link token<span class="ui-form-label__required">*</span></label>
+
+                        <input class="ui-form-input" type="text" data-ai-seo-access-org-link-token placeholder="olt_..." autocomplete="off" />
+
+                      </div>
+
+                      <div class="ui-form-row mt-md">
+
+                        <label class="ui-form-label">Название магазина (необязательно)</label>
+
+                        <input class="ui-form-input" type="text" data-ai-seo-access-add-shop-name placeholder="Мой магазин" />
+
+                      </div>
+
+                      <div class="ui-form-row mt-md" data-ai-seo-access-manual-token-email-row>
+
+                        <label class="ui-form-label">Email<span class="ui-form-label__required">*</span></label>
+
+                        <input class="ui-form-input" type="email" data-ai-seo-access-manual-token-email placeholder="owner@shop.ru" autocomplete="email" />
+
+                        <p class="text-muted mt-sm">Контакт организации — код подтверждения для второго сайта не требуется, если org уже verified.</p>
+
+                      </div>
+
+                      <div class="ui-form-row mt-md" data-ai-seo-access-manual-token-phone-row>
+
+                        <label class="ui-form-label">Телефон<span class="ui-form-label__required">*</span></label>
+
+                        <input class="ui-form-input" type="tel" data-ai-seo-access-manual-token-phone placeholder="+7..." autocomplete="tel" />
+
+                      </div>
+
+                      <div class="mt-md" data-ai-seo-access-manual-token-captcha-wrap hidden>
+
+                        <div data-ai-seo-access-manual-token-captcha></div>
+
+                      </div>
+
+                      <div class="ai-toolbar-actions mt-md">
+
+                        <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-add-shop disabled>Подключить к организации</button>
+
+                      </div>
+
+                    </div>
+
+                    <p class="text-muted mt-md" data-ai-seo-access-status hidden role="status"></p>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="ai-card" data-ai-seo-billing-access-register>
+
+                  <div class="ai-card__header"><span class="ai-card__title">Получить ключ SEO PRO</span></div>
+
+                  <div class="ai-card__body ui-form" data-ai-seo-access-wizard>
+
+                    <div data-ai-seo-access-step="1">
+
+                      <div class="ui-alert ui-alert--info">
+
+                        Данные магазина отправляются автоматически. Сначала пройдите captcha и подтвердите согласия.
+
+                      </div>
+
+                      <div class="ui-form-row mt-md">
+
+                        <label class="ui-form-label">Магазин</label>
+
+                        <input class="ui-form-input" type="text" data-ai-seo-access-shop-name readonly />
+
+                      </div>
+
+                      <div class="ui-form-row">
+
+                        <label class="ui-form-label">URL магазина</label>
+
+                        <input class="ui-form-input" type="url" data-ai-seo-access-shop-url readonly />
+
+                      </div>
+
+                      <div class="ui-form-row" data-ai-seo-access-email-row>
+
+                        <label class="ui-form-label">Email<span class="ui-form-label__required">*</span></label>
+
+                        <input class="ui-form-input" type="email" data-ai-seo-access-contact-email placeholder="owner@shop.ru" autocomplete="email" />
+
+                        <p class="text-muted mt-sm" data-ai-seo-access-email-hint hidden></p>
+
+                      </div>
+
+                      <div class="ui-form-row" data-ai-seo-access-phone-row>
+
+                        <label class="ui-form-label">Телефон<span class="ui-form-label__required">*</span></label>
+
+                        <input class="ui-form-input" type="tel" data-ai-seo-access-contact-phone placeholder="+7 (9XX) XXX-XX-XX" autocomplete="tel" inputmode="tel" />
+
+                        <p class="text-muted mt-sm" data-ai-seo-access-phone-hint hidden></p>
+
+                      </div>
+
+                      <div class="mt-md" data-ai-seo-access-consents></div>
+
+                      <div class="mt-md" data-ai-seo-access-captcha-wrap hidden>
+
+                        <div data-ai-seo-access-captcha></div>
+
+                      </div>
+
+                      <div class="ai-toolbar-actions mt-md">
+
+                        <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-register disabled>Отправить код подтверждения</button>
+
+                      </div>
+
+                      <p class="text-muted mt-md" data-ai-seo-access-register-status hidden role="status"></p>
+
+                    </div>
+
+                    <div data-ai-seo-access-step="2" hidden>
+
+                      <div class="ui-alert ui-alert--warning" data-ai-seo-access-pending-intro>
+
+                        Ключ SEO PRO получен, но регистрация ещё не завершена. Подтвердите email или SMS ниже, чтобы открыть генерацию и биллинг.
+
+                      </div>
+
+                      <div class="ui-alert ui-alert--info mt-md" data-ai-seo-access-verify-intro>
+
+                        Коды подтверждения отправлены. Введите коды для активации доступа.
+
+                      </div>
+
+                      <div class="ui-form-row mt-md" data-ai-seo-access-verify-email-block hidden>
+
+                        <label class="ui-form-label">Код из email</label>
+
+                        <input class="ui-form-input" type="text" inputmode="numeric" maxlength="12" data-ai-seo-access-verify-email-code placeholder="123456" />
+
+                        <div class="ai-toolbar-actions mt-sm">
+
+                          <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-verify-email>Подтвердить email</button>
+
+                          <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-resend-email>Отправить код повторно</button>
+
+                        </div>
+
+                        <div class="mt-sm" data-ai-seo-access-resend-email-captcha hidden></div>
+
+                      </div>
+
+                      <div class="ui-form-row mt-md" data-ai-seo-access-verify-phone-block hidden>
+
+                        <label class="ui-form-label">Код из SMS</label>
+
+                        <input class="ui-form-input" type="text" inputmode="numeric" maxlength="12" data-ai-seo-access-verify-phone-code placeholder="123456" />
+
+                        <div class="ai-toolbar-actions mt-sm">
+
+                          <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-verify-phone>Подтвердить телефон</button>
+
+                          <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-resend-phone>Отправить код повторно</button>
+
+                        </div>
+
+                        <div class="mt-sm" data-ai-seo-access-resend-phone-captcha hidden></div>
+
+                      </div>
+
+                    </div>
+
+                    <div data-ai-seo-access-step="3" hidden>
+
+                      <div class="ui-alert ui-alert--success">
+
+                        Ключ SEO PRO получен и активирован. Доступ к генерации и биллингу открыт.
+
+                      </div>
+
+                      <p class="text-muted mt-md" data-ai-seo-access-welcome-bonus hidden></p>
+
+                      <p class="text-muted mt-md" data-ai-seo-access-bitrix-bonus hidden></p>
+
+                    </div>
+
+                    <p class="text-muted mt-md" data-ai-seo-access-status hidden role="status"></p>
+
+                    <div class="ai-toolbar-actions">
+                      <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-refresh-status hidden>Обновить статус</button>
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="ai-card" data-ai-seo-billing-access-registration-card hidden>
+
+                  <div class="ai-card__header"><span class="ai-card__title">Статус регистрации</span></div>
+
+                  <div class="ai-card__body">
+
+                    <p class="text-muted" data-ai-seo-access-registration-status>—</p>
+
+                  </div>
+
+                </div>
+
+                <div class="ai-card mt-lg" data-ai-seo-access-marketplace-card hidden>
+
+                  <div class="ai-card__header"><span class="ai-card__title">Маркетплейс Bitrix</span></div>
+
+                  <div class="ai-card__body">
+
+                    <p class="text-muted" data-ai-seo-access-marketplace-status>—</p>
+
+                    <div class="ai-toolbar-actions mt-sm">
+
+                      <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-module-bind>Привязать модуль</button>
+
+                    </div>
+
+                    <p class="text-muted mt-sm" data-ai-seo-access-marketplace-message hidden role="status"></p>
+
+                  </div>
+
+                </div>
+
+                <div class="ai-card mt-lg ai-seo-access-multishop-card" data-ai-seo-access-multishop-card hidden>
+
+                  <div class="ai-card__header"><span class="ai-card__title">Токен для другого сайта</span></div>
+
+                  <div class="ai-card__body ui-form">
+
+                    <p class="text-muted" data-ai-seo-access-org-token-intro>Создайте одноразовый токен и передайте его администратору второго сайта. На вкладке «Доступ» там выберите «У меня есть токен организации».</p>
+
+                    <div class="ui-form-row mt-md">
+
+                      <label class="ui-form-label">Organization link token</label>
+
+                      <div class="ai-secret-field">
+
+                        <input class="ui-form-input" type="password" data-ai-seo-access-org-token-display data-placeholder-default="Нажмите «Создать токен»" readonly autocomplete="off" />
+
+                      </div>
+
+                    </div>
+
+                    <p class="text-muted mt-sm" data-ai-seo-access-org-token-expires hidden></p>
+
+                    <div class="ai-toolbar-actions mt-md" data-ai-seo-access-org-token-create-actions>
+
+                      <button type="button" class="ui-btn ui-btn--secondary" data-ai-seo-access-create-org-token>Создать токен</button>
+
+                    </div>
+
+                    <p class="text-muted mt-sm" data-ai-seo-access-multishop-status hidden role="status"></p>
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="ai-card" data-ai-seo-access-groups-card>
+
+                  <div class="ai-card__header"><span class="ai-card__title">Доступ к SEO PRO</span></div>
+
+                  <div class="ai-card__body ui-form">
+
+                    <div class="ui-form-row">
+
+                      <label class="ui-form-label">
+
+                        <span class="ai-label-with-help">
+
+                          Группы пользователей Bitrix
+
+                          <span class="ai-help-tooltip" data-tooltip="Только пользователи из выбранных групп могут включать режим SEO PRO в генерации." tabindex="0" role="note" aria-label="Только пользователи из выбранных групп могут включать режим SEO PRO в генерации.">?</span>
+
+                        </span>
+
+                      </label>
+
+                      <select
+
+                        class="ui-form-input ai-settings-groups-select"
+
+                        data-ai-seo-access-seo-pro-groups
+
+                        multiple
+
+                        size="8"
+
+                        aria-label="Группы с доступом к SEO PRO"
+
+                      ></select>
+
+                      <p class="ai-settings-groups-select__hint text-muted">Удерживайте Ctrl (Cmd на Mac), чтобы выбрать несколько групп. По умолчанию после установки — только администраторы.</p>
+
+                    </div>
+
+                    <div class="ai-toolbar-actions" data-ai-seo-access-groups-actions>
+
+                      <button type="button" class="ui-btn ui-btn--primary" data-ai-seo-access-save-groups>Сохранить</button>
+
+                    </div>
+
+                    <p class="ai-settings-save-status" data-ai-seo-access-groups-status hidden role="status"></p>
+
+                  </div>
+
+                </div>
+
+            </div>
+
+          </div>
+
+
+
+          <aside class="ai-seo-billing-tab-aside" data-ai-seo-billing-wallet-aside hidden>
+
+            <div class="ai-billing-wallet-card" data-ai-seo-billing-balance-card>
+
+              <div class="ai-billing-wallet-card__label">Кошелёк ГЕН</div>
+
+              <div class="ai-billing-wallet-card__amount" data-ai-seo-billing-wallet-total>—</div>
+
+              <div class="ai-billing-wallet-card__rows" data-ai-seo-billing-balances></div>
+
+              <div class="ai-billing-wallet-card__note">Доступно = основной + бонусный баланс. Зарезервированные под текущие генерации средства учитываются отдельно и здесь не показаны.</div>
+
+            </div>
+
+
+
+            <div class="ai-card mt-lg" data-ai-seo-billing-calculator hidden>
+
+              <div class="ai-card__header"><span class="ai-card__title">Сколько ГЕН нужно?</span></div>
+
+              <div class="ai-card__body ui-form">
+
+                <p class="text-muted ai-seo-billing-calc-intro">Посчитайте стоимость генерации заранее, до пополнения баланса</p>
+
+                <div class="ui-form-row">
+
+                  <label class="ui-form-label">Продукт</label>
+
+                  <select class="ui-form-input" data-ai-seo-billing-calc-pipeline aria-label="Продукт"></select>
+
+                  <div class="ai-seo-catalog-desc ui-alert ui-alert--info" data-ai-seo-pipeline-desc hidden></div>
+
+                </div>
+
+                <div class="ui-form-row">
+
+                  <label class="ui-form-label">Версия</label>
+
+                  <select class="ui-form-input" data-ai-seo-billing-calc-version aria-label="Версия продукта"></select>
+
+                  <div class="ai-seo-catalog-desc ui-alert ui-alert--info" data-ai-seo-version-desc hidden></div>
+
+                </div>
+
+                <div class="ui-form-row">
+
+                  <label class="ui-form-label">Количество товаров</label>
+
+                  <input class="ui-form-input" type="number" min="1" step="1" value="10" data-ai-seo-billing-calc-products />
+
+                </div>
+
+                <div class="ai-seo-billing-calc-summary" data-ai-seo-billing-calc-summary>
+
+                  Укажите продукт, версию и количество товаров.
+
+                </div>
+
+                <button type="button" class="ui-btn ui-btn--primary mt-sm" data-ai-seo-billing-calc-buy disabled>
+
+                  Пополнить на нужную сумму
+
+                </button>
+
+              </div>
+
+            </div>
+
+            <a href="#" class="ai-billing-history-link mt-lg" data-ai-seo-billing-history-link>Счета и заказы →</a>
+
+          </aside>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../../install/js/hardcode.aicontentgenerator/hcaig.api.js"></script>
+
+  <script src="../../install/js/hardcode.aicontentgenerator/ai.generator.js"></script>
+
+</body>
+
+</html>

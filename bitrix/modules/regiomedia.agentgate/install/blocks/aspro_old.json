@@ -1,0 +1,37 @@
+[
+    {
+        "name": "Маркированный список H4",
+        "note": "Маркированный список в оформлении темы.",
+        "html": "<ul>\r\n\t<li>Текст абзаца.</li>\r\n\t<li>Текст абзаца.</li>\r\n</ul>"
+    },
+    {
+        "name": "Нумерованный список H5",
+        "note": "Нумерованный список, шаги.",
+        "html": "<ol>\r\n\t<li>Текст абзаца.</li>\r\n\t<li>Текст абзаца.</li>\r\n</ol>\r\n<hr class=\"long\">"
+    },
+    {
+        "name": "Таблица",
+        "note": "Таблица характеристик или сравнения.",
+        "html": "<table class=\"colored_table\">\r\n\t<thead>\r\n\t\t<tr>\r\n\t\t\t<td>Текст</td>\r\n\t\t\t<td>Текст</td>\r\n\t\t\t<td>Текст</td>\r\n\t\t</tr>\r\n\t</thead>\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td>Текст</td>\r\n\t\t\t<td>Текст</td>\r\n\t\t\t<td>Текст</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Текст</td>\r\n\t\t\t<td>Текст</td>\r\n\t\t\t<td>Текст</td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n<hr class=\"long\">\r\n<div class=\"view_sale_block\">\r\n\t<div class=\"count_d_block\">\r\n\t\t<span class=\"active_to hidden\">Текст</span>\r\n\t\t<div class=\"title\">Текст</div>\r\n\t\t<span class=\"countdown values\"></span>\r\n\t</div>\r\n\t<div class=\"quantity_block\">\r\n\t\t<div class=\"title\">Текст</div>\r\n\t\t<div class=\"values\">\r\n\t\t\t<span class=\"item\">\r\n\t\t\t\t<span>Текст</span>\r\n\t\t\t\t<div class=\"text\">Текст</div>\r\n\t\t\t</span>\r\n\t\t</div>\r\n\t</div>\r\n</div>\r\n<hr class=\"long\">"
+    },
+    {
+        "name": "Блоки",
+        "note": "Выделенный блок текста.",
+        "html": "<div class=\"row\">\r\n\t<div class=\"col-md-4\">\r\n\t\t<div>Текст</div>\r\n\t\t<div class=\"colored_theme_bg\" style=\"height: 30px;\"></div>\r\n\t\t<div>Текст абзаца.</div>\r\n\t\t<div class=\"colored_theme_hover_bg bordered\" style=\"height: 30px;\"></div>\r\n\t</div>\r\n\t<div class=\"col-md-4\">\r\n\t\t<div>Текст</div>\r\n\t\t<div class=\"bordered\" style=\"height: 30px;\"></div>\r\n\t\t<div>Текст</div>\r\n\t\t<div class=\"bordered box-shadow\" style=\"height: 30px;\"></div>\r\n\t</div>\r\n</div>\r\n<hr class=\"long\">"
+    },
+    {
+        "name": "Accordion type 1",
+        "note": "Вопросы и ответы, пошаговые инструкции. Нужны скрипты темы.",
+        "html": "<div class=\"accordion-type-1\">\r\n\t\t\t<div class=\"item-accordion-wrapper bordered box-shadow\">\r\n\t\t\t\t<div class=\"accordion-head colored_theme_hover_bg-block accordion-close font_md\" data-toggle=\"collapse\" data-parent=\"#accordion1\" href=\"#accordion1\">\r\n\t\t\t\t\t<span class=\"arrow_open pull-right colored_theme_hover_bg-el\"></span><span>Текст</span>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div id=\"accordion1\" class=\"panel-collapse collapse\">\r\n\t\t\t\t\t<div class=\"accordion-body\">\r\n\t\t\t\t\t\t<div class=\"row\">\r\n\t\t\t\t\t\t\t<div class=\"col-md-12\">Текст абзаца.</div>\r\n\t\t\t\t\t\t</div>\r\n\t\t\t\t\t</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t\t<div class=\"item-accordion-wrapper bordered box-shadow\">\r\n\t\t\t\t<div class=\"accordion-head colored_theme_hover_bg-block accordion-close font_md\" data-toggle=\"collapse\" data-parent=\"#accordion2\" href=\"#accordion2\">\r\n\t\t\t\t\t<span class=\"arrow_open pull-right colored_theme_hover_bg-el\"></span><span>Текст</span>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div id=\"accordion2\" class=\"panel-collapse collapse\">\r\n\t\t\t\t\t<div class=\"accordion-body\">Текст абзаца.</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t\t<div class=\"item-accordion-wrapper bordered box-shadow\">\r\n\t\t\t\t<div class=\"accordion-head colored_theme_hover_bg-block accordion-close font_md\" data-toggle=\"collapse\" data-parent=\"#accordion3\" href=\"#accordion3\">\r\n\t\t\t\t\t<span class=\"arrow_open pull-right colored_theme_hover_bg-el\"></span><span>Текст</span>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div id=\"accordion3\" class=\"panel-collapse collapse\">\r\n\t\t\t\t\t<div class=\"accordion-body\">Текст абзаца.</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t</div>"
+    },
+    {
+        "name": "Accordion type 2",
+        "note": "То же, другой вид аккордеона. Нужны скрипты темы.",
+        "html": "<div class=\"accordion-type-2\">\r\n\t\t\t<div class=\"item-accordion-wrapper bordered box-shadow\">\r\n\t\t\t\t<div class=\"accordion-head colored_theme_hover_bg-block accordion-close font_md\" data-toggle=\"collapse\" data-parent=\"#accordion4\" href=\"#accordion4\">\r\n\t\t\t\t\t<span class=\"arrow_open pull-right colored_theme_hover_bg-el\"></span><span>Текст</span>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div id=\"accordion4\" class=\"panel-collapse collapse\">\r\n\t\t\t\t\t<div class=\"accordion-body\">Текст абзаца.</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t\t<div class=\"item-accordion-wrapper bordered box-shadow\">\r\n\t\t\t\t<div class=\"accordion-head colored_theme_hover_bg-block accordion-close font_md\" data-toggle=\"collapse\" data-parent=\"#accordion5\" href=\"#accordion5\">\r\n\t\t\t\t\t<span class=\"arrow_open pull-right colored_theme_hover_bg-el\"></span><span>Текст</span>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div id=\"accordion5\" class=\"panel-collapse collapse\">\r\n\t\t\t\t\t<div class=\"accordion-body\">Текст абзаца.</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t\t<div class=\"item-accordion-wrapper bordered box-shadow\">\r\n\t\t\t\t<div class=\"accordion-head colored_theme_hover_bg-block accordion-close font_md\" data-toggle=\"collapse\" data-parent=\"#accordion6\" href=\"#accordion6\">\r\n\t\t\t\t\t<span class=\"arrow_open pull-right colored_theme_hover_bg-el\"></span><span>Текст</span>\r\n\t\t\t\t</div>\r\n\t\t\t\t<div id=\"accordion6\" class=\"panel-collapse collapse\">\r\n\t\t\t\t\t<div class=\"accordion-body\">Текст абзаца.</div>\r\n\t\t\t\t</div>\r\n\t\t\t</div>\r\n\t\t</div>"
+    },
+    {
+        "name": "Labels",
+        "note": "Короткие метки: «новинка», «хит», «скидка».",
+        "html": "<span class=\"label label-default\">Текст</span>\r\n\t\t<span class=\"label label-primary\">Текст</span>\r\n\t\t<span class=\"label label-success\">Текст</span>\r\n\t\t<span class=\"label label-info\">Текст</span>\r\n\t\t<span class=\"label label-warning\">Текст</span>\r\n\t\t<span class=\"label label-danger\">Текст</span>"
+    }
+]

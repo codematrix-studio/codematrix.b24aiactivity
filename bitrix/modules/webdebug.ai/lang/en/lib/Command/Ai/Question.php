@@ -1,0 +1,31 @@
+<?php
+
+$MESS['WD_AI_COMMAND_AI_QUESTION_TITLE'] = 'Question to the user';
+$MESS['WD_AI_COMMAND_AI_QUESTION_DESCRIPTION'] = 'Asks the user one or several questions with answer options and pauses the task until an answer is received.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_CUSTOM'] = 'Allow a custom answer.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_HEADER'] = 'Short question header.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_ID'] = 'Unique question identifier within the call.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_MULTIPLE'] = 'Allow several answer options.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_DISPLAY'] = 'Display style: options — buttons, select — dropdown.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_ALONE'] = 'Call `ai:question` as the only command of the step.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_OPTIONS'] = 'Provide 2–100 short mutually exclusive options.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_SELECT'] = 'Use `display="select"` for a long list.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_CUSTOM'] = 'Enable `custom` when predefined options may be insufficient.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_TEXT'] = 'For an open question without options use `{"type":"question","message":"..."}`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ALONE'] = 'The `ai:question` command must be the only command of the step.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTIONS'] = 'The `questions` parameter must be a non-empty array.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_LIMIT'] = 'At most #MAX# questions are allowed per call.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_ID'] = 'A question identifier may contain only lowercase Latin letters, digits, hyphens and underscores.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_DUPLICATE'] = 'Question identifier `#ID#` is duplicated.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_TEXT'] = 'Question text must not be empty.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_DISPLAY'] = 'The `display` parameter must be `options` or `select`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTIONS'] = 'Every question needs an `options` array with at least two options.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTION_LIMIT'] = 'At most #MAX# answer options are allowed.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTION_LABEL'] = 'Every option must have a non-empty `label`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTION_DUPLICATE'] = 'Option `#LABEL#` is duplicated.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_UNKNOWN'] = 'Unknown question `#ID#`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_DUPLICATE'] = 'Answer for question `#ID#` is duplicated.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_REQUIRED'] = 'An answer for question `#ID#` is required.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_SINGLE'] = 'Question `#ID#` allows only one answer option.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_LIMIT'] = 'Too many values in the answer, maximum is #MAX#.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_OPTION'] = 'Unknown option selected for question `#ID#`.';

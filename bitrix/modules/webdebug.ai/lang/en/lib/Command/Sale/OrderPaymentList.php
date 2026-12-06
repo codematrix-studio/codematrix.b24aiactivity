@@ -1,0 +1,8 @@
+<?php
+
+$MESS['WD_AI_COMMAND_SALE_ORDER_PAYMENT_LIST_TITLE'] = 'Order payments';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PAYMENT_LIST_DESCRIPTION'] = 'Returns order payments.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PAYMENT_LIST_PARAM_ORDER_ID'] = 'Order ID.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PAYMENT_LIST_PARAM_LIMIT'] = 'Maximum number of records.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PAYMENT_LIST_ERROR_MODULE'] = 'The sale module is unavailable.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PAYMENT_LIST_ERROR_ACCESS'] = 'Insufficient permissions to read payments.';

@@ -1,0 +1,11 @@
+<?php
+
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_TITLE'] = 'Изменить highload-блок';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_DESCRIPTION'] = 'Изменяет код сущности или название highload-блока.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_PARAM_ID'] = 'Идентификатор highload-блока.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_PARAM_NAME'] = 'Новый код сущности.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_PARAM_TITLE'] = 'Название для текущего языка.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_MODULE'] = 'Модуль highloadblock недоступен.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_ACCESS'] = 'Недостаточно прав для изменения highload-блока.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_EMPTY'] = 'Не указаны поля для изменения.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_BLOCK_EDIT_ERROR_LOST'] = 'Highload-блок не найден после изменения.';

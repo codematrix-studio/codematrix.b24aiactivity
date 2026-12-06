@@ -1,0 +1,33 @@
+<?php
+
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SERVER_VARS'] = 'Server variables';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SESSION'] = 'Sessions';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SECURITY'] = 'Web server modules';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_INSTALL_SCRIPTS'] = 'Installation scripts';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_EXEC'] = 'External command execution';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SITES'] = 'Sites';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SERVER_VARS_CLI'] = 'Check is unavailable in CLI: HTTP_HOST is not set.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SERVER_VARS_FAIL'] = 'Invalid host name: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SERVER_VARS_OK'] = 'Host name is valid.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_PATH_FAIL'] = 'Session directory is not writable: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_AUTO_START'] = 'session.auto_start must be disabled.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_STRICT'] = 'Enabling session.use_strict_mode is recommended.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_WARN'] = 'Session settings differ from recommended values.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_OK'] = 'Sessions are configured correctly.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_NOT_APACHE'] = 'Module check is only available for Apache.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_REWRITE'] = 'mod_rewrite is not loaded.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_MOD_SECURITY'] = 'mod_security is loaded and may cause false positives.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_DAV'] = 'mod_dav or mod_dav_fs is loaded.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_FAIL'] = 'Web server configuration contains errors.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_WARN'] = 'Web server configuration has warnings.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_OK'] = 'No web server module conflicts found.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_INSTALL_SCRIPTS_FOUND'] = 'Installation scripts found; they must be removed.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_INSTALL_SCRIPTS_OK'] = 'No dangerous installation scripts found.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_EXEC_ENABLED'] = 'The exec function is available.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_EXEC_DISABLED'] = 'The exec function is disabled; some features using external commands may not work.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITE_DOC_ROOT_SINGLE'] = 'DOC_ROOT is set for the only site: #PATH#. It is usually not required.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITE_DOC_ROOT_ACCESS'] = 'Directory #PATH#/bitrix is not readable.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITE_CHARSET_MIX'] = 'Active sites use different encodings.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITES_FAIL'] = 'Site settings contain errors.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITES_OK'] = 'Site settings are correct.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITES_COUNT'] = 'Active sites: #COUNT#.';

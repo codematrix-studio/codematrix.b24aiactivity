@@ -1,0 +1,13 @@
+<?php
+
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_TITLE_MAIL'] = 'Mail sending';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_TITLE_MAIL_QUEUE'] = 'Mail event queue';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_MISSING'] = 'The mail() function is unavailable.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_NO_SENDMAIL'] = 'sendmail_path is empty, mail sending may not work.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_OK'] = 'Mail sending is configured.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_SENDMAIL'] = 'sendmail_path: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_PARAMS'] = 'Additional parameters: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_QUEUE_ERRORS'] = 'The queue contains events with errors.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_QUEUE_PENDING'] = 'The queue contains unsent events.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_QUEUE_OK'] = 'The mail event queue is empty.';
+$MESS['WD_AI_DIAG_CHECK_BACKGROUND_CHECKS_MAIL_QUEUE_VALUES'] = 'Pending: #PENDING#, failed: #ERRORS#.';

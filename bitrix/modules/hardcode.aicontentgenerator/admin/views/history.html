@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI генерация ИИ-контента для SEO и GEO — История</title>
+  <link rel="stylesheet" href="../../install/css/ai.generator/style.css" />
+</head>
+<body class="ai-generator-module">
+  <div class="ai-generator-module__inner">
+    <main class="ai-generator-module__main">
+
+      <div class="ai-filters-row" data-ai-history-filters>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Период</label>
+          <select class="ui-form-input" data-ai-history-period>
+            <option value="0" selected>Всё время</option>
+            <option value="7">7 дней</option>
+            <option value="30">30 дней</option>
+            <option value="90">90 дней</option>
+          </select>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Провайдер</label>
+          <select class="ui-form-input" data-ai-history-provider>
+            <option value="">Все</option>
+          </select>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Модель</label>
+          <select class="ui-form-input" data-ai-history-model>
+            <option value="">Все</option>
+          </select>
+        </div>
+        <div class="ui-form-row" data-ai-history-user-wrap>
+          <label class="ui-form-label">Пользователь</label>
+          <select class="ui-form-input" data-ai-history-user>
+            <option value="">Все</option>
+          </select>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Тип</label>
+          <select class="ui-form-input" data-ai-history-type>
+            <option value="">Все</option>
+          </select>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Задание</label>
+          <select class="ui-form-input" data-ai-history-job>
+            <option value="">Все</option>
+          </select>
+        </div>
+        <button type="button" class="ui-btn ui-btn--primary" data-ai-history-apply>Применить</button>
+        <button type="button" class="ui-btn ui-btn--light" data-ai-history-reset>Сбросить</button>
+      </div>
+
+      <div class="adm-list-table-wrap">
+        <table class="adm-list-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Задание</th>
+              <th>Тип</th>
+              <th>Провайдер</th>
+              <th>Модель</th>
+              <th>Токены / ГЕН</th>
+              <th>Статус</th>
+              <th>Пользователь</th>
+              <th>Дата</th>
+            </tr>
+          </thead>
+          <tbody data-history-tbody>
+            <tr><td colspan="9" class="text-muted" style="padding:16px">Загрузка…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ai-history-pagination" data-ai-history-pagination hidden></div>
+    </main>
+  </div>
+
+  <div class="ui-sidepanel-overlay" data-sidepanel="history"></div>
+  <aside class="ui-sidepanel" data-sidepanel="history" aria-hidden="true">
+    <div class="ui-sidepanel__head">
+      <span>Детали генерации</span>
+      <button type="button" class="ui-sidepanel__close" data-ai-sidepanel-close="history" aria-label="Закрыть">×</button>
+    </div>
+    <div class="ui-sidepanel__body ui-form">
+      <div class="ui-form-row">
+        <label class="ui-form-label">Prompt</label>
+        <pre class="ai-diff-viewer__body" style="max-height:140px" id="sp-prompt">—</pre>
+      </div>
+      <div class="ui-form-row">
+        <label class="ui-form-label">Response</label>
+        <pre class="ai-diff-viewer__body ai-diff-viewer__body--after" style="max-height:160px" id="sp-response">—</pre>
+      </div>
+      <div class="ai-provider-select__row">
+        <div class="ui-form-row">
+          <label class="ui-form-label">Токены / ГЕН</label>
+          <div id="sp-tokens">—</div>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Стоимость</label>
+          <div id="sp-cost">—</div>
+        </div>
+      </div>
+      <div class="ui-form-row">
+        <label class="ui-form-label">Логи</label>
+        <pre class="ai-diff-viewer__body" id="sp-logs" style="white-space:pre-wrap">—</pre>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../../install/js/ai.generator/hcaig.api.js"></script>
+  <script src="../../install/js/ai.generator/ai.generator.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI генерация ИИ-контента для SEO и GEO — Дашборд</title>
+  <link rel="stylesheet" href="../../install/css/ai.generator/style.css" />
+</head>
+<body class="ai-generator-module">
+  <div class="ai-generator-module__inner">
+    <main class="ai-generator-module__main">
+
+      <div class="ai-layout-grid ai-layout-grid--cols-5">
+        <div class="ai-stat">
+          <div class="ai-stat__icon" aria-hidden="true">
+            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </div>
+          <div class="ai-stat__label">Успешных генераций</div>
+          <div class="ai-stat__value" id="ai-stat-products">—</div>
+          <div class="ai-stat__hint">Применения в товар, с повторами</div>
+        </div>
+        <div class="ai-stat">
+          <div class="ai-stat__icon" aria-hidden="true">
+            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="ai-stat__label">Предпросмотров</div>
+          <div class="ai-stat__value" id="ai-stat-previews">—</div>
+          <div class="ai-stat__hint">Без записи в товар</div>
+        </div>
+        <div class="ai-stat">
+          <div class="ai-stat__icon" aria-hidden="true">
+            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="ai-stat__label">Потрачено токенов</div>
+          <div class="ai-stat__value" id="ai-stat-tokens">—</div>
+          <div class="ai-stat__hint">Без SEO PRO</div>
+        </div>
+        <div class="ai-stat">
+          <div class="ai-stat__icon" aria-hidden="true">
+            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="ai-stat__label">Сэкономлено времени</div>
+          <div class="ai-stat__value" id="ai-stat-time">—</div>
+          <div class="ai-stat__hint">Эквивалент часов копирайтера</div>
+        </div>
+        <div class="ai-stat ai-stat--seo-pro">
+          <div class="ai-stat__icon" aria-hidden="true">
+            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L4 9h7l2-7z"/></svg>
+          </div>
+          <div class="ai-stat__label">Популярная модель</div>
+          <div class="ai-stat__value ai-stat__value--stacked">
+            <span id="ai-stat-model-provider">—</span>
+            <span class="ai-stat__subvalue text-muted" id="ai-stat-model-name"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-card mt-lg">
+        <div class="ai-card__header"><span class="ai-card__title">Фильтры</span></div>
+        <div class="ai-card__body">
+          <div class="ai-filters-row" data-ai-history-filters>
+            <div class="ui-form-row">
+              <label class="ui-form-label">Период</label>
+              <select class="ui-form-input" data-ai-history-period>
+                <option value="0" selected>Всё время</option>
+                <option value="7">7 дней</option>
+                <option value="30">30 дней</option>
+                <option value="90">90 дней</option>
+              </select>
+            </div>
+            <div class="ui-form-row">
+              <label class="ui-form-label">Провайдер</label>
+              <select class="ui-form-input" data-ai-history-provider>
+                <option value="">Все</option>
+              </select>
+            </div>
+            <div class="ui-form-row">
+              <label class="ui-form-label">Модель</label>
+              <select class="ui-form-input" data-ai-history-model>
+                <option value="">Все</option>
+              </select>
+            </div>
+            <div class="ui-form-row" data-ai-history-user-wrap>
+              <label class="ui-form-label">Пользователь</label>
+              <select class="ui-form-input" data-ai-history-user>
+                <option value="">Все</option>
+              </select>
+            </div>
+            <div class="ui-form-row">
+              <label class="ui-form-label">Тип</label>
+              <select class="ui-form-input" data-ai-history-type>
+                <option value="">Все</option>
+              </select>
+            </div>
+            <div class="ui-form-row">
+              <label class="ui-form-label">Задание</label>
+              <select class="ui-form-input" data-ai-history-job>
+                <option value="">Все</option>
+              </select>
+            </div>
+            <button type="button" class="ui-btn ui-btn--primary" data-ai-history-apply>Применить</button>
+            <button type="button" class="ui-btn ui-btn--light" data-ai-history-reset>Сбросить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-card mt-lg">
+        <div class="ai-card__header ai-chart-card__header">
+          <span class="ai-card__title">График использования</span>
+          <div class="ai-chart-toolbar ai-filters-row ai-chart-toolbar--filters">
+            <div class="ai-chart-metric-toggle" data-ai-chart-metric-toggle role="group" aria-label="Метрика графика">
+              <button type="button" class="ui-btn ui-btn--light is-active" data-ai-chart-metric="products">Товары</button>
+              <button type="button" class="ui-btn ui-btn--light" data-ai-chart-metric="tokens">Токены</button>
+              <button type="button" class="ui-btn ui-btn--light" data-ai-chart-metric="gen">ГЕН</button>
+              <button type="button" class="ui-btn ui-btn--light" data-ai-chart-metric="costUsd">USD</button>
+              <button type="button" class="ui-btn ui-btn--light" data-ai-chart-metric="costRub">₽</button>
+            </div>
+          </div>
+        </div>
+        <div class="ai-card__body">
+          <div class="ai-chart" data-ai-usage-chart>
+            <div class="ai-chart__summary text-muted" data-ai-chart-summary>Загрузка…</div>
+            <div class="ai-chart__canvas-wrap">
+              <canvas data-ai-chart-canvas role="img" aria-label="График использования"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-card mt-lg">
+        <div class="ai-card__header ai-queue-card__header">
+          <span class="ai-card__title">История генераций</span>
+          <div class="ui-form-row ai-history-page-size">
+            <label class="ui-form-label">На странице</label>
+            <select class="ui-form-input" data-ai-history-page-size>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+        <div class="ai-card__body ai-card__body--history-table">
+          <div class="adm-list-table-wrap">
+            <table class="adm-list-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Задание</th>
+                  <th>Тип</th>
+                  <th>Провайдер</th>
+                  <th>Модель</th>
+                  <th>Токены</th>
+                  <th>ГЕН</th>
+                  <th>USD / ₽</th>
+                  <th>Статус</th>
+                  <th>Пользователь</th>
+                  <th>Дата</th>
+                </tr>
+              </thead>
+              <tbody data-history-tbody>
+                <tr><td colspan="11" class="text-muted" style="padding:16px">Загрузка…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ai-history-pagination" data-ai-history-pagination hidden></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="ui-sidepanel-overlay" data-sidepanel="history"></div>
+  <aside class="ui-sidepanel" data-sidepanel="history" aria-hidden="true">
+    <div class="ui-sidepanel__head">
+      <span>Детали генерации</span>
+      <button type="button" class="ui-sidepanel__close" data-ai-sidepanel-close="history" aria-label="Закрыть">×</button>
+    </div>
+    <div class="ui-sidepanel__body ui-form">
+      <div class="ui-form-row">
+        <label class="ui-form-label">Товар</label>
+        <pre class="ai-diff-viewer__body" style="max-height:140px" id="sp-prompt">—</pre>
+      </div>
+      <div class="ai-provider-select__row">
+        <div class="ui-form-row">
+          <label class="ui-form-label">Токены</label>
+          <div id="sp-tokens">—</div>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">ГЕН</label>
+          <div id="sp-gen">—</div>
+        </div>
+        <div class="ui-form-row">
+          <label class="ui-form-label">Стоимость</label>
+          <div id="sp-cost">—</div>
+        </div>
+      </div>
+      <div class="ui-form-row">
+        <label class="ui-form-label">Логи</label>
+        <pre class="ai-diff-viewer__body" id="sp-logs" style="white-space:pre-wrap">—</pre>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../../install/js/ai.generator/hcaig.api.js"></script>
+  <script src="../../install/js/hardcode.aicontentgenerator/vendor/hammer.min.js"></script>
+  <script src="../../install/js/hardcode.aicontentgenerator/vendor/chart.umd.min.js"></script>
+  <script src="../../install/js/hardcode.aicontentgenerator/vendor/chartjs-plugin-zoom.min.js"></script>
+  <script src="../../install/js/ai.generator/ai.generator.js"></script>
+</body>
+</html>

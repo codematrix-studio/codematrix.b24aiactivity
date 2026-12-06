@@ -1,0 +1,32 @@
+[
+    {
+        "name": "Преимущества шаблона (пример маркированного списка)",
+        "note": "Список преимуществ в оформлении темы.",
+        "html": "<ul>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст абзаца.</li>\n</ul>"
+    },
+    {
+        "name": "Наша экспертиза (пример нумерованного списка)",
+        "note": "Нумерованный список, шаги.",
+        "html": "<ol style=\"margin-top: 0; margin-bottom: 0;\">\n    <li>Текст абзаца.</li>\n    <li>Текст абзаца.</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст абзаца.</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n    <li>Текст</li>\n</ol>"
+    },
+    {
+        "name": "Table",
+        "note": "Таблица характеристик или сравнения.",
+        "html": "<div class=\"table scrollable mb-6\">\n    <table>\n        <thead>\n        <tr>\n            <th>Заголовок</th>\n            <th>Заголовок</th>\n            <th>Заголовок</th>\n            <th>Заголовок</th>\n            <th>Заголовок</th>\n        </tr>\n        </thead>\n        <tbody>\n        <tr>\n            <td>\n                <a href=\"#\">Текст</a>\n            </td>\n            <td>Текст</td>\n            <td>Текст</td>\n            <td>Текст</td>\n            <td>Текст</td>\n        </tr>\n        <tr>\n            <td>\n                <a href=\"#\">Текст</a>\n            </td>\n            <td>Текст</td>\n            <td>Текст</td>\n            <td>Текст</td>\n            <td>Текст</td>\n        </tr>\n        <tr>\n            <td>\n                <a href=\"#\">Текст</a>\n            </td>\n            <td>Текст</td>\n            <td>Текст</td>\n            <td>Текст</td>\n            <td>Текст</td>\n        </tr>\n        </tbody>\n    </table>\n</div>"
+    },
+    {
+        "name": "Tags",
+        "note": "Метки-теги.",
+        "html": "<div class=\"shadow d-flex justify-content-center align-items-center p-6\">\n        <div class=\"d-flex align-items-center gap-3\">\n            <a class=\"pill\" href=\"#\">Текст</a>\n            <a class=\"pill pill-small\" href=\"#\">Текст</a>\n        </div>\n    </div>\n<section class=\"mb-5\">\n    </section>"
+    },
+    {
+        "name": "Alert",
+        "note": "Предупреждение: важное условие или ограничение.",
+        "html": "<div class=\"shadow d-flex justify-content-center align-items-center p-6\">\n        <div class=\"top-message top-message-demo d-flex gap-3 white-space-nowrap\">\n            <i class=\"icon icon-checkmark_r fs-5 text-primary flex-shrink-0\"></i>\n            <div class=\"top-message-content d-flex flex-column justify-content-center w-100\">\n                <span class=\"fw-medium\">Текст<a href=\"#\">Текст</a></span>\n            </div>\n        </div>\n    </div>\n<section class=\"mb-5\">\n    </section>"
+    },
+    {
+        "name": "Оформление блока",
+        "note": "Выделенный блок с фоном или тенью.",
+        "html": "<div class=\"shadow d-flex justify-content-center align-items-center p-6\">\n        <div class=\"d-flex gap-5 flex-lg-column w-100\">\n            <div class=\"d-flex flex-column gap-2\" style=\"flex-basis: 50%\">\n                <div class=\"border-radius-sm bg-primary-100\" style=\"height: 90px\"></div>\n                <span>Текст</span>\n            </div>\n            <div class=\"d-flex flex-column gap-2\" style=\"flex-basis: 50%\">\n                <div class=\"border-radius-sm shadow\" style=\"height: 90px\"></div>\n                <span>Текст</span>\n            </div>\n        </div>\n    </div>"
+    }
+]

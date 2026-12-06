@@ -1,0 +1,31 @@
+<?php
+
+$MESS['WD_AI_COMMAND_AI_QUESTION_TITLE'] = 'Вопрос пользователю';
+$MESS['WD_AI_COMMAND_AI_QUESTION_DESCRIPTION'] = 'Задаёт пользователю один или несколько вопросов с вариантами ответа и приостанавливает задачу до получения ответа.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_CUSTOM'] = 'Разрешить свой вариант ответа.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_HEADER'] = 'Короткий заголовок вопроса.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_ID'] = 'Уникальный идентификатор вопроса в пределах вызова.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_MULTIPLE'] = 'Разрешить несколько вариантов ответа.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_PARAM_DISPLAY'] = 'Вид выбора: options — кнопки, select — выпадающий список.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_ALONE'] = 'Вызывай `ai:question` единственной командой шага.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_OPTIONS'] = 'Давай 2–100 коротких взаимоисключающих вариантов.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_SELECT'] = 'Для длинного списка используй `display="select"`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_CUSTOM'] = 'Включай `custom`, если готовых вариантов может не хватить.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_HINT_TEXT'] = 'Для открытого вопроса без вариантов используй `{"type":"question","message":"..."}`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ALONE'] = 'Команду `ai:question` нужно вызывать единственной командой шага.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTIONS'] = 'Параметр `questions` должен быть непустым массивом.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_LIMIT'] = 'Допускается не более #MAX# вопросов за один вызов.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_ID'] = 'Идентификатор вопроса должен состоять из строчных латинских букв, цифр, дефисов и подчёркиваний.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_DUPLICATE'] = 'Идентификатор вопроса `#ID#` повторяется.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_QUESTION_TEXT'] = 'Текст вопроса не может быть пустым.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_DISPLAY'] = 'Параметр `display` должен быть `options` или `select`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTIONS'] = 'Для каждого вопроса нужен массив `options` минимум из двух вариантов.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTION_LIMIT'] = 'Допускается не более #MAX# вариантов ответа.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTION_LABEL'] = 'У каждого варианта должен быть непустой `label`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_OPTION_DUPLICATE'] = 'Вариант `#LABEL#` повторяется.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_UNKNOWN'] = 'Неизвестный вопрос `#ID#`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_DUPLICATE'] = 'Ответ на вопрос `#ID#` передан повторно.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_REQUIRED'] = 'Нужен ответ на вопрос `#ID#`.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_SINGLE'] = 'Для вопроса `#ID#` допустим только один вариант ответа.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_LIMIT'] = 'Слишком много значений в ответе, максимум #MAX#.';
+$MESS['WD_AI_COMMAND_AI_QUESTION_ERROR_ANSWER_OPTION'] = 'Для вопроса `#ID#` выбран неизвестный вариант.';

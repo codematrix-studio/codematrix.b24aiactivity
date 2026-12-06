@@ -1,0 +1,33 @@
+<?php
+
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SERVER_VARS'] = 'Переменные сервера';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SESSION'] = 'Сессии';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SECURITY'] = 'Модули веб-сервера';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_INSTALL_SCRIPTS'] = 'Установочные скрипты';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_EXEC'] = 'Выполнение внешних команд';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_TITLE_SITES'] = 'Сайты';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SERVER_VARS_CLI'] = 'Проверка недоступна в CLI: HTTP_HOST не задан.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SERVER_VARS_FAIL'] = 'Некорректное имя хоста: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SERVER_VARS_OK'] = 'Имя хоста корректно.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_PATH_FAIL'] = 'Каталог сессий недоступен для записи: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_AUTO_START'] = 'session.auto_start должен быть выключен.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_STRICT'] = 'Рекомендуется включить session.use_strict_mode.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_WARN'] = 'Настройки сессий отличаются от рекомендуемых.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SESSION_OK'] = 'Сессии настроены корректно.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_NOT_APACHE'] = 'Проверка модулей доступна только для Apache.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_REWRITE'] = 'Не загружен mod_rewrite.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_MOD_SECURITY'] = 'Загружен mod_security, возможны ложные срабатывания.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_DAV'] = 'Загружен mod_dav или mod_dav_fs.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_FAIL'] = 'Конфигурация веб-сервера содержит ошибки.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_WARN'] = 'Конфигурация веб-сервера имеет предупреждения.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SECURITY_OK'] = 'Конфликтов модулей веб-сервера не найдено.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_INSTALL_SCRIPTS_FOUND'] = 'Найдены установочные скрипты, которые нужно удалить.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_INSTALL_SCRIPTS_OK'] = 'Опасных установочных скриптов не найдено.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_EXEC_ENABLED'] = 'Функция exec доступна.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_EXEC_DISABLED'] = 'Функция exec отключена, часть возможностей с внешними командами может не работать.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITE_DOC_ROOT_SINGLE'] = 'Для единственного сайта задан DOC_ROOT: #PATH#. Обычно он не требуется.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITE_DOC_ROOT_ACCESS'] = 'Каталог #PATH#/bitrix недоступен для чтения.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITE_CHARSET_MIX'] = 'Активные сайты используют разные кодировки.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITES_FAIL'] = 'Настройки сайтов содержат ошибки.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITES_OK'] = 'Настройки сайтов корректны.';
+$MESS['WD_AI_DIAG_CHECK_SERVER_CHECKS_SITES_COUNT'] = 'Активных сайтов: #COUNT#.';

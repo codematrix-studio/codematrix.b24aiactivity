@@ -1,0 +1,43 @@
+Лицензия на модуль yurich.bxmcp (bxmcp)
+=====================================
+
+Правообладатель: Сергей Юрич (yurich.dev), далее «Правообладатель».
+Сервис: шлюз bxmcp (https://bxmcp.ru), далее «Сервис».
+
+1. Модуль предоставляется бесплатно по простой (неисключительной) лицензии для установки на
+   принадлежащие вам или обслуживаемые вами сайты на «1С-Битрикс: Управление сайтом» и
+   использования совместно с Сервисом.
+2. Разрешено: устанавливать модуль на любое число сайтов; изучать его исходный код; вносить
+   изменения для собственных нужд, не связанных с п. 3.
+3. Запрещено без письменного разрешения Правообладателя:
+   - распространять модуль или его изменённые версии, в том числе под другим названием;
+   - использовать модуль, его части или протокол обмена для создания или работы сервисов,
+     конкурирующих с Сервисом, а также подключать модуль к сторонним шлюзам в коммерческих целях;
+   - удалять или изменять сведения об авторстве и эту лицензию.
+4. Модуль поставляется «как есть». Правообладатель не несёт ответственности за убытки,
+   возникшие в результате использования модуля, в пределах, допускаемых законом. Перед
+   массовыми изменениями делайте резервную копию сайта.
+5. Условия Сервиса, тарифы и порядок оплаты опубликованы на https://bxmcp.ru/tarify/ и
+   https://bxmcp.ru/terms.html.
+6. «1С-Битрикс» — товарный знак ООО «1С-Битрикс»; модуль не является продуктом «1С-Битрикс».
+
+----------------------------------------------------------------------
+
+yurich.bxmcp module license (bxmcp)
+==================================
+
+Licensor: Sergey Yurich (yurich.dev). Service: the bxmcp gateway (https://bxmcp.ru).
+
+1. The module is provided free of charge under a simple (non-exclusive) license for
+   installation on sites on "1C-Bitrix Site Management" that you own or maintain, to be
+   used together with the Service.
+2. You may install it on any number of sites, read its source and modify it for your own
+   needs not covered by clause 3.
+3. Without the Licensor's written permission you may not redistribute the module or modified
+   versions of it; use the module, its parts or its exchange protocol to build or run services
+   competing with the Service, or connect it to third-party gateways for commercial purposes;
+   remove or alter authorship notices or this license.
+4. The module is provided "as is", without warranty, to the extent permitted by law. Back up
+   the site before bulk changes.
+5. Service terms and prices: https://bxmcp.ru/tarify/ and https://bxmcp.ru/terms.html.
+6. "1C-Bitrix" is a trademark of 1C-Bitrix LLC; the module is not a 1C-Bitrix product.

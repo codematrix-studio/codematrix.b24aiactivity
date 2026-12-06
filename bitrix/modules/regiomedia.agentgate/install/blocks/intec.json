@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Кнопка (button)",
+        "note": "Кнопка-ссылка в оформлении темы.",
+        "html": "<p>Текст<code>Текст абзаца.</code>Текст</p><div class=\"intec-ui-m-b-20\"><div class=\"intec-ui intec-ui-control-button intec-ui-scheme-current\">Текст</div></div>"
+    },
+    {
+        "name": "Сообщение или оповещение (alert)",
+        "note": "Предупреждение: важное условие или ограничение.",
+        "html": "<p>Текст<code>Текст абзаца.</code>Текст</p><div class=\"intec-ui intec-ui-control-alert intec-ui-scheme-current intec-ui-m-b-20\">Текст</div>"
+    },
+    {
+        "name": "Вкладки (tabs)",
+        "note": "Варианты одного и того же. Нужны скрипты темы.",
+        "html": "<p>Текст<code>Текст абзаца.</code>Текст</p><div class=\"intec-ui-m-b-20\"><ul class=\"intec-ui intec-ui-control-tabs intec-ui-scheme-current\" data-ui-control=\"tabs\"><li class=\"intec-ui-part-tab\"><a href=\"#tab-1\" data-type=\"tab\">Текст</a></li><li class=\"intec-ui-part-tab\"><a href=\"#tab-2\" data-type=\"tab\">Текст</a></li><li class=\"intec-ui-part-tab\"><a href=\"#tab-3\" data-type=\"tab\">Текст</a></li></ul><div class=\"intec-ui intec-ui-control-tabs-content\"><div id=\"tab-1\" class=\"intec-ui-part-tab\"><div class=\"intec-ui-m-t-20\">Текст</div></div><div id=\"tab-2\" class=\"intec-ui-part-tab\"><div class=\"intec-ui-m-t-20\">Текст</div></div><div id=\"tab-3\" class=\"intec-ui-part-tab\"><div class=\"intec-ui-m-t-20\">Текст</div></div></div></div><p>Текст абзаца.<code>Текст</code>Текст</p><div class=\"intec-ui-m-b-20\"><ul class=\"intec-ui intec-ui-control-tabs intec-ui-mod-block intec-ui-scheme-current\" data-ui-control=\"tabs\"><li class=\"intec-ui-part-tab\"><a href=\"#block-tab-1\" data-type=\"tab\">Текст</a></li><li class=\"intec-ui-part-tab\"><a href=\"#block-tab-2\" data-type=\"tab\">Текст</a></li><li class=\"intec-ui-part-tab\"><a href=\"#block-tab-3\" data-type=\"tab\">Текст</a></li></ul><div class=\"intec-ui intec-ui-control-tabs-content\"><div id=\"block-tab-1\" class=\"intec-ui-part-tab\"><div class=\"intec-ui-m-t-20\">Текст</div></div><div id=\"block-tab-2\" class=\"intec-ui-part-tab\"><div class=\"intec-ui-m-t-20\">Текст</div></div><div id=\"block-tab-3\" class=\"intec-ui-part-tab\"><div class=\"intec-ui-m-t-20\">Текст</div></div></div></div>"
+    }
+]

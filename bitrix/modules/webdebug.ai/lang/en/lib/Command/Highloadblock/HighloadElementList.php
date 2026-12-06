@@ -1,0 +1,10 @@
+<?php
+
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_TITLE'] = 'Highload block elements';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_DESCRIPTION'] = 'Returns highload block elements.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_PARAM_BLOCK_ID'] = 'Highload block ID.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_PARAM_LIMIT'] = 'Maximum number of records.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_HINT_BLOCK'] = '`block_id` is required; elements of another block are not returned.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_HINT_FIELDS'] = 'See field names in `highloadblock:field.list`.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_ERROR_MODULE'] = 'The highloadblock module is unavailable.';
+$MESS['WD_AI_COMMAND_HIGHLOADBLOCK_HIGHLOAD_ELEMENT_LIST_ERROR_ACCESS'] = 'Insufficient permissions to read elements.';

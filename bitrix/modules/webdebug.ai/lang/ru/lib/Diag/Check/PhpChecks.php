@@ -1,0 +1,30 @@
+<?php
+
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_EXTENSIONS'] = 'Расширения и функции PHP';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_VERSION'] = 'Версия PHP';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_SETTINGS'] = 'Настройки PHP';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_MBSTRING'] = 'Mbstring';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_PCRE'] = 'Лимиты PCRE';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_GD'] = 'Библиотека GD';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_TITLE_COMPRESSION'] = 'Сжатие Zlib';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MISSING_EXTENSIONS'] = 'Отсутствуют необходимые функции и расширения.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_ALL_EXTENSIONS'] = 'Все необходимые функции и расширения доступны.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_VERSION_FAIL'] = 'Версия PHP ниже минимальной.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_VERSION_OK'] = 'Версия PHP подходит.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_CURRENT'] = 'Текущая версия: #CURRENT#, минимальная: #REQUIRED#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_INI_VALUE'] = '#NAME#: текущее значение #CURRENT#, требуется #REQUIRED#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_INI_MIN'] = '#NAME#: текущее значение #CURRENT#, минимальное #REQUIRED#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_DECIMAL_POINT'] = 'Десятичный разделитель локали должен быть точкой, сейчас: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_SETTINGS_FAIL'] = 'Настройки PHP содержат ошибки.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_SETTINGS_WARN'] = 'Есть нерекомендуемые значения настроек PHP.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_SETTINGS_OK'] = 'Настройки PHP корректны.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MBSTRING_MISSING'] = 'Расширение mbstring не установлено.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MBSTRING_ENCODING'] = 'Внутренняя кодировка mbstring отличается от UTF-8: #VALUE#.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_MBSTRING_OK'] = 'Mbstring настроен корректно.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_PCRE_WARN'] = 'Лимиты PCRE занижены, возможны ошибки регулярных выражений.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_PCRE_OK'] = 'Лимиты PCRE достаточны.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_GD_MISSING'] = 'Библиотека GD недоступна.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_GD_NO_JPEG'] = 'В GD отсутствует поддержка JPEG.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_GD_OK'] = 'Библиотека GD доступна.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_ZLIB_MISSING'] = 'Функции Zlib недоступны.';
+$MESS['WD_AI_DIAG_CHECK_PHP_CHECKS_ZLIB_OK'] = 'Сжатие Zlib доступно.';

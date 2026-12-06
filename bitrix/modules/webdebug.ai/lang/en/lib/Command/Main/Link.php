@@ -1,0 +1,35 @@
+<?php
+
+$MESS['WD_AI_COMMAND_MAIN_LINK_TITLE'] = 'Admin links to objects';
+$MESS['WD_AI_COMMAND_MAIN_LINK_DESCRIPTION'] = 'Returns admin links to objects in one call. Each object is a `type:value` string: `element:123`, `file:/catalog/index.php`, `directory:/bitrix/templates/.default`, `site:s1`, `payment:<order_id>/<id>`. Supported types: `admin_page` — arbitrary admin page, `agent` — agent, `delivery` — delivery service, `directory` — directory, `element` — information block element, `extra` — markup, `file` — file, `group` — user group, `iblock` — information block, `iblock_type` — information block type, `measure` — unit of measure, `module_settings` — module settings, `order` — order, `order_status` — order status, `pay_system` — payment system, `payment` — payment, `person_type` — payer type, `price_type` — price type, `product` — product, `rounding` — rounding rule, `section` — information block section, `shipment` — shipment, `site` — site, `store` — warehouse, `template` — site template, `user` — user, `vat` — VAT rate.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_PARAM_OBJECTS'] = 'Objects in `type:value` format. For `file` and `directory` the value is a path, for `payment` and `shipment` it is `order_id/id`, for the rest it is an ID or a code.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_PARAM_SITE_ID'] = 'Site ID for the `file` and `directory` types; defaults to the current or default site.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_OBJECTS'] = 'Pass all objects in one call via `objects`; each item returns `url` or `error`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_CODE'] = 'For `site`, `iblock_type`, `order_status`, `module_settings` and `admin_page` pass a string code after `:`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_ORDER_ID'] = 'For `payment` and `shipment` use `type:<order_id>/<id>`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_ID'] = 'If the object ID is unknown, first get it via read commands.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_HINT_URL'] = 'Use `url` from the result unchanged.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_OBJECTS'] = 'Pass at least one object to build a link.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_OBJECT_FORMAT'] = 'Specify an object in `type:value` format.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_OBJECT_VALUE'] = 'For type `#TYPE#` specify a value after `:`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_TYPE'] = 'Unknown object type.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ID'] = 'For type `#TYPE#` specify a numeric ID.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ORDER_ID'] = 'For type `#TYPE#` specify `order_id/id`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_USER_ACCESS'] = 'Insufficient permissions to view users.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_GROUP_ACCESS'] = 'Insufficient permissions to view groups.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_MODULE_ACCESS'] = 'Insufficient permissions to read module `#MODULE_ID#`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_IBLOCK_MODULE'] = 'The information block module is unavailable.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ELEMENT_NOT_FOUND'] = 'Element ##ID# was not found or access is denied.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_PRODUCT_NOT_FOUND'] = 'Product ##ID# was not found in the catalog.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ELEMENT_URL'] = 'Failed to build a link for element ##ID#.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_IBLOCK_NOT_FOUND'] = 'Information block ##ID# was not found or access is denied.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_IBLOCK_TYPE'] = 'Failed to determine the information block type ##ID#.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_SECTION_NOT_FOUND'] = 'Section ##ID# was not found or access is denied.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_SECTION_URL'] = 'Failed to build a link for section ##ID#.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_NOT_SUPPORTED'] = 'Links are not supported for type `#TYPE#`.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_SYMLINK'] = 'Symbolic links are not supported.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_NOT_DIR'] = 'The path is not a directory.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_NOT_FILE'] = 'The path is not a file.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_RIGHTS'] = 'Insufficient Bitrix permissions for this path.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_READABLE'] = 'Insufficient server permissions: the path is not readable.';
+$MESS['WD_AI_COMMAND_MAIN_LINK_ERROR_ACCESS'] = 'Insufficient permissions.';

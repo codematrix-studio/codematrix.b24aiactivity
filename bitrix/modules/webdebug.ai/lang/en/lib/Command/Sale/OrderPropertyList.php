@@ -1,0 +1,9 @@
+<?php
+
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_TITLE'] = 'Order properties';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_DESCRIPTION'] = 'Returns order properties.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_PARAM_PERSON_TYPE_ID'] = 'Payer type ID.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_PARAM_ACTIVE'] = 'Filter by active status.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_PARAM_LIMIT'] = 'Maximum number of records.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_ERROR_MODULE'] = 'The sale module is unavailable.';
+$MESS['WD_AI_COMMAND_SALE_ORDER_PROPERTY_LIST_ERROR_ACCESS'] = 'Insufficient permissions to read order properties.';

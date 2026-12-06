@@ -1,0 +1,32 @@
+<?php
+
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_TITLE'] = 'Поиск по содержимому';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_DESCRIPTION'] = 'Ищет текст в файлах и каталогах внутри DOCUMENT_ROOT. Поддерживает несколько шаблонов, исключения и режим счётчиков.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_PATH'] = 'Файл или каталог начала поиска относительно DOCUMENT_ROOT.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_QUERY'] = 'Искомая строка (один шаблон).';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_EXTENSIONS'] = 'Расширения файлов. По умолчанию — текстовые; `["*"]` отключает фильтр.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_DEPTH'] = 'Максимальная глубина вложенности.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_LIMIT'] = 'Максимальное число совпадений.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_OFFSET'] = 'Смещение среди найденных совпадений для постраничного чтения.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_CONTEXT'] = 'Строк контекста до и после каждого совпадения, от 0 до 20.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_OFFSET'] = 'Для продолжения поиска увеличь `offset` на число уже полученных совпадений.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_MAX_SIZE'] = 'Максимальный размер проверяемого файла.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_MODE'] = 'Режим поиска: literal или regex.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_MODE'] = '`mode=literal` ищет точную подстроку, `mode=regex` — регулярное выражение.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_EXTENSIONS'] = '`extensions` сужает поиск по расширениям файлов; `["*"]` ищет во всех файлах.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_PATTERNS'] = 'Несколько шаблонов поиска; совпадение по любому.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_PATHS'] = 'Несколько файлов или каталогов для поиска.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_EXCLUDE'] = 'Glob-шаблоны путей и имён для исключения.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_INCLUDE'] = 'Glob-шаблоны путей и имён, которые нужно включить.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_COUNT_ONLY'] = 'Вернуть только количество совпадений по файлам.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_PARAM_FILES_ONLY'] = 'Вернуть только пути файлов с совпадениями.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_PATTERNS'] = '`patterns` объединяет несколько поисков в один вызов.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_EXCLUDE'] = '`exclude` отбрасывает служебные каталоги и файлы.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_INCLUDE'] = '`include` ограничивает поиск glob-шаблонами, например `*.php` или `local/*`.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_HINT_CONTEXT'] = 'Используй `context` вместо чтения всего файла, если нужны соседние строки.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_ERROR_QUERY'] = 'Не указана строка поиска.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_ERROR_NOT_DIR'] = 'Указанный путь не является каталогом.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_ERROR_RIGHTS'] = 'Недостаточно прав Битрикса для поиска.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_ERROR_READABLE'] = 'Недостаточно прав сервера: каталог недоступен для чтения.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_ERROR_REGEX_LONG'] = 'Слишком длинное регулярное выражение.';
+$MESS['WD_AI_COMMAND_FILE_FILE_GREP_ERROR_REGEX_INVALID'] = 'Некорректное регулярное выражение.';

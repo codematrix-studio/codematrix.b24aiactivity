@@ -1,0 +1,4 @@
+<?php
+
+$MESS['WD_AI_COMMAND_FILE_FILE_LINK_DATA_ERROR_SITE_NOT_FOUND'] = 'Site `#SITE_ID#` was not found.';
+$MESS['WD_AI_COMMAND_FILE_FILE_LINK_DATA_ERROR_LANG'] = 'Invalid language code.';

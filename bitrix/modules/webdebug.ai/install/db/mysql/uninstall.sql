@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS `wd_ai_audit`;
+DROP TABLE IF EXISTS `wd_ai_change`;
+DROP TABLE IF EXISTS `wd_ai_conversation`;
+DROP TABLE IF EXISTS `wd_ai_file_revision`;
+DROP TABLE IF EXISTS `wd_ai_integration`;
+DROP TABLE IF EXISTS `wd_ai_message`;
+DROP TABLE IF EXISTS `wd_ai_option`;
+DROP TABLE IF EXISTS `wd_ai_permission`;
+DROP TABLE IF EXISTS `wd_ai_provider_log`;
+DROP TABLE IF EXISTS `wd_ai_skill`;
+DROP TABLE IF EXISTS `wd_ai_task`;
