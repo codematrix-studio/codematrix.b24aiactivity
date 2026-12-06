@@ -805,3 +805,24 @@
 - Официальный раздел «Создание пользовательских действий»: https://dev.1c-bitrix.ru/learning/course/?CHAPTER_ID=04946&COURSE_ID=57&LESSON_PATH=5442.4567.4794.4946
 - Внешняя документация класса Searcher (справочно, не исходник целевой коробки): https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/
 - Сторонняя публикация исходника runtime.php версии 25.700.0 (только сравнительный материал): https://budagov.ru/doc/bizproc_2classes_2general_2runtime_8php_source.html
+
+
+### 10.4. Дополнительная сверка по опубликованному коду современного Searcher
+
+Внешняя документация Aclips публикует фрагменты класса `Bitrix\\Bizproc\\Runtime\\ActivitySearcher\\Searcher` с указанием исходного файла `bitrix/modules/bizproc/lib/Runtime/ActivitySearcher/Searcher.php`. Это не файл из переданного snapshot и не официальный источник, поэтому выводы ниже — проверяемые гипотезы, а не подтверждение целевой коробки.
+
+По опубликованным фрагментам:
+
+- Конструктор формирует порядок каталогов: `/local/activities`, `/local/activities/custom`, `/bitrix/activities/custom`, `/bitrix/activities/bitrix`, `/bitrix/modules/bizproc/activities`.
+- `searchByType()` проходит каталоги в этом порядке, проверяет подпапки и `.description.php`. Если Activity с тем же нормализованным именем уже добавлена, последующие совпадения пропускаются. Это указывает на приоритет первого найденного имени в порядке каталогов.
+- `searchByCode()` кеширует файловое описание в свойстве экземпляра `fileDescriptions`; в опубликованном фрагменте REST-описания не мемоизируются, поскольку читаются из БД и зависят от языка.
+- В опубликованном фрагменте `searchByType()` создаётся новый объект коллекции и выполняется обход каталогов; явного общего файлового кеша в самом методе не видно.
+
+Из этого нельзя вывести, как долго живёт сам Searcher, как создаётся/кешируется контейнерный сервис, есть ли дополнительные уровни кеша выше/ниже, и что происходит в долгоживущих PHP-процессах. Поэтому нельзя обещать, что копирование Activity сразу станет видимым в каждом контексте выполнения.
+
+**Рабочая гипотеза для целевой проверки:** проверить конфликт одинакового кода в двух каталогах и поведение после обновления файлов в рамках одного PHP-запроса, нового запроса и отдельного worker-процесса. Проверить отдельно список действий в дизайнере и загрузку Activity при запуске уже сохранённого шаблона. Не применять принудительную очистку общего кеша без установленной причины и подтверждённого API.
+
+**Внешние фрагменты для последующей сверки:**
+- Конструктор и список каталогов: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/construct
+- Поиск по типу и порядок обработки одноимённых действий: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbytype
+- Поиск по коду и memoization файловых описаний: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbycode
