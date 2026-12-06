@@ -135,3 +135,6 @@
 
 - [x] По опубликованным исходникам Bizproc/Main 25.700.0 проверить границы авторизации tracking: CBPTrackingService::GetList() сам не проверяет права; контроллер отладчика проверяет canUserDebug() до выдачи логов; Automation Tracker выбирает записи по workflow ID без собственной ACL-проверки. Зафиксировано различие операций CanUserOperateDocument: 0 — просмотр данных workflow, 3 — просмотр документа.
 - [ ] На целевой коробке проследить стандартные entry points просмотра обычного tracking и подтвердить матрицу прав (инициатор, исполнители задач, наблюдатели, администраторы) и вызов операции CanUserOperateDocument(0,...) у фактического document provider. Не считать CBPTrackingService::GetList() механизмом авторизации.
+
+- [x] Уточнить штатный Timeline по опубликованным Main/Bizproc 25.700.0: WorkflowStateService::getTimeline() вызывает WorkflowAccessService::canViewTimeline(); доступ даётся участнику из WorkflowUserTable либо по CBPDocument::canUserOperateDocument(ViewWorkflow), администратор Bizproc проходит отдельную проверку.
+- [ ] По исходникам WorkflowUserTable::syncOnWorkflowUpdated()/syncOnTaskUpdated() установить точный состав участников и сверить с целевой коробкой: инициатор, текущие/завершённые исполнители, добавленные участники. Отдельно проследить UI-вызов Automation\Tracker::getLog() и его внешний guard.
