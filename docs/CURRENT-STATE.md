@@ -29,7 +29,7 @@ Source-снимки платформы не являются доказател�
 
 | Категория | Решения | Статус source-исследования |
 |---|---|---|
-| Прямой конкурент — AI activity в дизайнере БП | Bestrank AI Коннектор (trial 30 дней) | Исследованы activity, передача ApiKey, endpoint и доступные HTTP controls; остаются вопросы по опубликованной версии и внешнему File Parser/cloud converter |
+| Прямой конкурент — AI activity в дизайнере БП | Bestrank AI Коннектор (trial 30 дней) | Статически исследован каталог из шести Bizproc activities и связанные request/history/OCR services; source и карточка указывают версию 2.0.0, но побайтовое соответствие Marketplace-пакету не проверено |
 | Смежный инструмент для БП | Synapsea BP Agent (trial 15 дней) | Исследован внешний HTTP API управления шаблонами; это не activity |
 | Контентные AI-модули | Артур Голубев (7 дней), MITUP AI (7 дней), despi.aiconnector (trial явно указан; длительность не фиксируется из-за расхождения карточек) | Выполнен статический аудит доступных исходников; ограничения и различия версий описаны в COMPETITORS.md |
 | AI-платформы и MCP-шлюзы | Webdebug AI (3 дня), bxmcp (14 дней), regiomedia.agentgate (2 дня), HARDCODE AI Content Generator (5 дней) | Исследованы доступные HTTP/SSRF-механизмы и модели полномочий; выводы ограничены просмотренными путями |
@@ -39,7 +39,7 @@ Source-снимки платформы не являются доказател�
 
 Основные выводы source-аудита:
 
-- **Bestrank:** activity использует фиксированный Yandex Responses endpoint и принимает ApiKey как обычное строковое свойство шаблона БП. В просмотренном activity-классе не обнаружены явные timeout, response-size и redirect controls. File Parser вынесен в agent и внешний cloud converter; его серверная SSRF-политика по локальным исходникам не раскрывается.
+- **Bestrank:** source содержит шесть activities: прямой Yandex Responses вызов, отправку по Prompt/Model profile, File Parser, OCR, локальные операции с данными и Result Evaluation. Помимо API key в свойствах прямой activity, выявлены асинхронный event/agent lifecycle, запись request/result в History, условное debug-логирование raw headers/body и no-op Result Evaluation в просмотренном снимке. Детали и ограничения — раздел 10 COMPETITORS.md.
 - **Synapsea:** отдельный HTTP API для чтения/изменения/запуска шаблонов; Bearer tokens хранятся как SHA-256 hash, полномочия разделены по scopes, запись использует If-Match и snapshots. Пустые resource lists означают отсутствие ограничения области; у токенов в просмотренной схеме нет expires_at.
 - **Artur, MITUP и despi:** контентные AI-инструменты, не activity дизайнера БП. У каждого разные модели провайдеров, очередей, прав и хранения; по Артуру полный аудит ограничен обфусцированным `include.php`.
 - **Webdebug, bxmcp, AgentGate и HARDCODE:** исследованы отдельные HTTP/SSRF и authorization paths. Webdebug показывает цельную outbound policy; bxmcp FileService — DNS/IP pinning; в просмотренном HARDCODE transport найдены fail-open DNS-проверка и redirects без видимой повторной валидации. AgentGate использует гранулярные права по инфоблоку/полю/операции, check-token и backup/rollback.
