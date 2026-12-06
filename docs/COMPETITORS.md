@@ -448,7 +448,7 @@
 ### Сравнительный вывод по SSRF
 
 | Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI | despi ModuleFileStore | Artur Safety::getRemoteFile | MITUP API client |
-|---|---|---|---|
+|---|---|---|---|---|---|---|
 | Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname | Да, для URL-изображений | Нет, один IPv4 через gethostbyname | Нет, private-IP check отключён default privateIp=true |
 | Блокировка private/reserved | Да | Да | Частично | Да, custom CIDR policy | Да, через Main HttpClient/PHP filter flags | Нет в default HttpClient path |
 | Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено | Да, PinnedHttpClient; fallback использует core IPv4 pinning | Да, effectiveIp в Main HttpClient для IPv4 | Не обнаружено при privateIp=true |
