@@ -45,6 +45,7 @@ Source-снимки платформы не являются доказател�
 - **Synapsea:** отдельный HTTP API для чтения/изменения/запуска шаблонов; Bearer tokens хранятся как SHA-256 hash, полномочия разделены по scopes, запись использует If-Match и snapshots. Пустые resource lists означают отсутствие ограничения области; у токенов в просмотренной схеме нет expires_at.
 - **Artur, MITUP и despi:** контентные AI-инструменты, не activity дизайнера БП. У каждого разные модели провайдеров, очередей, прав и хранения; по Артуру полный аудит ограничен обфусцированным `include.php`.
 - **Webdebug, bxmcp, AgentGate и HARDCODE:** исследованы отдельные HTTP/SSRF и authorization paths. Webdebug показывает цельную outbound policy; bxmcp FileService — DNS/IP pinning; в просмотренном HARDCODE transport найдены fail-open DNS-проверка и redirects без видимой повторной валидации. AgentGate использует гранулярные права по инфоблоку/полю/операции, check-token и backup/rollback.
+- **despi.aiconnector:** в URL-fetcher для output images найдены проверки всех A/AAAA, блокировка private/reserved IP, ручные redirects и IP pinning через `PinnedHttpClient` при поддержке Main. Fallback Main-клиент также проверяет и закрепляет IPv4, но не повторяет полный A/AAAA policy. OpenAI-compatible provider endpoint использует отдельный путь без видимой URL/DNS/IP policy; доступ к настройке endpoint остаётся границей доверия.
 
 Это статический анализ доступных файлов, а не динамический аудит установленных продуктов. Подробные пути, классы, доказательства и открытые вопросы — в [COMPETITORS.md](COMPETITORS.md).
 
