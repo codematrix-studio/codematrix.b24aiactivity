@@ -1,0 +1,22 @@
+<?php
+
+$MESS['BR_BAH_UI_PROVIDER_TITLE_YANDEX_VISION_OCR'] = 'Yandex Vision OCR';
+$MESS['BR_BAH_UI_MODEL_PROFILE_API_KEY'] = 'API key';
+$MESS['BR_BAH_UI_MODEL_PROFILE_API_KEY_HINT'] = 'API key';
+$MESS['BR_BAH_UI_MODEL_PROFILE_CATALOG_ID'] = 'Catalog ID';
+$MESS['BR_BAH_UI_MODEL_PROFILE_CATALOG_ID_HINT'] = 'How to start working with YandexGPT API';
+$MESS['BR_BAH_UI_MODEL_PROFILE_ERR_PARSE_ANSWER'] = 'Failed to parse server response';
+$MESS['BR_BAH_UI_MODEL_PROFILE_RELEVANT_DOCUMENTS'] = 'Search scope limit for relevant documents';
+$MESS['BR_BAH_UI_MODEL_PROFILE_RELEVANT_DOCUMENTS_SITE'] = 'by site (site)';
+$MESS['BR_BAH_UI_MODEL_PROFILE_RELEVANT_DOCUMENTS_HOST'] = 'by host (host)';
+$MESS['BR_BAH_UI_MODEL_PROFILE_RELEVANT_DOCUMENTS_URL'] = 'by page (url)';
+$MESS['BR_BAH_UI_MODEL_PROFILE_SEARCH_TYPE'] = 'Search type';
+$MESS['BR_BAH_UI_MODEL_PROFILE_SEARCH_TYPE_RU'] = 'Russian';
+$MESS['BR_BAH_UI_MODEL_PROFILE_SEARCH_TYPE_TR'] = 'Turkish';
+$MESS['BR_BAH_UI_MODEL_PROFILE_SEARCH_TYPE_COM'] = 'International';
+$MESS['BR_BAH_UI_MODEL_PROFILE_LINKS_TITLE'] = 'Links';
+$MESS['BR_BAH_UI_MODEL_PROFILE_EXTENSION_ERROR'] = 'Extension #EXT# is not supported by the model';
+$MESS['BR_BAH_UI_MODEL_PROFILE_SIZE_ERROR'] = 'File size #SIZE#MB exceeds the allowed 10MB';
+$MESS['BR_BAH_UI_MODEL_PROFILE_DIMENSION_ERROR'] = 'Image dimensions #HEIGHT#x#WIDTH# must not exceed 20 megapixels (height x width)';
+$MESS['BR_BAH_ADD_SETTINGS_OCR_MODEL'] = 'Parsing strategy';
+$MESS['BR_BAH_ADD_SETTINGS_TITLE'] = 'Settings';

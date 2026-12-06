@@ -1,0 +1,19 @@
+<?php
+$MESS['BR_BAH_FILTER_ACTIVITY_TITLE']='Название активити';
+$MESS['BR_BAH_FILTER_ACTIVITY_ID_TITLE']='ID активити';
+$MESS['BR_BAH_UI_ACTIVITY_TAB']='Активити';
+$MESS['BR_BAH_ENTITY_DISK_TITLE']='Общий Диск';
+$MESS['BR_BAH_COLUMN_TITLE_LINK']='Ссылка на бизнес-процесс';
+$MESS['BR_BAH_COLUMN_TITLE_LAST_DATE']='Дата полседнего запуска';
+$MESS['BR_BAH_COLUMN_TITLE_ENTITY']='Тип сущности';
+$MESS['BR_BAH_COLUMN_TITLE_ACTIVITY_NAME']='Названия активити';
+$MESS['BR_BAH_COLUMN_TITLE_ACTIVITY_COUNT']='Количество активити в БП';
+$MESS['BR_BAH_ACTIVITY_IFELSE_NAME']='Условие (Ветка)';
+$MESS['BR_BAH_BOOL_VALUE_N'] = 'Нет';
+$MESS['BR_BAH_BOOL_VALUE_Y'] = 'Да';
+$MESS['BR_BAH_ACTIVITY_SEND_TITLE'] = 'Отправка данных в модель';
+$MESS['BR_BAH_ACTIVITY_OCR_TITLE'] = 'Распознавание текста с картинки';
+$MESS['BR_BAH_ENTITY_TYPE_LEAD'] = "Лиды";
+$MESS['BR_BAH_ENTITY_TYPE_DEAL'] = "Сделки";
+$MESS['BR_BAH_ENTITY_TYPE_CONTACT'] = "Контакты";
+$MESS['BR_BAH_ENTITY_TYPE_COMPANY'] = "Компании";

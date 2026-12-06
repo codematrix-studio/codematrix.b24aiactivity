@@ -1,0 +1,4 @@
+<?php
+
+$MESS['GLOBAL_MENU_BESTRANK_TEXT'] = 'Bestrank';
+$MESS['GLOBAL_MENU_BESTRANK_TITLE'] = 'Bestrank';

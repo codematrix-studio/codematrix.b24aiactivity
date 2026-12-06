@@ -1,0 +1,6 @@
+<?php
+
+$MESS['BR_BAH_UI_HISTORY_DEF_TITLE'] = 'Request history';
+$MESS['BR_BAH_UI_HISTORY_SECTION_COMMON'] = 'Common';
+$MESS['BR_BAH_UI_HISTORY_LOG_LINK_TITLE'] = 'Request log file';
+$MESS['BR_BAH_UI_HISTORY_LOG_BUTTON_TITLE'] = 'Download';

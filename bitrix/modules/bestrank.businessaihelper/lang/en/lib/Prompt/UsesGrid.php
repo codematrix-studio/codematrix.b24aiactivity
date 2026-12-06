@@ -1,0 +1,19 @@
+<?php
+$MESS['BR_BAH_FILTER_ACTIVITY_TITLE'] = 'Activity name';
+$MESS['BR_BAH_FILTER_ACTIVITY_ID_TITLE'] = 'Activity ID';
+$MESS['BR_BAH_UI_ACTIVITY_TAB'] = 'Activity';
+$MESS['BR_BAH_ENTITY_DISK_TITLE'] = 'Shared Drive';
+$MESS['BR_BAH_COLUMN_TITLE_LINK'] = 'Business process link';
+$MESS['BR_BAH_COLUMN_TITLE_LAST_DATE'] = 'Last run date';
+$MESS['BR_BAH_COLUMN_TITLE_ENTITY'] = 'Entity type';
+$MESS['BR_BAH_COLUMN_TITLE_ACTIVITY_NAME'] = 'Activity names';
+$MESS['BR_BAH_COLUMN_TITLE_ACTIVITY_COUNT'] = 'Number of activities in BP';
+$MESS['BR_BAH_ACTIVITY_IFELSE_NAME'] = 'Condition (Branch)';
+$MESS['BR_BAH_BOOL_VALUE_N'] = 'No';
+$MESS['BR_BAH_BOOL_VALUE_Y'] = 'Yes';
+$MESS['BR_BAH_ACTIVITY_SEND_TITLE'] = 'Send data to model';
+$MESS['BR_BAH_ACTIVITY_OCR_TITLE'] = 'Image text recognition';
+$MESS['BR_BAH_ENTITY_TYPE_LEAD'] = 'Leads';
+$MESS['BR_BAH_ENTITY_TYPE_DEAL'] = 'Deals';
+$MESS['BR_BAH_ENTITY_TYPE_CONTACT'] = 'Contacts';
+$MESS['BR_BAH_ENTITY_TYPE_COMPANY'] = 'Companies';

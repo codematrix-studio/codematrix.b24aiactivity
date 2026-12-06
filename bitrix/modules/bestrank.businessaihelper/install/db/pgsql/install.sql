@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS b_br_business_ai_helper_prompt
+(
+    ID           SERIAL PRIMARY KEY,
+    TITLE        VARCHAR(255),
+    DESCRIPTION  TEXT,
+    MODEL_ID     INTEGER,
+    SETTINGS     TEXT,
+    ADD_SETTINGS TEXT,
+    RESULT_SETTINGS TEXT
+);

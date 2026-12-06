@@ -1,0 +1,11 @@
+.adm-bestrank .adm-main-menu-item-icon {
+    background: url(../../images/bestrank.globalmenu/global_menu_bestrank.svg) no-repeat center center;
+    height: 45px;
+    background-size: 50%;
+}
+.adm-main-menu-item-active.adm-bestrank .adm-main-menu-item-icon,
+.adm-bestrank:hover .adm-main-menu-item-icon {
+    background: url(../../images/bestrank.globalmenu/global_menu_bestrank_hover.svg) no-repeat center center;
+    height: 45px;
+    background-size: 50%;
+}

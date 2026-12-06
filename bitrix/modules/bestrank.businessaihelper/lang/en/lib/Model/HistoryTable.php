@@ -1,0 +1,15 @@
+<?php
+
+$MESS['BR_BUH_HISTORY_TABLE_MODEL_ID'] = 'Model profile';
+$MESS['BR_BUH_HISTORY_TABLE_PROMPT_ID'] = 'Prompt';
+$MESS['BR_BUH_HISTORY_TABLE_CREATED_BY_ID'] = 'Created by (who sent the request)';
+$MESS['BR_BUH_HISTORY_TABLE_DATE_CREATE'] = 'Created at';
+$MESS['BR_BUH_HISTORY_TABLE_REQUEST_TEXT'] = 'Request text';
+$MESS['BR_BUH_HISTORY_TABLE_RESULT_TEXT'] = 'Response text';
+$MESS['BR_BUH_HISTORY_TABLE_ADDITIONAL_RESULT_TEXT'] = 'Additional response text';
+//$MESS['BR_BUH_HISTORY_TABLE_IS_CORRECT'] = 'Correct response';
+$MESS['BR_BUH_HISTORY_TABLE_PROMPT_TOKENS'] = 'Prompt tokens';
+$MESS['BR_BUH_HISTORY_TABLE_COMPLETION_TOKENS'] = 'Completion tokens';
+$MESS['BR_BUH_HISTORY_TABLE_TOTAL_TOKENS'] = 'Total tokens';
+$MESS['BR_BUH_HISTORY_TABLE_EXECUTION_TIME'] = 'Response wait time (seconds)';
+$MESS['BR_BUH_HISTORY_TABLE_ENDPOINT'] = 'Endpoint (request URL)';

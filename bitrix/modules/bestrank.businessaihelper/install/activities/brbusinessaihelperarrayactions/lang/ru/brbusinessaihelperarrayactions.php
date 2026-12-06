@@ -1,0 +1,26 @@
+<?php
+$MESS['BAH_ARAC_FIELD_DATA'] = 'Значение для обработки';
+$MESS['BAH_ARAC_FIELD_ACTION'] = 'Операция';
+$MESS['BAH_ARAC_ACTION_JSON_TO_ARRAY'] = 'Преобразовать json строку в массив';
+$MESS['BAH_ARAC_ACTION_GET_BY_INDEXES'] = 'Получить элементы массива по индексам';
+$MESS['BAH_ARAC_ACTION_JMESPATH_PARSE'] = 'Парсинг выражения по JMESPATH';
+$MESS['BAH_ARAC_ACTION_PARSE_FILE_EXTENSION'] = 'Получить расширение файла';
+$MESS['BAH_ARAC_FILE_EXTENSION_NOT_FOUND'] = 'Не удалось получить расширение файла: #FILENAME#';
+$MESS['BAH_ARAC_PROPS_INDEX'] = 'Индексы';
+$MESS['BAH_ARAC_JMESPATH_EXPRESSIONS'] = 'Правила парсинга';
+$MESS['BAH_ARAC_RESULT'] = 'Результат #NAME#';
+$MESS['BAH_ARAC_EXECUTE_ERROR'] = 'Ошибки выполнения';
+$MESS['BAH_ARAC_INDEX_NOT_GET_FOUND'] = 'Не передан индекс массива';
+$MESS['BAH_ARAC_EXPRESSION_NOT_GET_FOUND'] = 'Не передано выражение для поиска';
+$MESS['BAH_ARAC_INDEX_IS_ARRAY'] = 'В поле индекса передан массив: #INDEX#';
+$MESS['BAH_ARAC_INDEX_NOT_FOUND'] = 'Не найден индекс массива: #INDEX#';
+$MESS['BAH_ARAC_DATA_IS_NOT_ARRAY'] = 'В данные не передан массив';
+$MESS['BAH_ARAC_DATA_IS_NOT_STRING'] = 'В данные передан массив, а не строка';
+$MESS['BAH_ARAC_DATA_IS_EMPTY'] = 'В данные передано пустое значение';
+$MESS['BAH_ARAC_FIELD_EMPTY'] = 'Поле "#NAME#" не заполнено';
+$MESS['BAH_ARAC_ERR_JSON'] = 'Передан невалидный json';
+$MESS['BAH_ARAC_INVALID_EXPRESSION'] = 'Передано невалидное выражение для поиска #EXPRESSION#';
+$MESS['BAH_ARAC_JMES_TUTORIAL'] = 'Документация JmesPath';
+$MESS['BAH_ARAC_FIELD_SUB_ARRAY_TO_JSON'] = 'Преобразовывать вложенные массивы в json строку (для корректной передачи в множественную переменную бизнес-процесса)';
+$MESS['BAH_ARAC_ACTION_YES'] = 'Да';
+$MESS['BAH_ARAC_ACTION_NO'] = 'Нет';

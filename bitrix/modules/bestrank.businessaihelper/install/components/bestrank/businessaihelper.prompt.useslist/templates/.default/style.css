@@ -1,0 +1,5 @@
+a {
+    color: var(--ui-color-link-primary-base);
+    text-decoration: none;
+    transition: border-bottom-color .2s linear;
+}

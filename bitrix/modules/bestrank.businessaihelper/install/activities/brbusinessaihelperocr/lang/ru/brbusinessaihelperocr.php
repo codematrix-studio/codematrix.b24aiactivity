@@ -1,0 +1,44 @@
+<?php
+
+$MESS['BAH_OCR_ERROR_MODULE_LOAD'] = 'Ошибка подключения модулей';
+$MESS['BAH_OCR_ERROR_PROMPT_NOT_FOUND'] = 'Промпт не найден';
+$MESS['BAH_OCR_ERROR_PROMPT_EMPTY'] = 'Не заполнено обязательное поле: Промпт для распознавания';
+$MESS['BAH_OCR_ERROR_MODEL_EMPTY'] = 'Не заполнено обязательное поле: Профиль распознавания';
+$MESS['BAH_OCR_ERROR_FILE_SOURCE_WRONG'] = 'Некорректно заполнено поле: ID файла';
+$MESS['BAH_OCR_ANSWER_WAITING'] = 'Ожидание ответа от провайдера: #PROVIDER#';
+$MESS['BAH_OCR_PROMPT_ID'] = 'Промпт для распознавания';
+$MESS['BAH_OCR_MODEL_ID'] = 'Профиль распознавания';
+$MESS['BAH_OCR_RESULT_TO_ARRAY'] = 'Вернуть результат в массив (если ответ является валидным json)';
+$MESS['BAH_OCR_ERROR_PROFILE_MODEL_NOT_FOUND'] = 'Профиль модели не найден';
+$MESS['BAH_OCR_RESULT'] = 'Результат';
+$MESS['BAH_OCR_RESULT_ID'] = 'Id результата';
+$MESS['BAH_OCR_EXECUTE_ERROR'] = 'Ошибки выполнения';
+$MESS['BAH_OCR_CREATE_PROMPT_TITLE'] = 'Создать промпт';
+$MESS['BAH_OCR_PROVIDER_TITLE'] = 'Провайдер';
+$MESS['BAH_OCR_CLOUD_OCR'] = 'Облачный';
+$MESS['BAH_OCR_FILE_TYPE'] = "Тип поля";
+$MESS['BAH_OCR_FILE_TYPE_FILE'] = 'Файл';
+$MESS['BAH_OCR_FILE_TYPE_DISK'] = 'Файл (диск)';
+$MESS['BAH_OCR_FILE_TYPE_LINK'] = 'Ссылка';
+$MESS['BAH_OCR_FILE_ID'] = 'ID файла';
+$MESS['BAH_OCR_FILE_IDS'] = 'ID файлов';
+$MESS['BAH_OCR_LINK'] = 'Ссылки';
+$MESS['BAH_OCR_LANGUAGE_ID'] = 'Язык распознавания (для вставки используется код языка)';
+$MESS['BAH_OCR_FILE_NOT_FOUND_ERROR'] = "Файл #FILE# не найден";
+$MESS['BAH_OCR_FILE_IDS_EMPTY_ERROR'] = "Передано пустое значение в поле ID файла/Ссылка";
+$MESS['BAH_OCR_LANGUAGE_ERROR'] = "Передано некорректное значение языка распознавания #LANG#";
+$MESS['BAH_OCR_ERROR_LANGUAGE_EMPTY'] = "Передано пустое значение языка распознавания";
+$MESS['BAH_OCR_FILE_IDS_TOO_MANY_ERROR'] = "Передано несколько файлов. Провайдер #PROVIDER# принимает только один файл";
+$MESS['BAH_OCR_UNKNOWN_EXECUTE_ERROR'] = 'Ошибка выполнения распознавания текста';
+$MESS['BAH_ERROR_EVENT_HANDLER_EMPTY'] = 'Не передан обработчик события Bizproc';
+
+$MESS['BAH_OCR_CLOUD_ENG'] = 'Английский (eng)';
+$MESS['BAH_OCR_CLOUD_RUS'] = 'Русский (rus)';
+$MESS['BAH_OCR_CLOUD_DEU'] = 'Немецкий (deu)';
+$MESS['BAH_OCR_CLOUD_FRA'] = 'Французский (fra)';
+$MESS['BAH_OCR_CLOUD_SPA'] = 'Испанский (spa)';
+$MESS['BAH_OCR_CLOUD_ITA'] = 'Итальянский (ita)';
+$MESS['BAH_OCR_CLOUD_POR'] = 'Португальский (por)';
+$MESS['BAH_OCR_CLOUD_NLD'] = 'Голландский (nld)';
+$MESS['BAH_OCR_CLOUD_CHI'] = 'Упрощенный китайский (chi)';
+$MESS['BAH_OCR_CLOUD_ZHO'] = 'Альтернативный китайский (zho)';

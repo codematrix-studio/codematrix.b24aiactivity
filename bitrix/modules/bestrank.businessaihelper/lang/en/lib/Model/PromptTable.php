@@ -1,0 +1,8 @@
+<?php
+
+$MESS['BR_BUH_PROMPT_TABLE_TITLE'] = 'Title';
+$MESS['BR_BUH_PROMPT_TABLE_DESCRIPTION'] = 'Description';
+$MESS['BR_BUH_PROMPT_TABLE_MODEL_ID'] = 'Model';
+$MESS['BR_BUH_PROMPT_TABLE_SETTINGS'] = 'Main settings';
+$MESS['BR_BUH_PROMPT_TABLE_ADD_SETTINGS'] = 'Additional settings';
+$MESS['BR_BUH_PROMPT_TABLE_RESULT_SETTINGS'] = 'Result processing settings';

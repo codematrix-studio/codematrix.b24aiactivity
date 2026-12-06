@@ -1,0 +1,4 @@
+<?php
+
+$MESS['GLOBAL_MENU_BESTRANK_TEXT'] = "Бестранк";
+$MESS['GLOBAL_MENU_BESTRANK_TITLE'] = "Бестранк";

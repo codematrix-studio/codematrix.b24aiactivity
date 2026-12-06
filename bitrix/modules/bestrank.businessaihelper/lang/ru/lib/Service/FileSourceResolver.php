@@ -1,0 +1,4 @@
+<?php
+
+$MESS['BR_BAH_FILE_SOURCE_ERROR_FILE_NOT_FOUND'] = 'Файл не найден: #FILE#';
+$MESS['BR_BAH_FILE_SOURCE_ERROR_FILE_PATH_SUFFIX'] = ', путь: #PATH#';
