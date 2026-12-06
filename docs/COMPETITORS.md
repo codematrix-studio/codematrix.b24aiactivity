@@ -387,17 +387,50 @@
 - До динамических тестов остаются вопросы: фактическая версия Main на поддерживаемых коробках; работа `effectiveIp` для IPv4/IPv6 и разных транспортов; mixed A/AAAA; fallback на старом Main; redirect chains; proxy; нестандартные порты; поведение при превышении размера ответа.
 - Статический source-аудит не подтверждает фактическую эксплуатационную безопасность и не заменяет тесты на установленных версиях.
 
+### Артур Голубев — удалённая загрузка файлов и provider endpoints
+
+Карточка: https://marketplace.1c-bitrix.ru/solutions/arturgolubev.chatgpt/ — в карточке явно указан пробный период 7 дней.
+
+Проверенные файлы:
+- `lib/safety.php`
+- `lib/suppliers/chatgpt.php`
+- `lib/suppliers/openaiapi.php`
+- `lib/suppliers/deepseek.php`
+- `lib/suppliers/gigachat.php`
+- `options.php`
+- source-снимок `bitrix/modules/main/lib/web/HttpClient.php` и `IpAddress.php`
+
+**Удалённая загрузка пользовательских изображений:**
+- `ChatGpt::getFileDataForSend()` вызывает `Safety::getRemoteFile()` для ссылок с HTTP/HTTPS.
+- `Safety::getRemoteFile()` использует Bitrix Main HttpClient с `privateIp=false`, `redirect=true`, `redirectMax=3`, socket timeout 5 сек., stream timeout 10 сек., body limit 20 MiB и `disableSslVerification=false`.
+- В просмотренном Main `HttpClient::sendRequest()` вызывает `checkRequest()` на каждом переходе redirect loop. `checkRequest()` разрешает только HTTP/HTTPS, использует `IpAddress::createByUri()`, блокирует private/reserved адреса по PHP filter flags и записывает выбранный IPv4 в `effectiveIp`. Следовательно, автоматический redirect не означает обход проверки на следующем hop.
+- Ограничение: `IpAddress::createByUri()` использует `gethostbyname()`, то есть проверяет один IPv4, а не все A/AAAA записи. IPv6-only hostname в этом пути может не поддерживаться. Дополнительные специальные CIDR из custom policy Webdebug/bxmcp/despi не реализованы на уровне этого кода. Это менее полная политика, но на просмотренном Main не подтверждён обход блокировки частного IPv4.
+
+**Provider API endpoints:**
+- Для ChatGPT, DeepSeek и OpenAI-compatible API базовый URL читается из настроек модуля (`chatgpt_custom_base`, `deepseek_custom_base`, `openai_compatible_base_link`); поля в `options.php` объявлены как обычный text input.
+- В supplier-коде не обнаружена application-level URL/DNS/IP validation или IP pinning для этих настроенных endpoint. cURL получает сформированный URL напрямую.
+- Перед запросом событие `modifyFinalDataBeforeSendRequest` может изменить ссылку, API key и payload. Это расширяемость для доверенных установленных обработчиков, но такой обработчик способен перенаправить запрос вместе с Authorization на другой endpoint.
+- В показанных cURL вызовах не включён `CURLOPT_FOLLOWLOCATION`; автоматическое следование редиректам не включается явно. В коде также не обнаружено явного ограничения допустимых URL schemes через `CURLOPT_PROTOCOLS`. TLS verification не отключается в просмотренных вызовах; строки отключения SSL verification закомментированы.
+- Для ChatGPT-провайдера дополнительно предусмотрен настроенный proxy. DeepSeek/OpenAI-compatible используют отдельные cURL-вызовы; не считать настройки одного транспорта общими для всех provider paths.
+- GigaChat формирует фиксированные Sber URL; extension event может изменить URL до запроса. В `callGetImage()` значение из ответа модели вставляется в path фиксированного Sber host, а не используется как произвольный host. `prepareImageOutput()` для OpenAI image output возвращает URL вызывающему коду и не скачивает его сервером в просмотренном участке.
+
+**Оценка и границы вывода:**
+- Для загрузки удалённых пользовательских изображений используется штатная SSRF-проверка Main и проверка каждого redirect; защита слабее по полноте DNS-проверки, чем custom A/AAAA policy, но не является отсутствующей.
+- Для custom provider endpoints глобальной URL policy не обнаружено. Риск зависит от того, кто может менять настройки и какие доверенные модули подписаны на extension event. Не трактовать это как подтверждённый SSRF от неавторизованного пользователя.
+- До динамических тестов остаются: фактическая версия Main, поведение redirect с изменением host/scheme, IPv4/IPv6, mixed DNS answers, нестандартные schemes/ports, proxy и права на изменение provider settings.
+- Source-аудит статический; динамические запросы и проверка event handlers не выполнялись.
+
 ### Сравнительный вывод по SSRF
 
-| Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI | despi ModuleFileStore |
+| Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI | despi ModuleFileStore | Artur Safety::getRemoteFile |
 |---|---|---|---|
-| Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname | Да, для URL-изображений |
-| Блокировка private/reserved | Да | Да | Частично | Да, custom CIDR policy |
-| Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено | Да, PinnedHttpClient; fallback использует core IPv4 pinning |
-| Проверка каждого redirect | Да, вручную | Да, вручную | Автоматический follow, повторная проверка не обнаружена | Да, вручную, до 3 |
-| Проверка фактического peer/primary IP | Да, после запроса | Да, после запроса и сверка с закреплённым IP | Не обнаружена | Эффективный IP закрепляется в HttpClient; отдельная post-request сверка не обнаружена |
-| Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено | 20 MiB, timeout 60 сек. |
-| Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport | Загрузка URL-изображений из output media, не provider API |
+| Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname | Да, для URL-изображений | Нет, один IPv4 через gethostbyname |
+| Блокировка private/reserved | Да | Да | Частично | Да, custom CIDR policy | Да, через Main HttpClient/PHP filter flags |
+| Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено | Да, PinnedHttpClient; fallback использует core IPv4 pinning | Да, effectiveIp в Main HttpClient для IPv4 |
+| Проверка каждого redirect | Да, вручную | Да, вручную | Автоматический follow, повторная проверка не обнаружена | Да, вручную, до 3 | Автоматический follow, Main checkRequest на каждом hop, до 3 |
+| Проверка фактического peer/primary IP | Да, после запроса | Да, после запроса и сверка с закреплённым IP | Не обнаружена | Эффективный IP закрепляется в HttpClient; отдельная post-request сверка не обнаружена | Effective IP закреплён; отдельная post-request сверка не обнаружена |
+| Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено | 20 MiB, timeout 60 сек. | 20 MiB, stream timeout 10 сек. |
+| Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport | Загрузка URL-изображений из output media, не provider API | Загрузка пользовательских remote images, не custom provider endpoints |
 
 **Рейтинг по изученному коду, а не по всему функционалу продуктов:**
 1. **Webdebug AI** — лучший общий архитектурный ориентир: единая политика, allowlist, контексты, ручные redirect и контроль provider transport.
