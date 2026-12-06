@@ -73,16 +73,16 @@
 ## 6. Источники для дальнейшей проверки
 
 - DeepSeek: https://api-docs.deepseek.com/
-- OpenAI: https://platform.openai.com/docs/api-reference/chat
+- OpenAI: https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
 - OpenRouter: https://openrouter.ai/docs/api-reference/overview
 - ProxyAPI: https://proxyapi.ru/docs
-- VseGPT: https://vsegpt.ru/
-- AITUNNEL: https://aitunnel.ru/
-- Ollama: https://github.com/ollama/ollama/blob/main/docs/openai.md
-- vLLM: https://docs.vllm.ai/
-- LM Studio: https://lmstudio.ai/docs
-- Yandex AI Studio: https://yandex.cloud/ru/docs/ai-studio/
-- GigaChat: https://developers.sber.ru/docs/ru/gigachat/api/overview
+- VseGPT: https://vsegpt.ru/Docs/API
+- AITUNNEL: https://aitunnel.ru/docs
+- Ollama: https://github.com/ollama/ollama/blob/main/docs/api/openai-compatibility.mdx
+- vLLM: https://docs.vllm.ai/en/stable/serving/openai_compatible_server/
+- LM Studio: https://lmstudio.ai/docs/developer/openai-compat
+- Yandex AI Studio: https://aistudio.yandex.ru/ru/docs/
+- GigaChat: https://developers.sber.ru/docs/ru/gigachat/guides/main
 
 Все URL и функции перепроверять на дату реализации: документация провайдеров и тарифы могут меняться.
 
