@@ -2092,3 +2092,36 @@ $options += $defaultOptions;
 - Официальный справочник идентификаторов модулей: https://dev.1c-bitrix.ru/api_d7/bitrix/identifiers.php (отдельный идентификатор `bizprocdesigner`).
 
 **Статус:** отдельная версия `bizprocdesigner` на целевой коробке пока не получена. Это теперь конкретный недостающий параметр, а не предположение о наличии/отсутствии нового дизайнера.
+
+
+### 10.25. Проверка исходников из ветки source: оба редактора и режим legacy-диалогов — 06.12.2026
+
+Проверена сама ветка `source`, а не только опубликованные примеры. Вершина ветки на момент чтения: `471753134cc60d3a04a7fd12997a4992f1d9f9d1`; корневое дерево: `f2ee1adb4cbc3e7773a2f665979555fb701f90ef`.
+
+**Что непосредственно видно в исходниках:**
+
+1. В дереве присутствует модуль `bitrix/modules/bizprocdesigner` с исходниками нового графического редактора: компонент `install/components/bitrix/bizprocdesigner.editor`, фронтенд `install/js/bizprocdesigner/editor/chart`, контроллеры `lib/Infrastructure/Controller/Activity.php` и `lib/Controller/Template.php`, сущности `ActivityData` и `ReturnField`.
+2. В том же модуле присутствует классический компонент `bitrix:bizproc.workflow.edit`. Административный файл `admin/bizproc_workflow_edit.php` подключает именно его.
+3. Новый компонент `BizprocdesignerEditorComponent` отдельно подключает модули `bizproc` и `bizprocdesigner`, проверяет `BpDesignerFeature` и читает настройку `Option::get('bizproc', 'legacy_properties_dialog', 1)`. Значение по умолчанию в исходнике — `1`.
+4. При включённом legacy-режиме компонент заполняет `ALL_NODES` через ActivitySearcher. Шаблон нового редактора дополнительно подключает legacy JS-ядро Bizproc и JS-файлы активностей, но в любом случае монтирует новый графический `BX.Bizprocdesigner.Editor.App`.
+5. В модуле есть отдельный `admin/bizproc_activity_settings.php`: он получает описание через Runtime, подключает файл активности и вызывает `GetPropertiesDialogValues` при сохранении и `GetPropertiesDialog` при отображении настроек. Это прямое подтверждение предусмотренного в новом редакторном окружении legacy-маршрута диалога настройки PHP activity.
+6. Контроллер нового редактора `Infrastructure/Controller/Activity.php` получает описание через `CBPRuntime::getRuntime()->getActivityDescription()`, создаёт configurator через `CBPActivity::createConfigurator()` и строит controls через `ActivityControlsBuilder`.
+7. В `ActivityData` есть поле `returnProperties`, сериализуемое как `ReturnProperties`. В Runtime присутствует `getActivityReturnProperties()`, читающий `RETURN` из описания activity и нормализующий свойства.
+
+**Что это означает для нашего модуля:**
+
+- Ветка подтверждает наличие исходников нового графического редактора и классического редактора одновременно. Нельзя называть их одним интерфейсом.
+- Классический административный маршрут `bizproc_workflow_edit.php` использует `bizproc.workflow.edit`; новый графический редактор — отдельный компонент `bizprocdesigner.editor`.
+- Новый графический редактор предусматривает совместимость с legacy-диалогами активностей. Поэтому локальное PHP activity с `GetPropertiesDialog()` / `GetPropertiesDialogValues()` не следует заранее переписывать под REST или считать несовместимым с новым редактором.
+- Для MVP остаётся корректным классический серверный контракт `CBPActivity` + `.description.php` + `RETURN.Response`. Реальное отображение локальной активности и передача результата следующему узлу всё ещё требуют одного сквозного теста в фактически используемом режиме.
+
+**Границы этой проверки:**
+
+- В дереве ветки нет `bitrix/modules/bizprocdesigner/install/version.php`; точную версию установленного `bizprocdesigner` по этому снимку определить нельзя.
+- Ветка содержит Runtime, который делегирует обнаружение в `ActivitySearcher`, но реализация Searcher и `ActivityControlsBuilder` в просмотренном дереве отсутствует. Поэтому точные каталоги поиска и внутреннюю сборку controls по этой ветке пока не объявлять доказанными.
+- Значение `legacy_properties_dialog` берётся из настроек `bizproc` (Option/БД); значение `1` в исходнике является default, а не подтверждением фактического значения на стенде.
+- Наличие исходников обоих компонентов не доказывает, какой маршрут открыт в конкретном шаблоне и какие функции включены тарифом/настройками.
+
+**Следующий узкий шаг:** не повторять изучение `LogActivity` и не исследовать REST. Сверить фактический маршрут открытого редактора и read-only значение `bizproc.legacy_properties_dialog`; затем провести согласованный end-to-end тест локального PHP activity с одним строковым `RETURN.Response`.
+
+Источники: ветка `source` указанного репозитория, файлы `bitrix/modules/bizproc/classes/general/runtime.php`, `bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/class.php`, `bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/templates/.default/template.php`, `bitrix/modules/bizprocdesigner/admin/bizproc_activity_settings.php`, `bitrix/modules/bizprocdesigner/admin/bizproc_workflow_edit.php`, `bitrix/modules/bizprocdesigner/lib/Infrastructure/Controller/Activity.php`, `bitrix/modules/bizprocdesigner/lib/Internal/Entity/ActivityData.php`, `bitrix/activities/bitrix/logactivity/*`.
