@@ -102,3 +102,14 @@
 Таким образом, версия 26.0.0 не является препятствием для обычной подстановки RETURN предыдущей активности в следующем узле. Открытым остаётся обнаружение именно нашего локального PHP activity через ActivitySearcher и его корректное сохранение/появление в селекторе. Поздняя запись changelog 26.1200.0 относится к результатам внутри правил узлов, а не к появлению общего селектора RETURN.
 
 Подробности и пути файлов: TECHNICAL-RESEARCH.md, раздел 10.26.
+
+
+## Уточнение по ActivitySearcher и каталогам обнаружения — 06.12.2026
+
+В source-ветке Runtime 26.200 делегирует обнаружение в ActivitySearcher, но сам класс Searcher и его регистрация в ServiceLocator не включены в snapshot: в bitrix/modules/bizproc представлены только runtime.php и lib/activity/baseactivity.php.
+
+Опубликованный код Searcher 26.1400.0 и исторический Runtime 25.700.0 показывают один и тот же набор путей: /local/activities, /local/activities/custom, /bitrix/activities/custom, /bitrix/activities/bitrix, /bitrix/modules/bizproc/activities. Ожидаемая структура — <root>/<normalized_code>/<normalized_code>.php плюс .description.php; код нормализуется в lowercase без префикса CBP.
+
+Для CodeMatrix выбран кандидатом выделенный путь /local/activities/codematrixb24aiactivity/, но целевая коробка 26.200.0 должна подтвердить, что её Searcher действительно сканирует этот каталог. Не устанавливать файлы и не очищать кеш до отдельного согласования.
+
+Версия bizprocdesigner в source подтверждена как 26.0.0; фактический URL редактора и значение bizproc.legacy_properties_dialog остаются неизвестными. Это отдельные проверки и не должны смешиваться с проверкой каталога активности.
