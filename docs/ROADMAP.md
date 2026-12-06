@@ -17,7 +17,7 @@
 - Перепроверены карточки и отобраны только решения с явно указанным пробным периодом. Отсутствие сведений о trial не считается подтверждением.
 - В сравнительный перечень включены 14 решений: Bestrank, Synapsea, Артур Голубев, MITUP, despi, Webdebug, bxmcp, AgentGate, HARDCODE, VERSHA, Abricos AI Chat, Abricos ChatGPT, Noxon AI for CRM и ПрофиCRM.
 - Ветка `source` содержит исходники девяти сторонних модулей: Bestrank, Synapsea, Артур Голубев, MITUP, despi, Webdebug, bxmcp, AgentGate и HARDCODE. Также присутствуют source-снимки Bizproc, bizprocdesigner и Main.
-- Выполнен статический аудит доступных исходников по функциональным механизмам, HTTP/SSRF и моделям полномочий. Углублённо разобраны шесть Bestrank activities и связанные request/history/OCR services, а также HTTP API Synapsea.
+- Выполнен выборочный статический аудит доступных исходников по функциональным механизмам, отдельным HTTP/SSRF-путям и моделям полномочий; это не полный аудит всех файлов и не динамическое тестирование. Углублённо разобраны шесть Bestrank activities и связанные request/history/OCR services, HTTP API Synapsea и семь выбранных outbound HTTP paths в конкурентных модулях.
 - Пять Marketplace-only решений оставлены на уровне карточек и классификации: исходников этих продуктов в `source` нет.
 
 Исследовательская фиксация находится в [COMPETITORS.md](COMPETITORS.md), включая пути файлов, ограничения статического анализа и открытые вопросы. Source HEAD на дату среза: `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832`.
