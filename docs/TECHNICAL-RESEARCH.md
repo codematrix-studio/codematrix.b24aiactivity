@@ -2152,3 +2152,40 @@ $options += $defaultOptions;
 **Что ещё требует проверки:** фактическое обнаружение именно пользовательского локального PHP activity через ActivitySearcher, фактический режим bizproc.legacy_properties_dialog, сохранение его настроек и сквозное получение выражения {=ActivityName:Response} в следующем узле. Это уже узкий end-to-end тест, а не неопределённость относительно наличия общей функции RETURN в новом дизайнере.
 
 Источники: ветка source, файлы bitrix/modules/bizprocdesigner/lib/Infrastructure/Controller/Diagram.php, bitrix/modules/bizprocdesigner/lib/Public/Command/Activity/Settings/SaveCommandHandler.php, bitrix/modules/bizprocdesigner/install/js/bizprocdesigner/editor/chart/src/entities/common-node-settings/ui/common-settings-form/value-selector.js, bitrix/modules/bizprocdesigner/install/js/bizprocdesigner/editor/chart/src/shared/types/index.js; официальный changelog bizprocdesigner: https://dev.1c-bitrix.ru/docs/versions.php?lang=ru&module=bizprocdesigner.
+
+
+### 10.27. ActivitySearcher: файловое обнаружение и границы source-снимка — 06.12.2026
+
+Продолжена проверка от места делегирования в Runtime.
+
+**Что подтверждено непосредственно в source-ветке проекта:**
+
+- bitrix/modules/bizproc/classes/general/runtime.php не содержит собственной реализации обхода каталогов: includeActivityFile(), getActivityDescription() и searchActivitiesByType() делегируют сервису Container::instance()->getActivitySearcherService().
+- Новый редактор bizprocdesigner получает тот же сервис через ServiceLocator с ключом bizproc.runtime.activitysearcher.searcher; компонент bizprocdesigner.editor вызывает searchByType() для типов NODE/ACTIVITY/TRIGGER.
+- В source-дереве bitrix/modules/bizproc представлены только два файла: classes/general/runtime.php и lib/activity/baseactivity.php. Класс Bitrix\Bizproc\Runtime\ActivitySearcher\Searcher, его регистрация в ServiceLocator и реализация ActivityControlsBuilder в этом снимке отсутствуют. Поэтому точную реализацию Searcher целевого Bizproc 26.200.0 нельзя считать прочитанной по source-ветке.
+
+**Что показывает опубликованный код Searcher (справочник API, актуальный снимок 26.1400.0; это не точная копия целевой 26.200.0):**
+
+- Конструктор Searcher формирует список каталогов: /local/activities, /local/activities/custom, /bitrix/activities/custom, /bitrix/activities/bitrix, /bitrix/modules/bizproc/activities.
+- searchByType() обходит непосредственные подкаталоги каждого каталога, пропускает не-каталоги и каталоги без .description.php, подключает описание, сверяет TYPE с запрошенным типом и добавляет найденное действие в коллекцию.
+- findActivityFile() ожидает файл по шаблону <folder>/<normalized_code>/<normalized_code>.php.
+- includeActivityDescriptionByDirectoryPath() подключает .description.php; если файл возвращает массив $arActivityDescription, из него строится объект ActivityDescription. Ошибка в описании пропускает конкретное действие, а не должна обрушить весь обход каталога в описанной реализации.
+- normalizeActivityCode() приводит код к нижнему регистру и удаляет начальный префикс CBP.
+
+**Сопоставление с историческим Runtime 25.700.0:** опубликованный исходник старого Runtime содержал тот же набор пяти каталогов и ту же файловую схему <code>/<code>.php> плюс .description.php. Это повышает уверенность в совместимости списка путей, но не заменяет проверку Searcher целевой сборки 26.200.0.
+
+**Практический вывод для упаковки CodeMatrix B24 AI Activity:**
+
+- Само наличие файлов в install/activities модуля не регистрирует действие: установщик должен доставить каталог активности в один из каталогов, которые сканирует Searcher.
+- Наиболее безопасный кандидат для файлов модуля — выделенный каталог /local/activities/codematrixb24aiactivity/, так как он не находится внутри обновляемой части /bitrix/modules и не требует писать в общий каталог чужих действий. Но до подтверждения на целевой версии 26.200.0 это остаётся кандидатом, не окончательным решением.
+- Альтернативный официальный legacy-путь /bitrix/activities/custom/<code>/ также присутствует в опубликованном списке Searcher и в учебном курсе Bitrix. Нельзя одновременно копировать action в оба места: это создаёт риск дублей/конфликтов кода.
+- Имя каталога и PHP-файла должно совпадать с нормализованным кодом активности (нижний регистр, без префикса CBP); класс в описании должен указывать PHP-класс CodeMatrixB24AIActivity, а сам класс — CBPCodeMatrixB24AIActivity.
+- В .description.php обязательно корректное TYPE = activity; ошибка синтаксиса/структуры описания может привести к тому, что действие просто не появится в каталоге редактора.
+
+**Оставшаяся проверка на целевой коробке:** read-only проверить наличие Searcher и фактический массив folders в установленном Bizproc 26.200.0, затем без изменения стенда проверить, какой из кандидатов реально сканируется. Только после этого утвердить destination path в installer и manifest удаления. Не выполнять копирование, очистку кеша или установку без отдельного согласования.
+
+Источники:
+- source-ветка проекта, commit 471753134cc60d3a04a7fd12997a4992f1d9f9d1: bitrix/modules/bizproc/classes/general/runtime.php, bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/class.php.
+- опубликованный Searcher API: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/ (Searcher 26.1400.0; не целевой runtime).
+- методы __construct, searchByType, findActivityFile, includeActivityDescriptionByDirectoryPath, includeActivityFile, normalizeActivityCode в указанном справочнике.
+- официальный учебный курс Bitrix о пользовательских действиях: https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=57&TYPE=Y.
