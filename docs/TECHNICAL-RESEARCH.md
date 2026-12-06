@@ -761,3 +761,47 @@
 - Урок «Сборка обновлений модуля» (версия из install/version.php, сборка архива и updater.php): https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=101&LESSON_ID=3487
 - Урок «Создаем модуль» (DoInstall и первичная установка): https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=33886
 - API CModule::DoInstall(): https://dev.1c-bitrix.ru/api_help/main/reference/cmodule/doinstall.php
+
+
+## 10. Обнаружение Activity и границы исследования кеширования
+
+### 10.1. Точка входа в переданном snapshot
+
+В `bitrix/modules/bizproc/classes/general/runtime.php` обнаружены следующие вызовы:
+
+- `CBPRuntime::searchActivitiesByType()` получает сервис через `Container::instance()->getActivitySearcherService()`, вызывает `searchByType()`, затем применяет фильтр описания и сортировку.
+- `CBPRuntime::getActivityDescription()` через тот же сервис вызывает `searchByCode()`.
+- `CBPRuntime::includeActivityFile()` делегирует загрузку в `includeActivityFile()`.
+- `CBPRuntime::unserializeWorkflowStream()` извлекает список использованных кодов Activity из сохранённого потока и повторно вызывает `includeActivityFile()` для каждого кода перед разрешённой десериализацией классов.
+
+Это подтверждает, что в данной версии runtime поиск описаний, поиск по типу и подключение PHP-файла вынесены в отдельный Activity Searcher service. Сам `CBPRuntime` не содержит здесь прямого сканирования каталогов.
+
+### 10.2. Что snapshot не позволяет подтвердить
+
+В переданном дереве `source` отсутствуют реализация `ActivitySearcherService`, класс/реализация `Bitrix\\Bizproc\\Runtime\\ActivitySearcher\\Searcher`, реализация `Container` и связанные с поиском классы. В дереве Bizproc присутствуют только `classes/general/runtime.php` и `lib/activity/baseactivity.php`.
+
+Поэтому по snapshot нельзя доказать:
+
+- полный список каталогов, в которых ищутся Activity;
+- приоритет каталогов и разрешение конфликтов одинаковых кодов/имён;
+- точную процедуру чтения и исполнения `.description.php`;
+- наличие файлового, статического или managed cache у Searcher;
+- ключи, TTL и механизм инвалидации такого кеша;
+- необходимость или достаточность `BXClearCache()`, очистки managed cache либо перезапуска PHP;
+- обновится ли список Activity в уже работающем PHP-процессе после копирования файлов.
+
+Не использовать очистку общего кеша Bitrix как подтверждённое решение: связь между installer/updater и кешем реестра Activity пока не установлена.
+
+### 10.3. Сопоставление с внешними материалами
+
+Актуальный официальный учебный курс Bizproc подтверждает пользовательский каталог `/bitrix/activities/custom/`, отдельную папку действия и файл `.description.php`. Он не описывает внутренний алгоритм Searcher и его кеширование.
+
+Внешняя документация по классу Searcher перечисляет методы поиска по коду/типу и включения файлов, но не заменяет исходник конкретной версии целевой коробки. В стороннем опубликованном исходнике более раннего `runtime.php` виден прямой обход нескольких каталогов, включая `/local/activities`, `/local/activities/custom`, `/bitrix/activities/custom`, `/bitrix/activities/bitrix` и `/bitrix/modules/bizproc/activities`. Этот алгоритм нельзя переносить на исследуемый snapshot: в нём уже используется отдельный Searcher service, а реализация сервиса отсутствует.
+
+**Практический вывод:** официальный путь `/bitrix/activities/custom/<activity-folder>/` остаётся подтверждённым документацией для пользовательских действий. Но окончательные правила обнаружения и кеширования не установлены. До получения исходника Searcher именно целевой версии или проверки на целевой коробке не выбирать API очистки кеша и не объявлять автоматическое обнаружение после установки/обновления гарантированным.
+
+**Источники:**
+- Официальный урок Bizproc «Общий алгоритм»: https://dev.1c-bitrix.ru/learning/course/index.php/jav?COURSE_ID=57&LESSON_ID=23034
+- Официальный раздел «Создание пользовательских действий»: https://dev.1c-bitrix.ru/learning/course/?CHAPTER_ID=04946&COURSE_ID=57&LESSON_PATH=5442.4567.4794.4946
+- Внешняя документация класса Searcher (справочно, не исходник целевой коробки): https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/
+- Сторонняя публикация исходника runtime.php версии 25.700.0 (только сравнительный материал): https://budagov.ru/doc/bizproc_2classes_2general_2runtime_8php_source.html
