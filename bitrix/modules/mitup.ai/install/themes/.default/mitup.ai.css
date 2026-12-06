@@ -1,0 +1,120 @@
+.adm-main-menu-item.adm-mitup .adm-main-menu-item-icon {
+    background: url(icons/mitup.ai/menu.png) no-repeat center 0;
+    height: 54px;
+}
+.start-message {
+    font-size: 25px;
+    color: #A0AEB5;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    padding: 100px;
+    border: 2px dashed;
+    text-align: center;
+    position: relative;
+}
+.start-message:after {
+    content: "";
+    position: absolute;
+    top: 0px;
+    right: 140px;
+    width: 120px;
+    height: 150px;
+    background: url(/bitrix/themes/.default/icons/mitup.ai/arrow.png) no-repeat;
+    transform: rotate(84deg);
+    background-size: contain;
+}
+
+/*href file log*/
+.log-file {
+    margin: 15px 0;
+}
+
+/* import table */
+.table {
+    width: 100%;
+    min-height: 200px;
+    border-collapse: collapse;
+}
+.table tr th, .table tr td  {
+    padding: 10px;
+    border: 1px solid #d1d1d1!important;
+}
+.table tr td:first-child {
+    text-align: center;
+}
+
+.mitupai-toolbar-btn{
+    order: -1;
+    margin-right: 15px!important;
+}
+.empty-templates-card {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.empty-templates-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.empty-templates-title {
+    margin: 0 0 15px 0;
+    font-size: 28px;
+    color: #fff;
+}
+
+.empty-templates-subtitle {
+    margin: 0 0 25px 0;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.empty-templates-tips {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.empty-templates-tips-title {
+    margin: 0 0 15px 0;
+    font-weight: bold;
+    text-align: left;
+    font-size: 16px;
+}
+
+.empty-templates-tips-list {
+    text-align: left;
+    margin: 0;
+    padding-left: 20px;
+    opacity: 0.9;
+    font-size: 16px;
+}
+
+.empty-templates-action {
+    margin-top: 30px;
+}
+
+.empty-templates-button {
+    background: #28a745;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 8px;
+    display: inline-block;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.empty-templates-button:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    color: #fff;
+    text-decoration: none;
+}

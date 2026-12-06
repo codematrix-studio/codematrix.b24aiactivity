@@ -1,0 +1,13 @@
+#global_menu_global_menu_despi_moysklad .adm-main-menu-item-icon {
+	background: url('despi_global_menu.png?v=503175ba') no-repeat;
+	background-position-x: 15px;
+	background-position-y: 3px;
+	height: 45px;
+	position: relative;
+	z-index: 2;
+}
+
+#global_submenu_global_menu_despi_moysklad .adm-submenu-item-link-icon.despi_aiconnector_icon {
+	background: url('despi_aiconnector_icon.png?v=97b33742') no-repeat center;
+	background-size: 24px;
+}
