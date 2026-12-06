@@ -120,3 +120,6 @@
 
 - [x] По опубликованным исходникам Main 25.700.0 выявить публичный `HttpClient::setContextOptions()`: произвольные `ssl.verify_peer` / `ssl.verify_peer_name` могут ослабить TLS даже без `disableSslVerification()`. Socket handler передаёт контекст в PHP stream context; cURL handler и TLS options на целевой коробке остаются непроверенными. Для MVP не принимать внешний SSL context и оставить `useCurl=false`.
 - [ ] На целевой коробке проверить `setContextOptions()`, фактические TLS-параметры Socket/cURL handlers и отсутствие стороннего кода, меняющего TLS-контекст.
+
+- [x] По опубликованному исходнику cURL handler Main 25.700.0 проверить TLS: `CURLOPT_SSL_VERIFYPEER` и `CURLOPT_SSL_VERIFYHOST` задаются из `contextOptions.ssl.verify_peer` / `verify_peer_name`; без overrides handler полагается на defaults libcurl. CAINFO/CAPATH и прочие SSL context параметры не передаются. `CURLOPT_FOLLOWLOCATION=false`; `effectiveIp` передаётся через `CURLOPT_RESOLVE`.
+- [ ] На целевой коробке проверить фактические Main/libcurl версии, системный CA store и TLS handshake; не включать cURL как транспорт MVP до проверки окружения.
