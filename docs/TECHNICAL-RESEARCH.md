@@ -826,3 +826,30 @@
 - Конструктор и список каталогов: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/construct
 - Поиск по типу и порядок обработки одноимённых действий: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbytype
 - Поиск по коду и memoization файловых описаний: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbycode
+
+
+### 10.5. Сервисный контейнер: не смешивать разные реализации
+
+В исследуемом `runtime.php` явно импортирован класс `Bitrix\\Bizproc\\Internal\\Service\\Container`, после чего используется вызов `Container::instance()->getActivitySearcherService()`. Следовательно, именно этот namespace и этот метод являются контрактом, который надо сверять для версии целевой коробки.
+
+Внешняя документация Aclips отдельно описывает класс `Bitrix\\Bizproc\\Internal\\Container` (без сегмента `Service`) и его внутренний метод `getService()`, обращающийся к Main ServiceLocator по имени сервиса с префиксом `bizproc.`. Это другой FQCN. Нельзя на основании описания `Internal\\Container` утверждать, что `Internal\\Service\\Container::getActivitySearcherService()` использует тот же ServiceLocator, ту же регистрацию или тот же singleton lifecycle.
+
+В переданном snapshot реализация `Internal\\Service\\Container` отсутствует. Не подтверждены способ создания Searcher, время жизни экземпляра, повторное использование между запросами и worker-процессами, а также возможность сбросить/переинициализировать его штатным API.
+
+### 10.6. Разделение файлового и REST поиска/кеширования
+
+В опубликованном фрагменте `Searcher::searchByType()` файловые действия ищутся обходом каталогов, а REST-действия добавляются отдельным вызовом `searchRestByType()`. В опубликованном фрагменте `searchRestByType()` чтение `RestActivityTable` выполняется с ORM cache TTL 3600 секунд.
+
+Отдельно `searchByCode()` явно не мемоизирует REST-описания, потому что они читаются из БД и зависят от языка; файловые описания помещаются в свойство экземпляра `fileDescriptions`. Это разные уровни и разные данные:
+- ORM cache REST-записей — кеш запросов к таблице;
+- `fileDescriptions` — memoization описаний файловых Activity внутри экземпляра Searcher;
+- список `searchByType()` — обход каталогов и сборка новой коллекции в рамках вызова.
+
+Эти наблюдения относятся к опубликованным фрагментам Searcher, а не к подтверждённому runtime целевой коробки. Не переносить TTL 3600 на файловые действия и не применять очистку ORM-кеша REST как средство обновления файловых Activity.
+
+**Источники для сопоставления:**
+- Searcher constructor и каталоги: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/construct
+- Searcher searchByType: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbytype
+- Searcher searchByCode: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchbycode
+- Searcher searchRestByType: https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/searchrestbytype
+- Другой класс `Internal\\Container` (не путать с `Internal\\Service\\Container`): https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_internal_container/getservice
