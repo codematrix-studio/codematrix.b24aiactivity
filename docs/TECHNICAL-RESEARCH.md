@@ -1553,3 +1553,22 @@ $options += $defaultOptions;
 - https://doc.budagov.ru/httpclient_8php_source.html
 - https://doc.budagov.ru/main_2lib_2web_2http_2socket_2handler_8php_source.html
 - https://www.doc.budagov.ru/socket_2stream_8php_source.html
+
+
+### 10.25. cURL handler: фактическое управление TLS в Main 25.700.0
+
+Проверен опубликованный исходник метода `Bitrix\\Main\\Web\\Http\\Curl\\Handler::setOptions()` (путь `bitrix/modules/main/lib/web/http/curl/handler.php`, строки 65–164; источник Aclips с отображением исходного кода метода). Это дополняет раздел 10.24:
+
+- cURL handler устанавливает `CURLOPT_SSL_VERIFYPEER` только если передан `contextOptions.ssl.verify_peer`; значение приводится к bool.
+- `CURLOPT_SSL_VERIFYHOST` устанавливается только если передан `contextOptions.ssl.verify_peer_name`: `true` преобразуется в `2`, `false` — в `0`.
+- В базовом массиве `curlOptions` эти параметры явно не заданы. Значит, при отсутствии SSL overrides handler полагается на defaults используемой libcurl: peer verification включена, hostname verification включена. Это поведение самой libcurl, а не явно закреплённая настройка Bitrix handler.
+- `contextOptions.ssl.allow_self_signed`, `cafile`, `capath` и другие SSL stream-context параметры в показанном методе не преобразуются в cURL options. Для cURL ветки нельзя считать, что весь PHP SSL context переносится в libcurl.
+- `CURLOPT_CAINFO` / `CURLOPT_CAPATH` в методе не задаются: используется системный/сборочный CA store libcurl, если он не переопределён на уровне окружения или сборки.
+- При наличии `effectiveIp` handler задаёт `CURLOPT_RESOLVE` для host:port:IP; это обеспечивает pinning адреса в cURL ветке на уровне libcurl. Proxy задаётся через `CURLOPT_PROXY` и `CURLOPT_PROXYPORT`.
+- `CURLOPT_FOLLOWLOCATION` явно выключен в cURL handler. Это дополнительное подтверждение, что перенаправления не должны автоматически следоваться на уровне данного handler; общая политика клиента всё равно должна оставаться `redirect=false`.
+
+**Практический вывод:** cURL handler 25.700.0 не отключает проверку TLS по умолчанию, но полагается на defaults libcurl, а не задаёт оба флага явно. Явные `contextOptions.ssl.verify_peer=false` и `verify_peer_name=false` отключают обе проверки. Для AI Activity следует явно сохранять `true` для обоих флагов, не принимать SSL context извне и не включать `curlLogFile`. Не задавать CA paths из пользовательских настроек. Для MVP предпочтителен Socket handler, пока не проверены версия libcurl, CA store и фактическое окружение целевой коробки.
+
+**Ограничение:** опубликованный метод относится к Main 25.700.0 и не доказывает совпадение кода с модифицированной целевой коробкой. Фактические defaults зависят также от версии/сборки libcurl и системного CA store.
+
+**Источник:** https://aclips.ru/bitrix24-api/main/bitrix_main_web_http_curl_handler/setoptions
