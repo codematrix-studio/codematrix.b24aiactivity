@@ -963,3 +963,68 @@
 - `bitrix/modules/bizproc/classes/general/runtime.php`
 
 **Следующий предмет исследования:** сопоставить контракты диалогов нескольких штатных Activity (современный и классический формат) и зафиксировать минимальные требования для собственной Activity. UI dispatcher оставить открытым до получения исходников целевой коробки.
+
+
+### 10.15. Сравнение классического и современного контрактов диалога Activity
+
+Проверены штатные файлы ветки `source`: `absenceactivity`, `codeactivity`, `randomstringactivity` и `createlistsdocumentactivity`. Сравнение относится к серверной реализации конкретных Activity; оно не восстанавливает отсутствующий dispatcher дизайнера.
+
+**Классический контракт — `absenceactivity` и `codeactivity`**
+
+- `GetPropertiesDialog()` самостоятельно находит узел Activity в шаблоне, извлекает сохранённые свойства и преобразует их в имена полей формы.
+- Для первичного и повторного открытия отдельно подготавливается `$arCurrentValues`.
+- HTML возвращается через `CBPRuntime::ExecuteResourceFile()` / `executeResourceFile()` с параметрами, доступными шаблону.
+- `properties_dialog.php` выводит поля вручную; примеры используют `CBPDocument::ShowParameterField()`.
+- `GetPropertiesDialogValues()` отдельно разбирает поля формы, выполняет преобразование/валидацию и записывает `Properties` в узел шаблона через `CBPWorkflowTemplateLoader::FindActivityByName()`.
+- `absenceactivity` показывает более сложный классический случай: преобразование пользовательского поля через `CBPHelper`, дополнительные данные для формы и серверная проверка прав. `codeactivity` — компактный пример с одним текстовым полем.
+
+**Современный контракт — `randomstringactivity`**
+
+- `GetPropertiesDialog()` создаёт `Bitrix\\Bizproc\\Activity\\PropertiesDialog`, передавая document type, activity name, workflow template, parameters, variables, current values, form name и site ID.
+- Описание полей централизовано в `getPropertiesMap()`; карта содержит имя, имя поля формы, тип, обязательность, default и настройки контрола.
+- `properties_dialog.php` перебирает `$dialog->getMap()`, получает объект типа поля и вызывает `renderControl()`.
+- `GetPropertiesDialogValues()` остаётся отдельной серверной точкой сохранения: преобразует значения, вызывает валидацию и записывает свойства в узел шаблона.
+- Современный API стандартизирует описание и рендеринг полей, но не отменяет серверную обработку, валидацию и сохранение шаблона.
+
+**Смешанный пример — `createlistsdocumentactivity`**
+
+Activity создаёт тот же `PropertiesDialog` и задаёт map, но использует runtime data для передачи document service и динамических полей. Шаблон дополняет стандартный рендеринг ручным выводом document fields и JavaScript. Для workflow designer в snapshot встречается запрос к `/bitrix/tools/bizproc_activity_ajax.php`; robot dialog использует отдельный `BX.ajax.runAction('bizproc.activity.request', ...)`. Это реализации конкретного примера и разных UI-контекстов, а не универсальный маршрут для обычного Activity. Динамическая форма не требуется для MVP.
+
+**Отдельный CRM robot dialog**
+
+У `crmchangedealcategoryactivity` описание включает `robot_activity`, а `robot_properties_dialog.php` рендерит поля в automation popup и подключает отдельный JS-класс. Этот UI-контракт относится к CRM automation/robots. CRM source в переданном snapshot отсутствует; поддержка роботов не входит в MVP.
+
+**Сравнение по этапам**
+
+| Этап | Классический формат | Современный формат |
+|---|---|---|
+| Создание диалога | Activity готовит values и вызывает resource file | Activity создаёт `PropertiesDialog` |
+| Описание полей | Разметка и параметры контролов в PHP-шаблоне | Централизованный `getPropertiesMap()` |
+| Рендеринг | `CBPDocument::ShowParameterField()` и ручной HTML | `renderControl()` / `renderFieldControl()` |
+| Чтение формы | Ручное чтение и преобразование `$arCurrentValues` | Также отдельная обработка `$arCurrentValues` |
+| Валидация | Серверная `ValidateProperties()` / `validateProperties()` | Серверная валидация остаётся обязательной |
+| Сохранение | Запись в узел через `FindActivityByName()` | Тот же принцип записи в узел шаблона |
+| Локализация | `GetMessage()` / `Loc::getMessage()` | Те же механизмы; map может использовать локализованные подписи |
+| JS | Не обязателен для простых полей; возможен | Не обязателен для простых полей; возможен для динамики |
+| RETURN | Не определяет формат диалога | Не определяет формат диалога; RETURN объявляется отдельно |
+
+**Кандидат для MVP**
+
+Если минимальная версия целевой коробки содержит используемый API `Bitrix\\Bizproc\\Activity\\PropertiesDialog` с совместимыми методами `setMap()`, `getMap()` и `renderControl()`, предпочтителен современный контракт: небольшая карта полей, стандартный рендеринг, отдельная серверная валидация и сохранение. Он уменьшает объём собственной HTML-разметки и повторной реализации контролов.
+
+Это кандидат, а не окончательное решение по совместимости: наличие API в переданном snapshot не задаёт минимальную версию коробки. Если целевая версия старше или API отличается, классический контракт остаётся подтверждённым штатными примерами fallback-вариантом. До получения версии коробки нельзя обещать поддержку обоих дизайнеров одним и тем же кодом.
+
+Для AI MVP не нужны динамические AJAX-поля, robot dialog, отдельный JS-класс или собственный endpoint. Достаточны поля профиля/модели и промпта, стандартные контролы, серверная проверка и сохранение настроек. Точный UI dispatcher, способ открытия диалога и сохранения полного шаблона по-прежнему не подтверждены: исходников дизайнера и handlers в snapshot нет.
+
+**Проверенные файлы source:**
+- `bitrix/activities/bitrix/absenceactivity/absenceactivity.php`
+- `bitrix/activities/bitrix/absenceactivity/properties_dialog.php`
+- `bitrix/activities/bitrix/codeactivity/codeactivity.php`
+- `bitrix/activities/bitrix/codeactivity/properties_dialog.php`
+- `bitrix/activities/bitrix/randomstringactivity/randomstringactivity.php`
+- `bitrix/activities/bitrix/randomstringactivity/properties_dialog.php`
+- `bitrix/activities/bitrix/createlistsdocumentactivity/createlistsdocumentactivity.php`
+- `bitrix/activities/bitrix/createlistsdocumentactivity/properties_dialog.php`
+- `bitrix/activities/bitrix/createlistsdocumentactivity/robot_properties_dialog.php`
+- `bitrix/activities/bitrix/crmchangedealcategoryactivity/.description.php`
+- `bitrix/activities/bitrix/crmchangedealcategoryactivity/robot_properties_dialog.php`
