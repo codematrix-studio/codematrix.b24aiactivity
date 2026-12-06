@@ -129,3 +129,6 @@
 
 - [x] Проверить Bizproc executor Main 25.700.0: `runStep()` и `run()` ловят `Exception`, не весь `Throwable`; fault path и `terminate()` пишут исходный `$exception->getMessage()` в tracking. `BaseActivity` также пишет тексты `ErrorCollection` в tracking.
 - [ ] На целевой коробке проверить поведение `CBPActivity::handleFault()` по умолчанию, отображение FaultActivity в tracking и судьбу `Error`/прочих `Throwable`; покрыть ожидаемые сетевые сбои тестами.
+
+- [x] Проверить `CBPTrackingService` Main 25.700.0: `ACTION_NOTE` сохраняется без redaction; по умолчанию пропускаются только Execute/Close; Fault и Error записываются; коробочный log-size limit отключён, retention по умолчанию 90 дней для завершённых workflow.
+- [ ] На целевой коробке сверить Main/Bizproc версии, `bizproc.log_skip_types`, схему `b_bp_tracking`, доступ к tracking и фактический retention/агенты очистки. Не использовать skip list или очистку как защиту секретов.
