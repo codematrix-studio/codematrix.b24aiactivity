@@ -28,12 +28,11 @@
 | Решение | Цена на карточке | Установки | Сценарий |
 |---|---:|---:|---|
 | Synapsea BP Agent | 21 999 ₽ | менее 50 | AI-агент читает и изменяет шаблоны БП через внешний Claude Code |
-| WL: Генерация контента с ИИ | 7 000 ₽ | менее 50 | Генерация контента инфоблоков через GigaChat, DeepSeek, ChatGPT, OpenCode |
-| Чат-бот для общения с DeepSeek | 5 000 ₽ | менее 50 | Чат-бот портала на DeepSeek API |
+| WL: Генерация контента с ИИ | 7 000 ₽ | менее 50 | Генерация контента инфоблоков через GigaChat, ChatGPT, OpenCode |
 
 Карточки и подробности собраны в [COMPETITORS.md](COMPETITORS.md).
 
-**Важное разграничение:** Synapsea, WL AI и DeepSeek-бот не являются прямыми заменителями AI-активити для дизайнера БП. Это соседние продукты, показывающие другие способы использования AI в коробке.
+**Важное разграничение:** Synapsea и WL AI не являются прямыми заменителями AI-активити для дизайнера БП. Это соседние продукты, показывающие другие способы использования AI в коробке.
 
 ## 3. Облачный Маркет Битрикс24 как источник пользовательских сценариев
 
@@ -83,7 +82,6 @@
 - Bestrank AI Коннектор: https://marketplace.1c-bitrix.ru/solutions/bestrank.businessaihelper/
 - Synapsea BP Agent: https://marketplace.1c-bitrix.ru/solutions/synapseaagency.bpagent/
 - WL AI: https://marketplace.1c-bitrix.ru/solutions/wl.ai/
-- DeepSeek чат-бот: https://marketplace.1c-bitrix.ru/solutions/digimatix.deepseek/
 - Облачная AI-категория: https://www.bitrix24.ru/apps/category/ai/
 - BitrixGPT + Маркетплейс: https://www.bitrix24.ru/apps/market/
 
