@@ -2117,11 +2117,11 @@ $options += $defaultOptions;
 
 **Границы этой проверки:**
 
-- В дереве ветки нет `bitrix/modules/bizprocdesigner/install/version.php`; точную версию установленного `bizprocdesigner` по этому снимку определить нельзя.
+- Файл `bitrix/modules/bizprocdesigner/install/version.php` найден в ветке и содержит `VERSION = 26.0.0`, `VERSION_DATE = 2025-12-05 12:00:00`. Это версия модуля в source-снимке; она ниже 26.1200.0.
 - Ветка содержит Runtime, который делегирует обнаружение в `ActivitySearcher`, но реализация Searcher и `ActivityControlsBuilder` в просмотренном дереве отсутствует. Поэтому точные каталоги поиска и внутреннюю сборку controls по этой ветке пока не объявлять доказанными.
 - Значение `legacy_properties_dialog` берётся из настроек `bizproc` (Option/БД); значение `1` в исходнике является default, а не подтверждением фактического значения на стенде.
 - Наличие исходников обоих компонентов не доказывает, какой маршрут открыт в конкретном шаблоне и какие функции включены тарифом/настройками.
 
-**Следующий узкий шаг:** не повторять изучение `LogActivity` и не исследовать REST. Сверить фактический маршрут открытого редактора и read-only значение `bizproc.legacy_properties_dialog`; затем провести согласованный end-to-end тест локального PHP activity с одним строковым `RETURN.Response`.
+**Следующий узкий шаг:** не повторять изучение `LogActivity` и не исследовать REST. Сверить фактический маршрут открытого редактора и read-only значение `bizproc.legacy_properties_dialog`; учитывать, что source-снимок `bizprocdesigner` имеет версию 26.0.0, ниже релиза 26.1200.0 с отмеченной доступностью результатов следующим действиям. Затем провести согласованный end-to-end тест локального PHP activity с одним строковым `RETURN.Response`.
 
 Источники: ветка `source` указанного репозитория, файлы `bitrix/modules/bizproc/classes/general/runtime.php`, `bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/class.php`, `bitrix/modules/bizprocdesigner/install/components/bitrix/bizprocdesigner.editor/templates/.default/template.php`, `bitrix/modules/bizprocdesigner/admin/bizproc_activity_settings.php`, `bitrix/modules/bizprocdesigner/admin/bizproc_workflow_edit.php`, `bitrix/modules/bizprocdesigner/lib/Infrastructure/Controller/Activity.php`, `bitrix/modules/bizprocdesigner/lib/Internal/Entity/ActivityData.php`, `bitrix/activities/bitrix/logactivity/*`.
