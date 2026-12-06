@@ -1028,3 +1028,86 @@ Activity создаёт тот же `PropertiesDialog` и задаёт map, но
 - `bitrix/activities/bitrix/createlistsdocumentactivity/robot_properties_dialog.php`
 - `bitrix/activities/bitrix/crmchangedealcategoryactivity/.description.php`
 - `bitrix/activities/bitrix/crmchangedealcategoryactivity/robot_properties_dialog.php`
+
+
+### 10.16. Входные свойства: выражения БП, типизация и значения документа
+
+Проверены `bitrix/modules/bizproc/lib/activity/baseactivity.php` и штатные `randomstringactivity`, `createdocumentactivity`, `createworkgroup`, `absenceactivity`, `delayactivity`.
+
+#### 1. Подготовка свойств в современном BaseActivity
+
+В snapshot `Bitrix\\Bizproc\\Activity\\BaseActivity::execute()` выполняет последовательность:
+
+1. Проверка обязательных модулей через `checkModules()`.
+2. `prepareProperties()`.
+3. `checkProperties()`.
+4. При отсутствии ошибок — `internalExecute()`.
+5. Запись безопасных/подготовленных сообщений из ErrorCollection в tracking и завершение `Closed`.
+
+В `prepareProperties()` для каждого свойства из `$this->arProperties` берётся исходное значение через `getRawProperty()`. Тип сначала ищется в `$this->arPropertiesTypes`, затем — в карте полей `getPropertiesDialogMap()`. После этого вызывается `ParseValue()`, а результат передаётся в `convertPropertyValue()`.
+
+Подтверждённые преобразования:
+- `int`: одиночный массив сворачивается в элемент; массив из нескольких значений превращается в `0`, чтобы избежать неоднозначного PHP cast; затем значение приводится к integer;
+- `bool`: `CBPHelper::getBool()`;
+- `double`: приведение к double;
+- остальные типы, в том числе строковый, возвращаются без дополнительного преобразования в этом методе;
+- `null` остаётся `null`.
+
+Это показывает, что в этом базовом классе выражение БП разрешается на этапе `ParseValue()` до типового преобразования. Однако реализация самого `ParseValue()` и полный контракт разрешения выражений в snapshot отсутствуют. Нельзя переносить поведение BaseActivity на каждую Activity, наследующую непосредственно `CBPActivity`: там способ чтения и преобразования определяется самим классом.
+
+#### 2. Контракт поля и извлечение значения в современном BaseActivity
+
+- `getPropertiesDialog()` создаёт `PropertiesDialog`, задаёт callback карты полей и runtime data.
+- `getPropertiesDialogValues()` строит диалог, вызывает `extractPropertiesValues()`, затем `ValidateProperties()`; только при отсутствии ошибок записывает извлечённые свойства в узел шаблона.
+- `extractPropertiesValues()` получает FieldType через DocumentService и вызывает `extractValue(['Field' => FieldName], currentValues, errors)`.
+- Базовая `validateProperties()` проверяет обязательность по `Required` и `CBPHelper::isEmptyValue()`, затем вызывает родительскую валидацию.
+
+Следовательно, современный базовый класс использует тип поля не только для рендеринга: тот же FieldType участвует в извлечении значения и его проверке. Конкретную доступность селектора выражений для выбранного типа/поля нужно подтвердить на целевой версии дизайнера; один лишь параметр `AllowSelection` в карте не является подтверждением полного UI-поведения.
+
+#### 3. Примеры штатных действий
+
+**`randomstringactivity`**
+- Поля `StringLength` и `Alphabet` сохраняются из формы как int и array.
+- При выполнении Activity явно приводит длину к int и приводит Alphabet к массиву.
+- Этот пример показывает ручную обработку входных свойств в классе, наследующем непосредственно `CBPActivity`; автоматическую подготовку `BaseActivity` ему приписывать нельзя.
+
+**`createdocumentactivity`**
+- Получает список полей текущего document type через `DocumentService::GetDocumentFields()`, aliases и field types.
+- Для формы использует `getFieldInputValue()` / `GetFieldInputControl()`; при сохранении повторно извлекает значения и собирает ошибки.
+- Для пользовательских полей типа user преобразует представление формы через `CBPHelper::UsersStringToArray()`; при выполнении приводит значения к документному представлению через `getFieldTypeObject()`, `setValue()` и `externalizeValue(VALUE_CONTEXT_DOCUMENT, ...)`.
+- Required-поля проверяются после извлечения значения. Это полноценный динамический контракт полей документа, а не подходящий шаблон для одного текстового промпта.
+
+**`createworkgroup` и `absenceactivity`**
+- Значения пользователей из формы преобразуются через `CBPHelper::UsersStringToArray()` при сохранении и `UsersArrayToString()` при повторном открытии.
+- Во время выполнения используются `CBPHelper::ExtractUsers()`; у `absenceactivity` дополнительно видны `stringify()` и `flatten()` для текстовых и date/time значений.
+- Эти примеры подтверждают, что специальные типы (user, multi-value, document field, date/time) требуют явного преобразования, а не обычного string cast.
+
+**`delayactivity`**
+- Сохраняет настройки задержки как свойства, а при выполнении читает их через `getRawProperty()` и разрешает через `parseValue()`.
+- В примере после разрешения отдельно обрабатывает массив, timestamp/date и единицы периода.
+- Это ещё один пример того, что выражение может быть допустимым источником значения, но фактическое приведение зависит от семантики конкретного свойства.
+
+#### 4. Следствие для AI Activity MVP
+
+- Входной промпт должен быть строковым свойством, которое допускает выбор значения из переменной/поля БП в дизайнере, если такой сценарий входит в согласованный UX.
+- До формирования запроса необходимо получить разрешённое runtime-значение, проверить фактический тип и ограничить длину. Не передавать в JSON-массив/объект вместо ожидаемой строки и не полагаться на неявное PHP-приведение массива к строке.
+- Для промпта предпочтителен тип string; для идентификаторов профиля/модели — ограниченные строковые/enum значения без произвольного динамического ввода, если UX не требует обратного.
+- Не делать универсальную сериализацию всех типов Bizproc в текст. Если значение пришло массивом/объектом, отклонять его безопасной ошибкой либо вводить отдельное явно согласованное форматирование.
+- Не включать prompt, исходное выражение, разрешённое значение и содержимое ответа в debug/tracking. Проверка и ошибка должны быть безопасными и не раскрывать данные процесса.
+
+#### 5. Что остаётся открытым
+
+- Реализация `ParseValue()`, правила разрешения выражений и различия между `BaseActivity` и прямым `CBPActivity` в целевой версии.
+- Поддержка селектора значений для поля типа string в современном `PropertiesDialog` и классическом `CBPDocument::ShowParameterField()`.
+- Фактический runtime type после разрешения ссылки на переменную/поле документа: string, number, array, null.
+- Поведение при пустом значении, неизвестном выражении и значении неверного типа.
+- Совместимость типов при сохранении/повторном открытии шаблона и в worker-процессе.
+
+**Проверенные файлы source:**
+- `bitrix/modules/bizproc/lib/activity/baseactivity.php`
+- `bitrix/activities/bitrix/randomstringactivity/randomstringactivity.php`
+- `bitrix/activities/bitrix/createdocumentactivity/createdocumentactivity.php`
+- `bitrix/activities/bitrix/createdocumentactivity/properties_dialog.php`
+- `bitrix/activities/bitrix/createworkgroup/createworkgroup.php`
+- `bitrix/activities/bitrix/absenceactivity/absenceactivity.php`
+- `bitrix/activities/bitrix/delayactivity/delayactivity.php`
