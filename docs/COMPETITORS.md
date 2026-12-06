@@ -445,17 +445,50 @@
 - Для безопасного транспорта требуются: `redirect=false` либо ручное следование с полной повторной проверкой URL/IP; запрет private/reserved destinations; удаление Authorization при смене origin; фиксированная allowlist для API host; лимиты ответа.
 - Не переносить вывод на произвольные URL: просмотренные API-вызовы используют фиксированный host. Динамические тесты redirect chain и проверка поведения конкретной версии Main не выполнялись.
 
+### Bestrank AI Коннектор — provider и cloud HTTP transports
+
+Карточка: https://marketplace.1c-bitrix.ru/solutions/bestrank.businessaihelper/ — в карточке явно указан пробный период 30 дней.
+
+Проверенные файлы на source HEAD `4ee5fe1ea75bc2fd384b5d1f0b6236df5bd91832`:
+- `lib/Request/Request.php`
+- `lib/V2/Provider/AbstractProvider.php`
+- `lib/V2/Provider/Registry.php`
+- `lib/V2/Provider/Yandex.php`, `BotHub.php`, `Perplexity.php`
+- `lib/Service/CloudRequest.php`
+- `lib/Service/CloudConfig.php`
+- `lib/Helpers/Options.php`
+- source-снимок `bitrix/modules/main/lib/web/HttpClient.php`
+
+**Provider API paths:**
+- Legacy `Request::sendLegacy()` создаёт Main HttpClient с заголовками из `Connector::getHeaders()` и вызывает фиксированный `connector->getURL()`. Проверенные legacy connector classes возвращают hardcoded HTTPS endpoints.
+- Responses API `V2\Provider\AbstractProvider::requestJson()` создаёт HttpClient с socket/stream timeout 600 сек. и затем устанавливает provider headers. Yandex, BotHub и Perplexity используют фиксированные URL; API key передаётся в Authorization (у BotHub — Api-Key).
+- Ни в legacy, ни в V2 transport не обнаружены явные `redirect=false` или `privateIp=false`. В source Main default `redirect=true`, `redirectMax=5`, `privateIp=true`. Поэтому automatic redirects могут идти на private/reserved destinations; при `privateIp=true` Main проверяет scheme/host, но не блокирует private IP.
+- Main redirect loop повторно вызывает `checkRequest()`, но при таком флаге private-IP check остаётся выключенным. При смене host удаляется `Host`, однако `Authorization` в просмотренном коде не очищается. Cross-host redirect может привести к отправке provider API key на другой host.
+- Для legacy request не заданы явные socket/stream timeouts в месте создания клиента; V2 задаёт 600 сек. Это разные пути и разные ограничения.
+
+**Cloud converter path:**
+- `CloudConfig::getBaseUrl()` берёт `CLOUD_CONVERTER_BASE_URL` через `Bitrix\\Main\\Config\\Option::get`; если опция пуста, используется hardcoded host `https://bestrank1-bestrankconvertor-f35c.twc1.net`. В getter нет scheme/host/DNS/IP validation. В просмотренных файлах отдельный UI setter этой опции не найден; считать её произвольным пользовательским вводом нельзя.
+- `CloudConfig::fetchFromRemote()` отправляет `/config/all` через `CloudRequest::send()`. `CloudRequest::doRequest()` задаёт headers и опциональные timeout, но не переопределяет Main defaults для redirect/private IP. Для конфигурационного запроса заданы короткие timeout 3 сек. и две попытки.
+- CloudRequest также применяется другими cloud operations; их фактические URL и передаваемые данные надо оценивать отдельно. `ClientIdentity` headers не следует автоматически считать секретным API key.
+
+**Оценка и ограничения:**
+- В нескольких независимых HTTP transports повторяется одна проблема: Main HttpClient создаётся с default `privateIp=true` и `redirect=true`, несмотря на то что provider credentials передаются в headers.
+- Это потенциальный redirect-based SSRF и credential-forwarding риск, если внешний provider/cloud endpoint или промежуточный узел вернёт cross-host redirect. Статический анализ не доказывает, что публичные endpoints Bestrank фактически возвращают такие ответы или что сценарий доступен внешнему атакующему.
+- Cloud converter base URL дополнительно читается из Option без валидации в getter; фактический контроль над изменением этой опции и все места её записи требуют отдельной проверки.
+- Для безопасного транспорта нужны redirect=false либо ручной redirect с полной повторной URL/IP policy, запрет private/reserved destinations, очистка Authorization при смене origin, явный allowlist provider hosts и response-size limits.
+- Динамические redirect-тесты и проверка установленной версии Main не выполнялись.
+
 ### Сравнительный вывод по SSRF
 
-| Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI | despi ModuleFileStore | Artur Safety::getRemoteFile | MITUP API client |
-|---|---|---|---|---|---|---|
-| Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname | Да, для URL-изображений | Нет, один IPv4 через gethostbyname | Нет, private-IP check отключён default privateIp=true |
-| Блокировка private/reserved | Да | Да | Частично | Да, custom CIDR policy | Да, через Main HttpClient/PHP filter flags | Нет в default HttpClient path |
-| Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено | Да, PinnedHttpClient; fallback использует core IPv4 pinning | Да, effectiveIp в Main HttpClient для IPv4 | Не обнаружено при privateIp=true |
-| Проверка каждого redirect | Да, вручную | Да, вручную | Автоматический follow, повторная проверка не обнаружена | Да, вручную, до 3 | Автоматический follow, Main checkRequest на каждом hop, до 3 | Автоматический follow до 5; private IP не блокируются |
-| Проверка фактического peer/primary IP | Да, после запроса | Да, после запроса и сверка с закреплённым IP | Не обнаружена | Эффективный IP закрепляется в HttpClient; отдельная post-request сверка не обнаружена | Effective IP закреплён; отдельная post-request сверка не обнаружена | Не обнаружена |
-| Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено | 20 MiB, timeout 60 сек. | 20 MiB, stream timeout 10 сек. | Явный body limit в просмотренных вызовах не найден |
-| Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport | Загрузка URL-изображений из output media, не provider API | Загрузка пользовательских remote images, не custom provider endpoints | Фиксированные вызовы к MITUP API; redirect policy небезопасна |
+| Механизм | Webdebug AI | bxmcp FileService | HARDCODE AI | despi ModuleFileStore | Artur Safety::getRemoteFile | MITUP API client | Bestrank transports |
+|---|---|---|---|---|---|---|---|
+| Проверка A и AAAA | Да | Да | Нет, только IPv4 через gethostbyname | Да, для URL-изображений | Нет, один IPv4 через gethostbyname | Нет, private-IP check отключён default privateIp=true  Нет, private-IP check отключён default privateIp=true |
+| Блокировка private/reserved | Да | Да | Частично | Да, custom CIDR policy | Да, через Main HttpClient/PHP filter flags | Нет в default HttpClient path  Нет в default provider/cloud HttpClient path |
+| Закрепление проверенного IP до соединения | Не подтверждено | Да, CURLOPT_RESOLVE | Не обнаружено | Да, PinnedHttpClient; fallback использует core IPv4 pinning | Да, effectiveIp в Main HttpClient для IPv4 | Не обнаружено при privateIp=true  Не обнаружено при privateIp=true |
+| Проверка каждого redirect | Да, вручную | Да, вручную | Автоматический follow, повторная проверка не обнаружена | Да, вручную, до 3 | Автоматический follow, Main checkRequest на каждом hop, до 3 | Автоматический follow до 5; private IP не блокируются  Автоматический follow до 5; private IP не блокируются |
+| Проверка фактического peer/primary IP | Да, после запроса | Да, после запроса и сверка с закреплённым IP | Не обнаружена | Эффективный IP закрепляется в HttpClient; отдельная post-request сверка не обнаружена | Effective IP закреплён; отдельная post-request сверка не обнаружена | Не обнаружена  Не обнаружена |
+| Ограничение размера | 10 MiB в HTTP Client | 20 MiB в FileService | В проверенном транспорте не обнаружено | 20 MiB, timeout 60 сек. | 20 MiB, stream timeout 10 сек. | Явный body limit в просмотренных вызовах не найден  Явный body limit в просмотренных вызовах не найден |
+| Область подтверждённой защиты | Внешний HTTP Client и provider transport | Удалённая загрузка файлов | Проверенный provider proxy transport | Загрузка URL-изображений из output media, не provider API | Загрузка пользовательских remote images, не custom provider endpoints | Фиксированные вызовы к MITUP API; redirect policy небезопасна  Фиксированные provider APIs и cloud converter; cross-host redirects требуют проверки |
 
 **Сопоставление по изученным HTTP-путям, а не рейтинг продуктов в целом:**
 1. **bxmcp FileService** — наиболее сильный узкий пример против DNS rebinding при загрузке файлов: проверка всех DNS-адресов и pinning через `CURLOPT_RESOLVE`, proxy отключён.
@@ -463,7 +496,8 @@
 3. **despi ModuleFileStore** — сильная custom-защита URL-изображений с A/AAAA validation, ручными redirect и pinning; provider API использует отдельную конфигурационную модель без видимой URL policy.
 4. **Artur Safety::getRemoteFile** — штатный Main HttpClient блокирует private/reserved IPv4 и повторяет проверку на redirect; покрытие DNS ограничено одним IPv4, custom provider endpoints не валидируются.
 5. **MITUP AI** — фиксированный API host, но default HttpClient разрешает private IP, следует redirect до пяти переходов и не очищает Authorization при смене host; это потенциальный redirect-based риск, эксплуатация через публичный API не подтверждена.
-6. **HARDCODE AI** — наиболее слабый из этих шести просмотренных путей: неполная DNS-проверка, fail-open при неразрешённом hostname и автоматические редиректы без видимой повторной валидации.
+6. **Bestrank transports** — в legacy, V2 и cloud clients повторяется default `privateIp=true`/redirect=true; Authorization не очищается при cross-host redirect. Фактическая эксплуатация не подтверждена.
+7. **HARDCODE AI** — наиболее слабый из этих семи просмотренных путей: неполная DNS-проверка, fail-open при неразрешённом hostname и автоматические редиректы без видимой повторной валидации.
 
 Для CodeMatrix следует сочетать контекстную policy/allowlist и ручное управление redirect с проверкой всех A/AAAA и закреплением выбранного публичного IP на уровне транспорта. Обязательны отдельные тесты для IPv4/IPv6, mixed public/private DNS answers, DNS rebinding, redirect chains, нестандартных портов, userinfo, proxy, локальных моделей и metadata endpoints. Это архитектурная рекомендация, не утверждение о готовой реализации.
 
