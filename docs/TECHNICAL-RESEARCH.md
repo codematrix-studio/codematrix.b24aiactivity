@@ -75,7 +75,6 @@
 - [История версий bizprocdesigner](https://dev.1c-bitrix.ru/docs/versions.php?lang=ru&module=bizprocdesigner)
 - [Официальный курс: общий алгоритм пользовательских действий](https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=57&LESSON_ID=23034)
 - [Официальный курс: бизнес-процессы](https://dev.1c-bitrix.ru/learning/course/?COURSE_ID=57&TYPE=Y)
-- [Опубликованный Searcher 26.1400.0 — вспомогательный, не целевой источник](https://aclips.ru/bitrix24-api/bizproc/bitrix_bizproc_runtime_activitysearcher_searcher/)
 - Исходники целевой BitrixVM и ветки `source`: точные commit SHA и пути файлов сохранены в [архиве исследования](TECHNICAL-RESEARCH-ARCHIVE.md).
 
 
