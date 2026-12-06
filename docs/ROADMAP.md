@@ -126,3 +126,6 @@
 
 - [x] Исследовать ошибки HttpClient Main 25.700.0: `getError()` содержит сырой `NetworkException::getMessage()`, PSR-18 `sendRequest()` выбрасывает исключение; Socket/cURL handlers логируют сетевые ошибки через лениво создаваемый `Diag\\Logger` даже при `debugLevel=0`.
 - [ ] На целевой коробке проверить destination/retention `Diag\\Logger`, фактические сообщения PHP stream/libcurl и отсутствие секретов/полных URL в журналах; в activity выводить только нормализованные коды ошибок.
+
+- [x] Проверить Bizproc executor Main 25.700.0: `runStep()` и `run()` ловят `Exception`, не весь `Throwable`; fault path и `terminate()` пишут исходный `$exception->getMessage()` в tracking. `BaseActivity` также пишет тексты `ErrorCollection` в tracking.
+- [ ] На целевой коробке проверить поведение `CBPActivity::handleFault()` по умолчанию, отображение FaultActivity в tracking и судьбу `Error`/прочих `Throwable`; покрыть ожидаемые сетевые сбои тестами.
