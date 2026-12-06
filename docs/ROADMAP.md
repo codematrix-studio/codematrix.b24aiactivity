@@ -144,3 +144,6 @@
 
 - [x] Проследить штатный вызов Automation Tracker в Main/Bizproc 25.700.0: компонент `bizproc.automation` проверяет `CreateAutomation`, а при его отсутствии — `ReadDocument` до вызова `Tracker::getLog()`. Сам Tracker/CBPTrackingService ACL не выполняют.
 - [ ] На целевой коробке проверить права document provider и entry points стандартного журнала отдельно для CRM, списков, инфоблоков и Диска; собственный endpoint не должен вызывать Tracker/GetList без собственной проверки доступа.
+
+- [x] Сравнить опубликованные document provider Main/Bizproc 25.700.0: CRM использует CRM read ACL для ViewWorkflow и ReadDocument; CIBlockDocument для ReadDocument допускает read/write; Lists BizprocDocument для ReadDocument возвращает false, а ViewWorkflow проверяет read; Wiki имеет отдельную ветку Social Network.
+- [ ] Проверить на целевой коробке поведение CRM, инфоблоков, Lists, Wiki и Disk для ReadDocument/ViewWorkflow и разных уровней прав; для Disk исходники/поведение пока не подтверждены. Не считать ReadDocument универсальным тестом доступа к документу.
