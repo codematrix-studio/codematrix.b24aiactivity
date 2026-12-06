@@ -1503,3 +1503,29 @@ ResponseBuilder::createFromString() создаёт поток тела и обо
 - Bitrix API: https://docs.1c-bitrix.ru/pages/api-reference/main/config/option/set.html
 - Bitrix API: https://docs.1c-bitrix.ru/pages/api-reference/main/event-manager/index.html
 - Bitrix API: https://docs.1c-bitrix.ru/pages/api-reference/main/event-manager/register-event-handler.html
+
+
+### 10.23. Приоритет глобальных http_client_options и границы локальной изоляции
+
+В переданном `bitrix/modules/main/lib/web/httpclient.php` конструктор `HttpClient` получает `Configuration::getValue('http_client_options')`, затем выполняет объединение:
+
+```php
+$options += $defaultOptions;
+```
+
+Следствие: явно переданные параметры экземпляра имеют приоритет, глобальная конфигурация заполняет только отсутствующие ключи. Это не глубокое слияние вложенных структур, а объединение верхнего уровня. Параметры применяются только если соответствующая ветка конструктора их поддерживает.
+
+Подтверждено по коду конструктора:
+- `redirect`, `redirectMax`, `socketTimeout`, `streamTimeout`, `proxyHost/Port/User/Password`, `compress`, `charset`, `disableSslVerification`, `bodyLengthMax`, `privateIp`, `debugLevel`, `cookies`, `headers`, `useCurl`, `curlLogFile`, `sendEvents`, `responseBuilder` читаются из объединённого массива.
+- `disableSslVerification` применяется только при строгом `true`; отсутствие или `false` не отключает проверку TLS.
+- `useCurl` автоматически сбрасывается в `false`, если расширение cURL недоступно.
+- Логгер не берётся из массива `http_client_options`: handler получает logger/debug только если объекту отдельно назначен logger через LoggerAware API.
+- Параметры, не перечисленные в конструкторе, не применяются автоматически, даже если присутствуют в глобальном массиве.
+
+Важный порядок обработки запроса: `sendRequest()` вызывает `checkRequest()` до `buildRequest()`; `OnHttpClientBuildRequest` вызывается внутри `buildRequest()` уже после проверки URI. Поэтому событие может изменить URI/заголовки после SSRF-проверки, а `effectiveIp` останется рассчитанным для исходного URI. Для изолированного запроса необходимо передавать `sendEvents => false`, а не полагаться на глобальную конфигурацию.
+
+Дополнительная причина отключать redirects: в цикле перенаправления клиент сохраняет общие request headers; при смене host заголовок Host удаляется, но явный Authorization не очищается. Значит, нельзя полагаться на автоматическое удаление Bearer/API-key при redirect на другой host. Для AI Activity redirects должны быть выключены.
+
+Предварительная конфигурация изолированного клиента должна передавать собственные значения для всех поддерживаемых security-параметров (как минимум `redirect=false`, `sendEvents=false`, `privateIp=false`, `disableSslVerification=false`, пустой `proxyHost`, `useCurl=false`, `debugLevel=0`, пустой `curlLogFile`, положительный `bodyLengthMax`, явные timeout и headers). При этом отсутствие logger в options не доказывает отсутствие logger, назначенного глобальным кодом на сам объект; в нашем собственном коде logger не назначать.
+
+Это подтверждение по переданному snapshot, а не по фактической версии целевой коробки. На стенде остаётся проверить версию Main, итоговые параметры экземпляра и отсутствие глобальных listeners, меняющих request.
