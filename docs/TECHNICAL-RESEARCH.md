@@ -931,3 +931,35 @@
 - Опубликованный `CBPWorkflowTemplateLoader::loadWorkflow()` и `loadWorkflowFromArray()`, версия 25.700.0: https://budagov.ru/doc/general_2workflowtemplateloader_8php_source.html
 
 Эти ссылки используются только для понимания связей API; приоритет имеет source snapshot целевой коробки. Для окончательного подтверждения дизайнерского UI-маршрута и worker lifecycle нужны соответствующие файлы целевой коробки или отдельная проверка на стенде.
+
+
+
+### 10.9. Граница snapshot: Activity dialogs присутствуют, дизайнерский dispatcher отсутствует
+
+Проверено полное дерево ветки `source` через Git Tree API (`recursive=true`, `truncated=false`, 2724 entries).
+
+В дереве:
+- `bitrix/modules/bizproc/` содержит только `classes/general/runtime.php` и `lib/activity/baseactivity.php`;
+- `bitrix/components/bitrix/` отсутствует;
+- реализация `CBPWorkflowTemplateLoader` в переданном snapshot отсутствует;
+- исходников клиентского дизайнера и его AJAX/HTTP handlers не найдено;
+- при этом присутствуют файлы отдельных Activity в `bitrix/activities/bitrix/`, включая описания и диалоги свойств.
+
+На примере `randomstringactivity` подтверждён локальный контракт Activity:
+- `.description.php` задаёт типы `ACTIVITY`, `ROBOT`, `NODE`, JS class, строковый RETURN и robot settings;
+- `GetPropertiesDialog()` создаёт `Bitrix\\Bizproc\\Activity\\PropertiesDialog`, передавая document type, имя Activity, шаблон, параметры, переменные и текущие значения;
+- затем задаёт карту полей через `setMap(static::getPropertiesMap($documentType))`;
+- `properties_dialog.php` перебирает `$dialog->getMap()`, получает field type object и вызывает `renderControl()`;
+- `GetPropertiesDialogValues()` читает значения формы, валидирует свойства и записывает их в соответствующий узел шаблона через `CBPWorkflowTemplateLoader::FindActivityByName()`.
+
+Это доказывает, что отдельная Activity предоставляет серверную фабрику диалога и шаблон рендеринга полей. Но это **не доказывает**, кто именно и каким endpoint вызывает `GetPropertiesDialog()`, как дизайнер получает список действий, открывает диалог и сохраняет весь шаблон: dispatcher и компоненты отсутствуют.
+
+Следовательно, связь `searchActivitiesByType()` с построением списка и RETURN подтверждена на уровне runtime API и опубликованного внешнего PropertiesDialog, но не полной трассировкой UI. Для точного маршрута нужны исходники компонентов/handlers целевой коробки либо наблюдение запросов на тестовом стенде. Не придумывать endpoint, component name или AJAX action.
+
+**Подтверждённые файлы snapshot:**
+- `bitrix/activities/bitrix/randomstringactivity/.description.php`
+- `bitrix/activities/bitrix/randomstringactivity/properties_dialog.php`
+- `bitrix/activities/bitrix/randomstringactivity/randomstringactivity.php`
+- `bitrix/modules/bizproc/classes/general/runtime.php`
+
+**Следующий предмет исследования:** сопоставить контракты диалогов нескольких штатных Activity (современный и классический формат) и зафиксировать минимальные требования для собственной Activity. UI dispatcher оставить открытым до получения исходников целевой коробки.
